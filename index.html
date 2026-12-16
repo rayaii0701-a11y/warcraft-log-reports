@@ -595,6 +595,182 @@ var REPORTS = [
         effect: "Your largest single parse gain available."
       }
     ]
+  },
+  {
+    slug: "gale-galder-hyjal-summit-2026-12-16",
+    character: "Gale Galder",
+    className: "Rogue",
+    spec: "Subtlety",
+    role: "DPS",
+    raid: "Hyjal Summit",
+    date: "2026-12-16",
+    dateLabel: "16 Dec 2026",
+    avgParse: 26,
+    verdict: "Active on the boss and keeping bleeds rolling, but a long way behind the best Subtlety Rogues on both kills — and survival on Ancient of Decay, with 7 of 8 deaths to Mycosis, is the bigger raid problem.",
+    logUrl: "https://forever.warcraftlogs.com/reports/bCtZW7RpY39FQaxc",
+    code: "bCtZW7RpY39FQaxc",
+
+    headerStats: [
+      { label: "Avg parse", value: "26", sub: "Best: Ancient of Decay, 39" },
+      { label: "Overall DPS", value: "434.4", sub: "977,554 total damage" },
+      { label: "Damage taken", value: "173,446", sub: "55.5% of it Mycosis" },
+      { label: "Activity", value: "97.2–98.1%", sub: "In kills — uptime is not the issue" },
+      { label: "Deaths", value: "8", sub: "1 of them in kills" },
+      { label: "Casts / min", value: "23.0", sub: "864 total casts" }
+    ],
+
+    summary: {
+      stats: [
+        { label: "Kills", value: "2/2", sub: "12 pulls total" },
+        { label: "Avg parse (kills)", value: "26", sub: "Best: Ancient of Decay, 39" },
+        { label: "DPS rank", value: "10/14", sub: "In role, on both kills" },
+        { label: "Overall DPS", value: "434.4", sub: "977,554 total damage" },
+        { label: "Activity in kills", value: "97.2–98.1%", sub: "Uptime is not the issue" },
+        { label: "Casts per minute", value: "23.0", sub: "864 total casts" },
+        { label: "Damage taken", value: "173,446", sub: "Across all 12 pulls" },
+        { label: "Deaths", value: "8", sub: "1 in kills · 7 to Mycosis" }
+      ],
+      paragraphs: [
+        "Gale Galder stays active and keeps his bleeds rolling, but he finishes a long way behind the best Subtlety Rogues on both kills — 600.0 DPS / parse 13 on Bandalar vs a 1,312.3 DPS benchmark, and 569.9 DPS / parse 39 on Ancient of Decay vs a 1,078.5 DPS benchmark. The bigger raid problem is survival on Ancient of Decay: 8 deaths in 12 pulls, 7 of them to Mycosis, including dying at 95% into the kill pull itself.",
+        "Raid context: Bandalar went down in a single pull, while Ancient of Decay took 11 pulls with the best wipe stopping at 30.94% boss HP left. No overheal applies — this is a DPS report."
+      ]
+    },
+
+    bosses: [
+      {
+        name: "Bandalar, Summit Guardian", shortName: "Bandalar",
+        result: "kill", durationSec: 214,
+        value: "600.0", numericValue: 600, unit: "DPS",
+        parse: 13, rank: "10/14", active: "98.1%", casts: 115,
+        abilityMix: [
+          { name: "Melee", share: 23.0 }, { name: "Hemorrhage", share: 19.4 },
+          { name: "Death Mark", share: 15.5 }, { name: "Rupture", share: 11.2 },
+          { name: "Windfury Totem", share: 9.9 }, { name: "Garrote", share: 6.7 }
+        ],
+        damageTakenTop: [
+          { name: "Thorns Aura", share: 90.2 }, { name: "Heaven's Wrath", share: 9.8 }
+        ],
+        benchmark: { name: "Yxr One (Better)", hps: 1312.3, cpm: 43.6, overheal: null,
+          mix: [ { name: "Death Mark", share: 22.3 }, { name: "Hemorrhage", share: 17.8 }, { name: "Melee", share: 16.3 }, { name: "Rupture", share: 10.1 }, { name: "Windfury Totem", share: 8.2 } ] },
+        fightDeaths: [],
+        watchOut: "Wild Slash is a frontal cone — never stand in front of the boss. Force of Nature comes first at ~20.6s on a ~60.7s cycle, Entangling Roots is a MAGIC dispel root (first ~45.9s) for the magic dispellers, not Gale, and Heaven's Wrath is bombs (first ~49.5s) — spread and move from bomb impacts. Thorns Aura was 90.2% of the damage Gale took on this kill: every melee swing into Thorns is reflected pressure on the healers, so uptime has to be balanced against tunnel-visioning through it.",
+        tips: "Close the CPM gap first: 115 casts in 214s is 32.2 CPM against the benchmark's 43.6 — fewer dead GCDs between Hemorrhage and Shank cycles. Shift share from plain Melee (23.0% vs the benchmark's 16.3%) toward Death Mark (15.5% vs 22.3%) by aligning Death Mark windows instead of letting them drift. And keep Slice and Dice (only 7 casts) and Rupture (6 casts) from falling off during Force of Nature and Heaven's Wrath movement — pre-refresh before the bombs force you to move. Top casts here: Hemorrhage 62, Shank 15, Death Mark 8, Slice and Dice 7, Rupture 6."
+      },
+      {
+        name: "Ancient of Decay", shortName: "Ancient",
+        result: "kill", durationSec: 257,
+        value: "569.9", numericValue: 569.9, unit: "DPS",
+        parse: 39, rank: "10/14", active: "97.2%", casts: 112,
+        abilityMix: [
+          { name: "Death Mark", share: 19.8 }, { name: "Rupture", share: 17.6 },
+          { name: "Melee", share: 15.4 }, { name: "Hemorrhage", share: 13.5 },
+          { name: "Garrote", share: 13.2 }, { name: "Windfury Totem", share: 6.5 }
+        ],
+        damageTakenTop: [ { name: "Mycosis", share: 100 } ],
+        benchmark: { name: "Kontour Crankshaft (BAZOOKA)", hps: 1078.5, cpm: 37.5, overheal: null,
+          mix: [ { name: "Death Mark", share: 26.1 }, { name: "Melee", share: 17.7 }, { name: "Hemorrhage", share: 16.0 }, { name: "Garrote", share: 10.4 }, { name: "Rupture", share: 10.2 } ] },
+        fightDeaths: [ { at: "245s · 95% in", by: "Mycosis" } ],
+        watchOut: "Mycosis is a DISEASE dispel (BigWigs flags dispel=\"disease\"), with Spore-Scarred as the follow-on note tied to it — disease dispellers must prioritise it. Rotting Breath is a breath and a tank/healer tank debuff (first ~15.3s): never stand in front of the boss. Putrefaction is Explosions, an 8-second channel (first ~23.5s, then a ~48.5s cycle) with Mycosis landing ~0.3s after the channel ends — that Putrefaction into Mycosis sequence is the danger window where Gale keeps dying late. Across the whole report Mycosis was 96,242 damage taken (55.5% of all damage taken) and 7 of his 8 deaths.",
+        tips: "Survival is the #1 fix here, not rotation: 7 Mycosis deaths across 11 Ancient pulls, and deaths at 95% into both the best wipe and the kill mean late-fight Mycosis handling collapses. Call for a disease dispel immediately, use personal survivability before Putrefaction ends when Mycosis is imminent, and do not chase the last GCDs at 95% while it ticks — a dead rogue does 0 DPS for the last 12 seconds of the kill (he died at 245s of 257s). On damage: at 53% of benchmark DPS, raise Death Mark share toward the benchmark's 26.1% (from 19.8%), lift CPM from 26.2 toward 37.5, and trim the over-reliance on Rupture (17.6% vs the benchmark's 10.2%). Top casts here: Hemorrhage 49, Shank 13, Death Mark 11, Rupture 10, Ghostly Strike 8."
+      },
+      {
+        name: "Ancient of Decay — Best Wipe", shortName: "Ancient (wipe)",
+        result: "wipe", durationSec: 221,
+        value: "470.6", numericValue: 470.6, unit: "DPS",
+        parse: null, rank: null, active: "96.9%", casts: 74,
+        wipeNote: "Best wipe of the 11 Ancient of Decay pulls — the boss stopped at 30.94% HP left (fight 22).",
+        abilityMix: [
+          { name: "Death Mark", share: 20.1 }, { name: "Melee", share: 18.6 },
+          { name: "Garrote", share: 16.9 }, { name: "Rupture", share: 16.0 },
+          { name: "Hemorrhage", share: 12.4 }, { name: "Deadly Poison IV", share: 5.3 }
+        ],
+        damageTakenTop: [ { name: "Mycosis", share: 100 } ],
+        benchmark: null,
+        fightDeaths: [ { at: "211s · 95% in", by: "Mycosis" } ],
+        watchOut: "The same Putrefaction into Mycosis window as the kill: Mycosis was 18,293 damage taken here — all of his recorded top damage taken in the fight — and it killed him at 95% into the pull, the 11th of 12 deaths in the fight.",
+        tips: "Output fell to 470.6 DPS in this longer pull (104,217 damage, 74 casts) with the same shape as the kill: Death Mark on top at 20.1%, but the fight still ended for Gale at 95%, to Mycosis. Surviving this window is worth more than any rotation change on this boss."
+      }
+    ],
+
+    spells: [
+      { name: "Melee", share: "18.8%" },
+      { name: "Death Mark", share: "17.6%", casts: "67" },
+      { name: "Hemorrhage", share: "14.8%", casts: "394" },
+      { name: "Rupture", share: "14.4%", casts: "70" },
+      { name: "Garrote", share: "13.0%", casts: "64" },
+      { name: "Windfury Totem", share: "6.8%" },
+      { name: "Deadly Poison IV", share: "4.4%" },
+      { name: "Instant Poison VI", share: "3.0%" }
+    ],
+    spellNotes: [
+      "Passive sources carry too much of the night: Melee (18.8%) plus Windfury Totem (6.8%) is over a quarter of all damage, while the benchmarks put Death Mark on top on both bosses.",
+      "Casts across all pulls: Hemorrhage 394, Shank 111, Rupture 70, Death Mark 67, Garrote 64, Ghostly Strike 53, Slice and Dice 27, Eviscerate only 24 — 864 casts total at 23.0 CPM. One filler dominates while finisher use is thin.",
+      "No utility or cooldown usage was recorded in the log summary (utility empty, cooldowns empty on both kills), while the Bandalar benchmark used Evasion once — defensive and cooldown planning is absent in the data.",
+      "No Rogue class guide reference exists in the references folder, so rotation here is judged against same-spec benchmarks and encounter mechanics only."
+    ],
+
+    deaths: {
+      stats: [
+        { label: "Deaths", value: "8", sub: "1 in kills" },
+        { label: "Damage taken", value: "173,446", sub: "Across all 12 pulls" },
+        { label: "Top killer", value: "Mycosis", sub: "7 killing blows" },
+        { label: "Biggest source", value: "Mycosis", sub: "55.5% of damage taken" }
+      ],
+      paragraphs: [
+        "Killing blows: Mycosis 7, Rotting Breath 1. Every death came on Ancient of Decay."
+      ],
+      bullets: [
+        "Mycosis dominates everything: 96,242 damage taken (55.5% of the total) and 7 of 8 deaths, across 11 Ancient of Decay pulls — including at 95% into both the best wipe and the kill itself. BigWigs lists Mycosis as a disease debuff landing right after the Putrefaction channel, so this is the dispel and survivability window to fix, not a string of bad luck.",
+        "The one non-Mycosis death, to Rotting Breath in fight 16 at 70s, points to a single frontal positioning mistake — Rotting Breath is a tank debuff breath, and a melee DPS should never be in front for it.",
+        "On Bandalar there were no deaths at all: positioning against Wild Slash and the Heaven's Wrath bombs was not the problem — output was."
+      ],
+      sources: [
+        { name: "Mycosis", share: "55.5%", deaths: 7 },
+        { name: "Smash", share: "15.8%", deaths: 0 },
+        { name: "Thorns Aura", share: "15.3%", deaths: 0 },
+        { name: "Rotting Breath", share: "6.6%", deaths: 1 },
+        { name: "Spore Explosion", share: "3.9%", deaths: 0 },
+        { name: "Heaven's Wrath", share: "1.7%", deaths: 0 }
+      ]
+    },
+
+    improvementPlan: [
+      {
+        priority: 1, title: "Survive Mycosis on Ancient of Decay",
+        observation: "7 of 8 deaths were to Mycosis, including at 95% into both the best wipe and the kill pull.",
+        why: "A dead DPS loses the late and execute phase entirely and strains battle-res — he missed the final 12 seconds of his own kill.",
+        action: "Track the Mycosis disease debuff, call for a dispel instantly, pre-use a personal defensive before the Putrefaction channel ends, and step back rather than greed GCDs while it ticks.",
+        effect: "Converts late deaths into full uptime; surviving the kill pull alone recovers the final 12s of damage."
+      },
+      {
+        priority: 2, title: "Close the CPM gap — fewer dead GCDs",
+        observation: "32.2 CPM on Bandalar and 26.2 CPM on Ancient, against benchmarks of 43.6 and 37.5, despite 97–98% active time.",
+        why: "Active time without casts is empty GCDs — this is the largest DPS gap, at 46% of benchmark on Bandalar and 53% on Ancient.",
+        action: "Tighten the Hemorrhage/Shank cycle, plan energy and combo points so finishers never wait, and pre-position for mechanics instead of pausing through them.",
+        effect: "The biggest single DPS gain available toward the benchmark."
+      },
+      {
+        priority: 3, title: "Raise Death Mark share",
+        observation: "Death Mark was 15.5% on Bandalar and 19.8% on Ancient, against benchmarks of 22.3% and 26.1%.",
+        why: "Death Mark is the top benchmark damage source on both bosses; a low share means its windows are missed or misaligned.",
+        action: "Align Death Mark with a full bleed setup (Garrote and Rupture rolling) and stationary boss phases, not during bomb or breath movement.",
+        effect: "Higher burst share without needing extra casts."
+      },
+      {
+        priority: 4, title: "Rebalance Rupture's weight",
+        observation: "Rupture was 17.6% of the Ancient kill against the benchmark's 10.2%, while Death Mark lagged behind.",
+        why: "Damage is parked in a slow bleed instead of the burst windows that carry the top parses.",
+        action: "Keep Rupture rolling, but stop over-refreshing it at the expense of Death Mark and Shank windows.",
+        effect: "A damage mix closer to the benchmark profile on both bosses."
+      },
+      {
+        priority: 5, title: "Frontal discipline on both bosses",
+        observation: "One death to Rotting Breath plus 27,439 Smash damage taken; Wild Slash (Bandalar) and Rotting Breath (Ancient) are both frontals.",
+        why: "The non-Mycosis death and the breath damage are avoidable positioning losses.",
+        action: "Default to the boss's rear or flank on both fights and only cross the front during explicit repositioning.",
+        effect: "Removes the non-Mycosis death and cuts breath damage taken."
+      }
+    ]
   }
 ];
 
