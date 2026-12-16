@@ -4,6 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <link rel="icon" href="data:," />
 <title>Warcraft Logs Reports</title>
 <style>
@@ -1224,6 +1227,14 @@ function renderNotFound(slug){
   return '<a class="back-link" href="#/">← All reports</a>' +
     '<div class="not-found"><h2>Report not found</h2>' +
     "<p>No report exists at <strong>#" + esc("/" + slug) + "</strong> yet. It may not have been published, or the link has a typo.</p>" +
+    '<p><a href="#" id="retry-fresh" style="color:var(--gold-soft);font-weight:600">Check again for the newest copy ↻</a></p>' +
+    '<a class="back-link" href="#/" style="color:var(--gold-soft)">Browse the archive →</a></div>';
+}
+
+function renderChecking(slug){
+  return '<a class="back-link" href="#/">← All reports</a>' +
+    '<div class="not-found"><h2>Looking for this report…</h2>' +
+    "<p>This report isn't in the copy of the archive your browser loaded — it may have been published just now, while your browser was still holding the older copy. Checking for the newest version; the report opens by itself if it's there.</p>" +
     '<a class="back-link" href="#/" style="color:var(--gold-soft)">Browse the archive →</a></div>';
 }
 
@@ -1241,9 +1252,110 @@ function bindNav(){
   }
 }
 
-function route(){
+function currentSlug(){
   var hash = location.hash || "#/";
-  var slug = hash.replace(/^#\/?/, "").split("?")[0];
+  return hash.replace(/^#\/?/, "").split("?")[0];
+}
+function findReport(slug){
+  for (var i = 0; i < REPORTS.length; i++) {
+    if (REPORTS[i].slug === slug) return REPORTS[i];
+  }
+  return null;
+}
+
+/*
+  Freshness self-healing.
+  Reports live inside this single page, and both GitHub Pages' CDN and the
+  browser cache can keep serving the previous copy for minutes after a new
+  report is published. A visitor holding that older copy sees the archive
+  without the new report — or "not found" on the report's own link — until
+  a hard refresh. To fix that, the page fetches its own URL with caching
+  fully bypassed (unique query string + no-store), compares the report
+  list it finds there with the one it is running, and — only if they
+  differ — reloads itself once from a cache-busted URL. A 30-second guard
+  (reload timestamp, kept in sessionStorage and in the _cb parameter)
+  makes a reload loop impossible.
+*/
+var lastFreshCheck = 0;
+var freshCheckBusy = false;
+
+function alreadyReloadedRecently(){
+  try {
+    var t = Number(sessionStorage.getItem("wclReloadAt") || 0);
+    if (t && Date.now() - t < 30000) return true;
+  } catch(e){}
+  var m = /[?&]_cb=(\d+)/.exec(location.search || "");
+  if (m && Date.now() - Number(m[1]) < 30000) return true;
+  return false;
+}
+function markReloaded(){
+  try { sessionStorage.setItem("wclReloadAt", String(Date.now())); } catch(e){}
+}
+function reloadBusted(){
+  markReloaded();
+  location.replace(location.pathname + "?_cb=" + Date.now() + (location.hash || "#/"));
+}
+function fetchFreshSlugs(){
+  var ctrl = null, timer = null;
+  try {
+    ctrl = new AbortController();
+    timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, 8000);
+  } catch(e){}
+  var opts = { cache: "no-store", credentials: "same-origin" };
+  if (ctrl) opts.signal = ctrl.signal;
+  return fetch(location.pathname + "?_cb=" + Date.now(), opts)
+    .then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error("bad response");
+      return res.text();
+    })
+    .then(function(text){
+      var out = {}, m, re = /slug:\s*"([^"]+)"/g;
+      while ((m = re.exec(text)) !== null) out[m[1]] = 1;
+      return out;
+    });
+}
+function showNotFound(slug){
+  if (currentSlug() !== slug) return; /* visitor has moved on meanwhile */
+  app.innerHTML = renderNotFound(slug);
+  document.title = "Report not found · Warcraft Logs Reports";
+  window.scrollTo(0, 0);
+  var retry = document.getElementById("retry-fresh");
+  if (retry) retry.addEventListener("click", function(ev){
+    ev.preventDefault();
+    try { sessionStorage.removeItem("wclReloadAt"); } catch(e){}
+    location.replace(location.pathname + "?_cb=" + Date.now() + "#/" + slug);
+  });
+}
+function checkForNewerCopy(){
+  if (freshCheckBusy || typeof fetch !== "function") return;
+  var now = Date.now();
+  if (now - lastFreshCheck < 20000) return;
+  lastFreshCheck = now;
+  freshCheckBusy = true;
+  var wanted = currentSlug();
+  var missing = !!wanted && !findReport(wanted);
+  fetchFreshSlugs().then(function(fresh){
+    freshCheckBusy = false;
+    var keys = Object.keys(fresh || {});
+    if (!keys.length) { if (missing) showNotFound(wanted); return; }
+    var mine = {};
+    REPORTS.forEach(function(r){ mine[r.slug] = 1; });
+    var stale = keys.some(function(k){ return !mine[k]; }) ||
+      REPORTS.some(function(r){ return !fresh[r.slug]; });
+    if (!stale || alreadyReloadedRecently()) {
+      if (missing) showNotFound(wanted);
+      return;
+    }
+    reloadBusted();
+  }).catch(function(){
+    freshCheckBusy = false;
+    if (missing) showNotFound(wanted);
+  });
+}
+
+function route(){
+  var slug = currentSlug();
   if (!slug) {
     app.innerHTML = renderIndex(currentFilter);
     var input = document.getElementById("search");
@@ -1258,20 +1370,37 @@ function route(){
     }
     document.title = "Warcraft Logs Reports";
     window.scrollTo(0, 0);
+    checkForNewerCopy();
     return;
   }
-  var report = null;
-  for (var i = 0; i < REPORTS.length; i++) {
-    if (REPORTS[i].slug === slug) { report = REPORTS[i]; break; }
+  var report = findReport(slug);
+  if (!report) {
+    /* Not in this copy of the archive — it may simply be stale (see the
+       freshness note above). Show a checking state and let the freshness
+       check either reload into the report or confirm it truly isn't there. */
+    app.innerHTML = renderChecking(slug);
+    document.title = "Looking for report · Warcraft Logs Reports";
+    window.scrollTo(0, 0);
+    lastFreshCheck = 0;
+    checkForNewerCopy();
+    return;
   }
-  app.innerHTML = report ? renderReport(report) : renderNotFound(slug);
+  app.innerHTML = renderReport(report);
   bindNav();
-  document.title = report
-    ? report.character + " — " + report.raid + " · Warcraft Logs Reports"
-    : "Report not found · Warcraft Logs Reports";
+  document.title = report.character + " — " + report.raid + " · Warcraft Logs Reports";
   window.scrollTo(0, 0);
+  checkForNewerCopy();
 }
 window.addEventListener("hashchange", route);
+/* Back/forward-cache restores (the browser Back button, returning to a
+   phone tab) can resurrect the exact stale snapshot the visitor left —
+   re-render and re-check instead of trusting it. */
+window.addEventListener("pageshow", function(e){
+  if (e.persisted) { lastFreshCheck = 0; route(); }
+});
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden) checkForNewerCopy();
+});
 route();
 </script>
 </body>
