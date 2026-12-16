@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Warcraft Logs Reports</title>
+<style>
+  :root{
+    --bg:#0d0f12;
+    --bg-2:#12151a;
+    --surface:#161a21;
+    --surface-2:#1b202a;
+    --surface-3:#202633;
+    --border:#2b313e;
+    --border-soft:#222834;
+    --text:#ece9e2;
+    --muted:#9aa1af;
+    --muted-2:#767e8d;
+    --gold:#c9a44a;
+    --gold-soft:#e6c87a;
+    --green:#3ec97a;
+    --blue:#4aa3ff;
+    --purple:#b06bff;
+    --orange:#ff8a2a;
+    --pink:#ff5da2;
+    --red:#e5484d;
+    --amber:#eab308;
+    --radius:14px;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-display: "Iowan Old Style", Palatino, Palatino Linotype, Georgia, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--font-body);line-height:1.55;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold-soft)}
+  button, [role="button"], select, summary, input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px 56px}
+  section, article{scroll-margin-top:118px}
+
+  /* ---------- Index ---------- */
+  .index-head{padding:28px 0 8px}
+  .index-head h1{font-family:var(--font-display);font-weight:600;font-size:clamp(28px,5vw,38px);line-height:1.1;margin:0 0 8px}
+  .index-head p{margin:0;color:var(--muted);font-size:15.5px;max-width:64ch}
+  .index-meta{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px solid var(--border-soft);color:var(--muted-2);font-size:13.5px}
+  .index-meta strong{color:var(--text);font-weight:600}
+  .toolbar{margin:20px 0 4px}
+  .search{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px 14px;font-size:15px;font-family:inherit}
+  .search::placeholder{color:var(--muted-2)}
+  .search:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+  .report-list{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+  .report-card{display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);padding:18px;transition:border-color .15s ease, background .15s ease}
+  .report-card:hover,.report-card:focus-visible{border-color:var(--gold);background:var(--surface-2);outline:none}
+  .card-top{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+  .card-main{min-width:0}
+  .char-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+  .char-name{font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.2}
+  .char-spec{font-size:13.5px;color:var(--muted);font-weight:500}
+  .class-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;align-self:center}
+  .card-sub{margin-top:5px;font-size:14px;color:var(--muted)}
+  .card-sub .sep{margin:0 6px;color:var(--border)}
+  .card-verdict{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:#d6d2c9}
+  .parse-box{flex:none;text-align:center;min-width:64px}
+  .parse-box .num{font-family:var(--font-mono);font-size:26px;font-weight:700;line-height:1}
+  .parse-box .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);margin-top:4px}
+  .card-foot{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted-2)}
+  .card-foot .open{color:var(--gold-soft);font-weight:600;margin-left:auto}
+  .empty{margin-top:28px;border:1px solid var(--border-soft);background:var(--surface);border-radius:var(--radius);padding:44px 28px 40px;text-align:center}
+  .empty-icon{width:64px;height:64px;margin:0 auto 18px;border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;color:var(--gold);background:var(--bg-2)}
+  .empty h2{font-family:var(--font-display);font-size:24px;font-weight:600;margin:0 0 8px}
+  .empty p{margin:0 auto;color:var(--muted);font-size:15px;max-width:52ch}
+  .empty p + p{margin-top:10px}
+  .empty .how{margin:22px auto 0;max-width:520px;text-align:left;background:var(--bg-2);border:1px solid var(--border-soft);border-radius:10px;padding:14px 16px;font-size:14px;color:var(--muted)}
+  .empty .how strong{color:var(--text)}
+  .empty .how code{font-family:var(--font-mono);font-size:13px;color:var(--gold-soft);background:rgba(201,164,74,.12);padding:1px 6px;border-radius:6px;word-break:break-all}
+  .no-results{padding:28px 10px;text-align:center;color:var(--muted);font-size:15px}
+
+  /* parse tiers */
+  .parse-grey{color:#9d9d9d}.parse-green{color:var(--green)}.parse-blue{color:var(--blue)}
+  .parse-purple{color:var(--purple)}.parse-orange{color:var(--orange)}.parse-pink{color:var(--pink)}.parse-gold{color:var(--gold-soft)}
+  .parse-badge{display:inline-block;font-family:var(--font-mono);font-weight:700;font-size:13.5px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;line-height:1.4;white-space:nowrap}
+
+  /* ---------- Report header banner ---------- */
+  .back-link{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 4px;font-size:14.5px;font-weight:600;text-decoration:none;color:var(--muted)}
+  .back-link:hover{color:var(--gold-soft)}
+  .banner{
+    margin-top:6px;border:1px solid var(--border);border-radius:var(--radius);
+    background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    padding:22px 22px 18px;position:relative;overflow:hidden;
+  }
+  .banner::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--classc,var(--gold))}
+  .banner-top{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
+  .banner h1{font-family:var(--font-display);font-size:clamp(30px,5.5vw,42px);line-height:1.08;font-weight:600;margin:0}
+  .banner .spec-line{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid var(--border);background:var(--bg-2);color:var(--text)}
+  .pill .class-dot{width:8px;height:8px}
+  .pill.dim{color:var(--muted);font-weight:500}
+  .banner .meta-line{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted-2)}
+  .banner .meta-line a{font-weight:600;text-decoration:none}
+  .banner .meta-line a:hover{text-decoration:underline}
+  .banner .meta-line code{font-family:var(--font-mono);font-size:12.5px;color:var(--muted)}
+  .tile-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:18px}
+  .tile{background:var(--bg-2);border:1px solid var(--border-soft);border-radius:10px;padding:12px 12px 10px;min-width:0}
+  .tile .v{font-family:var(--font-mono);font-size:23px;font-weight:700;line-height:1.15;white-space:nowrap}
+  .tile .k{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);margin-top:4px;line-height:1.35}
+  .tile .s{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.35}
+
+  .verdict{
+    margin-top:14px;border:1px solid rgba(201,164,74,.5);border-radius:var(--radius);
+    background:rgba(201,164,74,.07);padding:16px 18px;
+  }
+  .verdict .vlabel{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--gold-soft);font-weight:700;margin-bottom:6px}
+  .verdict p{margin:0;font-size:16px;line-height:1.6;color:#efe9db}
+  .verdict p + p{margin-top:8px;font-size:14.5px;color:#d8d2c4}
+
+  /* ---------- Sticky mini-nav ---------- */
+  .mini-nav{
+    position:sticky;top:0;z-index:20;margin-top:16px;
+    background:rgba(13,15,18,.96);border:1px solid var(--border-soft);border-radius:12px;
+    padding:8px;display:flex;flex-wrap:wrap;gap:6px;
+  }
+  .mini-nav button{
+    appearance:none;border:1px solid var(--border-soft);background:var(--surface);
+    color:var(--muted);font:inherit;font-size:13px;font-weight:600;
+    padding:6px 11px;border-radius:999px;cursor:pointer;min-height:34px;line-height:1.2;
+  }
+  .mini-nav button:hover,.mini-nav button:focus-visible{color:var(--gold-soft);border-color:var(--gold);outline:none}
+  .mini-nav button .np{font-family:var(--font-mono);font-weight:700;margin-right:5px}
+
+  /* ---------- Sections & charts ---------- */
+  .section{margin-top:36px}
+  .section-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:16px}
+  .section-num{font-family:var(--font-mono);font-size:12.5px;color:var(--gold);border:1px solid rgba(201,164,74,.45);border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .section-head h2{font-family:var(--font-display);font-size:22px;font-weight:600;margin:0;line-height:1.25}
+  .section-head .sub{margin-left:auto;font-size:13px;color:var(--muted-2);text-align:right}
+  .section p{font-size:15px;color:#ddd9d0}
+  .chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .chart-panel{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);padding:16px 18px}
+  .chart-panel.wide{grid-column:1 / -1}
+  .chart-panel h3{margin:0 0 4px;font-size:15.5px;font-weight:650}
+  .chart-panel .csub{margin:0 0 14px;font-size:13px;color:var(--muted)}
+  .hrow{display:grid;grid-template-columns:132px 1fr 44px;gap:10px;align-items:center;padding:5px 0}
+  .hrow .hl{font-size:13.5px;font-weight:600;line-height:1.3}
+  .hrow .hv{font-family:var(--font-mono);font-size:13.5px;font-weight:700;text-align:right}
+  .track{height:10px;border-radius:999px;background:#242935;overflow:hidden}
+  .track > span{display:block;height:100%;border-radius:999px}
+  .pair{padding:7px 0 9px;border-bottom:1px solid var(--border-soft)}
+  .pair:last-child{border-bottom:none;padding-bottom:2px}
+  .pair .pl{font-size:13.5px;font-weight:600;margin-bottom:5px;display:flex;justify-content:space-between;gap:10px}
+  .pair .pl .gap{font-family:var(--font-mono);font-size:12.5px;color:var(--muted-2);font-weight:600}
+  .prow{display:grid;grid-template-columns:34px 1fr 62px;gap:8px;align-items:center;padding:2px 0}
+  .prow .who{font-size:11.5px;color:var(--muted-2);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .prow .pv{font-family:var(--font-mono);font-size:12.5px;text-align:right;color:var(--muted)}
+  .prow .track{height:8px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);margin-top:10px}
+  .legend .li{display:inline-flex;align-items:center;gap:6px}
+  .swatch{width:10px;height:10px;border-radius:3px;flex:none}
+  .stack{display:flex;height:22px;border-radius:8px;overflow:hidden;border:1px solid var(--border-soft)}
+  .stack > span{display:block;height:100%}
+  .mix-list{display:flex;flex-direction:column}
+  .mix-row{display:grid;grid-template-columns:118px 1fr 86px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--border-soft)}
+  .mix-row:last-child{border-bottom:none}
+  .mix-row .ml{font-size:13.5px;font-weight:600;line-height:1.3}
+  .mix-row .mv{font-family:var(--font-mono);font-size:12.5px;text-align:right;color:var(--muted);white-space:nowrap}
+  .mix-row .track{height:8px}
+
+  /* ---------- Boss sections ---------- */
+  .boss-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);margin-bottom:18px;overflow:hidden}
+  .boss-head{padding:16px 18px 0;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+  .boss-head h3{font-family:var(--font-display);font-size:21px;font-weight:600;margin:0;line-height:1.2}
+  .boss-head .fight-no{font-family:var(--font-mono);font-size:12px;color:var(--muted-2)}
+  .badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:999px;line-height:1.4;white-space:nowrap}
+  .badge-kill{background:rgba(62,201,122,.14);color:#7fe0a8;border:1px solid rgba(62,201,122,.45)}
+  .badge-wipe{background:rgba(229,72,77,.14);color:#ff9a9d;border:1px solid rgba(229,72,77,.45)}
+  .boss-head .dur{margin-left:auto;font-family:var(--font-mono);font-size:13px;color:var(--muted);white-space:nowrap}
+  .boss-head .wipe-note{flex-basis:100%;font-size:13.5px;color:#ff9a9d;margin:0}
+  .boss-head .boss-note-line{flex-basis:100%;font-size:13.5px;color:var(--muted);margin:0}
+  .stat-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:14px 18px 4px}
+  .sstat{background:var(--bg-2);border:1px solid var(--border-soft);border-radius:9px;padding:9px 10px 8px;min-width:0}
+  .sstat .v{font-family:var(--font-mono);font-size:17px;font-weight:700;line-height:1.2;white-space:nowrap}
+  .sstat .k{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);margin-top:3px;line-height:1.3}
+  .cd-row{display:flex;flex-wrap:wrap;gap:6px;padding:10px 18px 0}
+  .cd-chip{font-size:12.5px;font-weight:600;color:var(--muted);border:1px solid var(--border-soft);background:var(--bg-2);border-radius:999px;padding:3px 10px}
+  .cd-chip strong{color:var(--text)}
+  .boss-cols{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;padding:6px 18px 4px}
+  .boss-block{padding:10px 0 8px;min-width:0}
+  .boss-block h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-2);font-weight:700}
+  .boss-block p{font-size:14.5px;color:#d6d2c9;margin:0}
+  .dmg-row{display:grid;grid-template-columns:118px 1fr 52px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--border-soft)}
+  .dmg-row:last-child{border-bottom:none}
+  .dmg-row .dl{font-size:13.5px;font-weight:600;line-height:1.3}
+  .dmg-row .dv{font-family:var(--font-mono);font-size:12.5px;text-align:right;color:#f0a3a6}
+  .dmg-row .track{height:8px}
+  .dmg-row .track > span{background:#c0453e}
+  .death-line{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--border-soft);font-size:14px}
+  .death-line:last-child{border-bottom:none}
+  .death-line .dt{font-family:var(--font-mono);font-weight:700;color:#ff9a9d;white-space:nowrap}
+  .death-line .db{color:#d6d2c9}
+  .no-deaths{font-size:14px;color:var(--green);font-weight:600;padding:4px 0}
+  .bench-block{margin:8px 18px 4px;background:var(--bg-2);border:1px solid var(--border-soft);border-radius:10px;padding:14px 16px}
+  .bench-block h4{margin:0 0 2px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+  .bench-block .bsub{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+  .bench-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:6px}
+  .bench-table th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);font-weight:600;text-align:right;padding:4px 8px}
+  .bench-table th:first-child{text-align:left;padding-left:0}
+  .bench-table td{padding:5px 8px;border-top:1px solid var(--border-soft);font-family:var(--font-mono);text-align:right;white-space:nowrap}
+  .bench-table td:first-child{text-align:left;font-family:var(--font-body);font-weight:600;padding-left:0;white-space:normal}
+  .bench-table td .gap-neg{color:#ff9a9d}.bench-table td .gap-pos{color:#7fe0a8}
+  .cmp-row{padding:6px 0;border-bottom:1px solid var(--border-soft)}
+  .cmp-row:last-child{border-bottom:none}
+  .cmp-row .cl{font-size:13px;font-weight:600;margin-bottom:4px}
+  .alert-box{margin:10px 18px 0;border-radius:10px;padding:13px 15px;font-size:14.5px;line-height:1.55}
+  .alert-box .ahead{font-weight:700;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px;display:flex;align-items:center;gap:7px}
+  .alert-box p{margin:0;color:#e8e2d4}
+  .watch-box{background:rgba(234,179,8,.08);border:1px solid rgba(234,179,8,.4)}
+  .watch-box .ahead{color:#f2d06b}
+  .tips-box{background:rgba(74,163,255,.07);border:1px solid rgba(74,163,255,.35);margin-bottom:18px}
+  .tips-box .ahead{color:#8fc2ff}
+  .boss-foot-space{height:8px}
+
+  /* ---------- Overall tables / plan ---------- */
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+  .stat{background:var(--surface);border:1px solid var(--border-soft);border-radius:10px;padding:12px 12px 10px}
+  .stat .v{font-family:var(--font-mono);font-size:21px;font-weight:700;line-height:1.15;word-break:break-word}
+  .stat .k{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);margin-top:4px;line-height:1.35}
+  .stat .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .table-wrap{border:1px solid var(--border-soft);border-radius:10px;overflow:hidden;background:var(--surface)}
+  table.data{width:100%;border-collapse:collapse;font-size:14px}
+  table.data thead th{text-align:left;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted-2);font-weight:600;padding:10px 12px;background:var(--bg-2);border-bottom:1px solid var(--border-soft);white-space:nowrap}
+  table.data tbody td{padding:11px 12px;border-bottom:1px solid var(--border-soft);vertical-align:top}
+  table.data tbody tr:last-child td{border-bottom:none}
+  td.num, th.num{text-align:right;font-family:var(--font-mono);white-space:nowrap}
+  .bar-cell{min-width:90px}
+  .bar{height:6px;border-radius:999px;background:#262a33;overflow:hidden;margin-top:6px;max-width:140px}
+  .bar > span{display:block;height:100%;background:var(--gold);border-radius:999px}
+  .oh-high{color:#f08a8d}.oh-mid{color:#eec27a}.oh-low{color:var(--muted)}
+  .note-list{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+  .note-list li{font-size:14.5px;color:#d6d2c9;padding-left:16px;position:relative}
+  .note-list li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .bench-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:10px;padding:16px;margin-bottom:12px}
+  .bench-card h3{margin:0 0 4px;font-size:16px;font-weight:650}
+  .bench-card .bench-sub{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+  .bench-vs{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+  .bench-vs .side{flex:1 1 140px;background:var(--bg-2);border:1px solid var(--border-soft);border-radius:8px;padding:10px 12px}
+  .bench-vs .side .who{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-2)}
+  .bench-vs .side .val{font-family:var(--font-mono);font-size:19px;font-weight:700;margin-top:2px}
+  .bench-card p{font-size:14.5px;color:#d6d2c9;margin:8px 0 0}
+  .plan-item{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);padding:18px;margin-bottom:12px}
+  .plan-top{display:flex;gap:12px;align-items:flex-start}
+  .prio{flex:none;font-family:var(--font-mono);font-weight:700;font-size:13px;border-radius:8px;padding:5px 9px;line-height:1.2;white-space:nowrap;margin-top:1px}
+  .prio-1{background:rgba(229,72,77,.16);color:#ff9a9d;border:1px solid rgba(229,72,77,.45)}
+  .prio-2{background:rgba(255,138,42,.14);color:#ffb37a;border:1px solid rgba(255,138,42,.45)}
+  .prio-3{background:rgba(234,179,8,.13);color:#f2d06b;border:1px solid rgba(234,179,8,.4)}
+  .prio-n{background:var(--bg-2);color:var(--muted);border:1px solid var(--border)}
+  .plan-item h3{margin:0;font-size:16.5px;font-weight:650;line-height:1.35}
+  .plan-rows{margin-top:14px;display:flex;flex-direction:column}
+  .plan-row{display:grid;grid-template-columns:118px 1fr;gap:6px 14px;padding:9px 0;border-top:1px solid var(--border-soft)}
+  .plan-row .k{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);font-weight:600;padding-top:2px}
+  .plan-row .v{font-size:14.5px;color:#ddd9d0}
+  .not-found{padding:48px 10px;text-align:center}
+  .not-found h2{font-family:var(--font-display);font-size:24px;margin:0 0 8px}
+  .not-found p{color:var(--muted);margin:0 0 18px}
+  footer.page-foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--border-soft);color:var(--muted-2);font-size:13px}
+  footer.page-foot p{margin:0}
+
+  @media (max-width:900px){
+    .tile-grid{grid-template-columns:repeat(3,1fr)}
+    .stat-strip{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 14px 48px}
+    section, article{scroll-margin-top:132px}
+    .banner{padding:18px 16px 14px}
+    .tile-grid{grid-template-columns:repeat(2,1fr)}
+    .tile .v{font-size:20px}
+    .chart-grid{grid-template-columns:1fr}
+    .boss-cols{grid-template-columns:1fr;padding:6px 16px 4px}
+    .boss-head,.stat-strip{padding-left:16px;padding-right:16px}
+    .bench-block,.alert-box{margin-left:16px;margin-right:16px}
+    .stat-strip{grid-template-columns:repeat(3,1fr)}
+    .sstat .v{font-size:15px}
+    .stat-grid{grid-template-columns:repeat(2,1fr)}
+    .parse-box{min-width:54px}.parse-box .num{font-size:22px}
+    .char-name{font-size:19px}
+    .hrow{grid-template-columns:104px 1fr 40px}
+    .mix-row{grid-template-columns:96px 1fr 78px}
+    .dmg-row{grid-template-columns:96px 1fr 48px}
+    table.data thead th, table.data tbody td{padding:9px 8px}
+    table.data{font-size:13px}
+    .bar-cell{display:none}
+    .plan-row{grid-template-columns:1fr;gap:2px}
+    .plan-row .k{padding-top:0}
+    .empty{padding:36px 20px 32px}
+    .mini-nav{border-radius:10px}
+    .mini-nav button{font-size:12.5px;padding:5px 9px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <noscript><p style="padding:24px 0;color:#9aa1af">Reports need JavaScript enabled to load.</p></noscript>
+</main>
+
+<script>
+/*
+  ============================================================
+  REPORTS DATA — how to add a report
+  ============================================================
+  Future updates arrive as: "append this report" + the report
+  content in the enriched structure. To add one, append ONE new
+  object to the REPORTS array below. Do not change existing
+  entries, the rendering code, or the URL scheme.
+
+  URL for a report:  #/<slug>   e.g. #/cosmic-ray-hyjal-summit-2026-12-16
+
+  Report object shape (header fields required; every other
+  section is optional — omit it and it simply won't render):
+
+  {
+    slug, character, className, spec, role, raid,
+    date (ISO, list sorts newest first), dateLabel,
+    avgParse, verdict, logUrl, code (report code, optional),
+    headerStats: [ { label, value, sub } ],   // banner tiles
+
+    summary: { stats: [...], paragraphs: [...] },
+
+    bosses: [ {                            // one per fight, in order
+      name, shortName, result: "kill"|"wipe",
+      durationSec, value (HPS/DPS string), numericValue, unit,
+      parse, rank, active, overheal, casts,
+      pullsNote / wipeNote / note (optional strings),
+      cooldowns: [ "Rebirth 1", ... ],
+      abilityMix:    [ { name, share } ],  // share = % of output
+      damageTakenTop:[ { name, share } ],  // share = % of dmg taken
+      benchmark: { name, hps, cpm, overheal,
+                   mix: [ { name, share } ] } | null,
+      fightDeaths: [ { at: "45s", by: "Melee (Basaltus)" } ],
+      watchOut: "Encounter dangers (BigWigs)…",
+      tips: "Boss-specific advice…"
+    } ],
+    bossNotes: [ ... ],
+
+    spells: [ { name, share, overheal, casts } ],  // overall table
+    spellNotes: [ ... ],
+    benchmarks: [ ... ],                   // legacy fallback only
+    deaths: { stats, paragraphs, bullets,
+              sources: [ { name, share, deaths } ] },
+    improvementPlan: [ { priority, title, observation,
+                         why, action, effect } ]
+  }
+  ============================================================
+*/
+var REPORTS = [
+  {
+    slug: "cosmic-ray-hyjal-summit-2026-12-16",
+    character: "Cosmic Ray",
+    className: "Druid",
+    spec: "Restoration",
+    role: "Healer",
+    raid: "Hyjal Summit",
+    date: "2026-12-16",
+    dateLabel: "16 Dec 2026",
+    avgParse: 65,
+    verdict: "Raid's top healer on every kill with elite uptime — held back by 34% overhealing and 15 deaths.",
+    logUrl: "https://forever.warcraftlogs.com/reports/tjyH94XvYzhbW8d7",
+    code: "tjyH94XvYzhbW8d7",
+
+    headerStats: [
+      { label: "Avg parse", value: "65", sub: "Best: Ancient of Decay, 90" },
+      { label: "Overall HPS", value: "482", sub: "2,581,302 total healing" },
+      { label: "Overhealing", value: "34.0%", sub: "Highest of the 4 healers" },
+      { label: "Activity", value: "97.6–98.8%", sub: "In kills — elite uptime" },
+      { label: "Deaths", value: "15", sub: "3 of them in kills" },
+      { label: "Casts / min", value: "16.2", sub: "1,446 total casts" }
+    ],
+
+    summary: {
+      stats: [
+        { label: "Kills", value: "5/6", sub: "19 pulls total" },
+        { label: "Avg parse (kills)", value: "65", sub: "Best: Ancient of Decay, 90" },
+        { label: "Healer rank", value: "#1 of 4", sub: "On every kill" },
+        { label: "Overall HPS", value: "482", sub: "2,581,302 total healing" },
+        { label: "Activity in kills", value: "97.6–98.8%", sub: "Elite uptime" },
+        { label: "Casts per minute", value: "16.2", sub: "1,446 total casts" },
+        { label: "Overhealing", value: "34.0%", sub: "Highest of the four healers" },
+        { label: "Deaths", value: "15", sub: "3 of them in kills" }
+      ],
+      paragraphs: [
+        "Elite uptime and the raid's strongest healer on paper, carrying Ancient of Decay almost single-handedly. The night's cost is efficiency and survival: a third of all healing landed as overheal, and 15 deaths — three of them in kills — cap what the parses could have been.",
+        "Progression boss: Gharalis the Abyssal — best attempt stopped at 0.01% HP remaining. Total damage taken across the night: 373,294."
+      ]
+    },
+
+    bosses: [
+      {
+        name: "Bandalar, Summit Guardian", shortName: "Bandalar",
+        result: "kill", durationSec: 192,
+        value: "716", numericValue: 716, unit: "HPS",
+        parse: 66, rank: "1/4", active: "98%", overheal: "26.2%", casts: 54,
+        abilityMix: [
+          { name: "Wild Growth", share: 34.0 }, { name: "Regrowth", share: 27.5 },
+          { name: "Rejuvenation", share: 17.9 }, { name: "Swiftmend", share: 12.9 },
+          { name: "Bloom", share: 5.8 }, { name: "Healing Touch", share: 1.8 }
+        ],
+        damageTakenTop: [
+          { name: "Heaven's Wrath", share: 84.3 }, { name: "Melee", share: 15.7 }
+        ],
+        benchmark: { name: "Littlecat Ofc", hps: 1563.7, cpm: 21.5, overheal: "17.8%",
+          mix: [ { name: "Regrowth", share: 57.2 }, { name: "Rejuvenation", share: 18.9 }, { name: "Bloom", share: 9.7 } ] },
+        fightDeaths: [],
+        watchOut: "Wild Slash is a frontal cone — never stand in front of the boss. Heaven's Wrath is the raid-wide damage event of the fight (84% of the damage taken here); have Wild Growth rolling into it.",
+        tips: "This was your most Wild-Growth-heavy fight (34%) and the model for raid-wide phases. The top parse doubles your HPS with a Regrowth-heavy mix (57%) at higher tempo — on a one-shot boss like this, pre-HoT more aggressively before Heaven's Wrath lands."
+      },
+      {
+        name: "Ancient of Decay", shortName: "Ancient",
+        result: "kill", durationSec: 231,
+        value: "549", numericValue: 549, unit: "HPS",
+        parse: 90, rank: "1/4", active: "99%", overheal: "28.6%", casts: 75,
+        cooldowns: [ "Rebirth 1", "Nature's Swiftness 1", "Innervate 1" ],
+        abilityMix: [
+          { name: "Regrowth", share: 36.8 }, { name: "Rejuvenation", share: 23.5 },
+          { name: "Swiftmend", share: 16.6 }, { name: "Wild Growth", share: 11.4 },
+          { name: "Healing Touch", share: 6.9 }, { name: "Bloom", share: 4.8 }
+        ],
+        damageTakenTop: [ { name: "Mycosis", share: 100 } ],
+        benchmark: { name: "Feral Dog (Bureaucracy)", hps: 854.9, cpm: 30.5, overheal: "41.1%",
+          mix: [ { name: "Rejuvenation", share: 47.0 }, { name: "Regrowth", share: 28.7 }, { name: "Swiftmend", share: 10.3 } ] },
+        fightDeaths: [ { at: "229s · 99% in", by: "Mycosis" } ],
+        watchOut: "Mycosis is a disease DoT (BigWigs flags it dispel=\"disease\") that stacks pressure over the fight — it was literally all of the damage taken here. Rotting Breath is a tank debuff; Putrefaction brings the explosions — spread and keep moving.",
+        tips: "You carried this fight (the other healers averaged parse 6) and still died to Mycosis at 99%. Barkskin was never pressed in this fight — save it for late-fight Mycosis stacks. Note the top parse runs 41% overheal here: on this boss, coverage beats precision."
+      },
+      {
+        name: "Old Gloomlurker", shortName: "Gloomlurker",
+        result: "kill", durationSec: 262,
+        value: "806", numericValue: 806, unit: "HPS",
+        parse: 75, rank: "1/4", active: "98%", overheal: "17.9%", casts: 76,
+        cooldowns: [ "Nature's Swiftness 1", "Innervate 1" ],
+        abilityMix: [
+          { name: "Regrowth", share: 33.2 }, { name: "Wild Growth", share: 30.7 },
+          { name: "Rejuvenation", share: 19.8 }, { name: "Swiftmend", share: 8.3 },
+          { name: "Bloom", share: 5.5 }, { name: "Healing Touch", share: 2.6 }
+        ],
+        damageTakenTop: [
+          { name: "Gruesome Wail", share: 56.1 }, { name: "Writhing Agony", share: 41.5 }, { name: "Dark Rune", share: 2.4 }
+        ],
+        benchmark: { name: "Betsujin Druid", hps: 1521.2, cpm: 29.4, overheal: "23.8%",
+          mix: [ { name: "Regrowth", share: 48.6 }, { name: "Wild Growth", share: 27.1 }, { name: "Rejuvenation", share: 18.1 } ] },
+        fightDeaths: [],
+        watchOut: "Gruesome Wail is the big raid-wide hit (56% of damage taken) and Writhing Agony adds sustained pressure; the boss also knocks the tank back and spawns adds — expect sudden tank spikes after knockbacks.",
+        tips: "Your cleanest efficiency of the night (17.9% overheal) with Wild Growth at 31% — exactly the guide's answer to Wail phases. The benchmark gap (1,521 vs 806) is again mostly tempo: 29.4 vs ~17 casts/min in this fight."
+      },
+      {
+        name: "Time-Lost Battalion", shortName: "Time-Lost",
+        result: "kill", durationSec: 408,
+        value: "369", numericValue: 369, unit: "HPS",
+        parse: 25, rank: "1/4", active: "98%", overheal: "31.6%", casts: 87,
+        cooldowns: [ "Remove Curse 7", "Innervate 1" ],
+        abilityMix: [
+          { name: "Regrowth", share: 44.7 }, { name: "Rejuvenation", share: 27.9 },
+          { name: "Wild Growth", share: 14.4 }, { name: "Swiftmend", share: 7.5 }, { name: "Bloom", share: 5.5 }
+        ],
+        damageTakenTop: [
+          { name: "Melee", share: 43.1 }, { name: "Prismatic Aegis", share: 14.4 },
+          { name: "Phasic Rend", share: 12.7 }, { name: "Time-Lost Arrow", share: 6.8 }
+        ],
+        benchmark: { name: "Cuh Key (Joy)", hps: 949.8, cpm: 29.3, overheal: "27.0%",
+          mix: [ { name: "Rejuvenation", share: 58.0 }, { name: "Regrowth", share: 12.0 }, { name: "Swiftmend", share: 10.7 } ] },
+        fightDeaths: [
+          { at: "45s", by: "Melee (Basaltus)" },
+          { at: "223s", by: "Melee (Vaelorian)" }
+        ],
+        watchOut: "This is an adds fight (Vaelorian, Basaltus, Astraea) with dispels, knockbacks and shields. Melee from adds was 43% of all damage taken — the adds are the danger, not the bosses' spells.",
+        tips: "Both deaths were add melee. Stand at max range from add spawns and get a peel agreement with the tanks. The top parse flips your mix — 58% Rejuvenation, only 12% Regrowth — blanket HoTs win on multi-target add chaos; your Regrowth-heavy 45% mix is built for a single tank."
+      },
+      {
+        name: "Sylvestris Dusksong", shortName: "Sylvestris",
+        result: "kill", durationSec: 325,
+        value: "531", numericValue: 531, unit: "HPS",
+        parse: 71, rank: "1/4", active: "99%", overheal: "31.1%", casts: 108,
+        cooldowns: [ "Remove Curse 34", "Innervate 1" ],
+        note: "No deaths in the kill — the 3 Sylvestris deaths all came in wipes, at 94–97% into the fight.",
+        abilityMix: [
+          { name: "Regrowth", share: 36.0 }, { name: "Rejuvenation", share: 26.2 },
+          { name: "Wild Growth", share: 24.5 }, { name: "Bloom", share: 8.9 }, { name: "Swiftmend", share: 4.4 }
+        ],
+        damageTakenTop: [
+          { name: "Storm Leap", share: 44.8 }, { name: "Ricochet", share: 27.8 },
+          { name: "Melee", share: 26.0 }, { name: "Lightning Aura", share: 1.3 }
+        ],
+        benchmark: { name: "Com Hots", hps: 970.6, cpm: 27.8, overheal: "38.6%",
+          mix: [ { name: "Regrowth", share: 39.7 }, { name: "Rejuvenation", share: 27.3 }, { name: "Wild Growth", share: 15.0 } ] },
+        fightDeaths: [],
+        watchOut: "Charged Shot is a heavy tank hit; Storm Leap and Ricochet punish stacking and slow reactions — spread out. The curse pressure on this fight is extreme.",
+        tips: "34 of your 108 casts were Remove Curse — a third of your GCDs went to decursing, and you still parsed 71. Judge this fight on duty done, not raw HPS. If the raid can split decurse duty with another class, your healing here jumps a tier."
+      },
+      {
+        name: "Gharalis the Abyssal", shortName: "Gharalis",
+        result: "wipe", durationSec: 127,
+        value: "484", numericValue: 484, unit: "HPS",
+        parse: null, rank: null, active: "68%", overheal: "15.6%", casts: 24,
+        wipeNote: "Progression — no kill yet. Best attempt of the night reached 0.01% boss HP left, across 3 pulls.",
+        abilityMix: [
+          { name: "Regrowth", share: 49.0 }, { name: "Wild Growth", share: 19.5 },
+          { name: "Rejuvenation", share: 14.9 }, { name: "Swiftmend", share: 8.5 }, { name: "Bloom", share: 8.2 }
+        ],
+        damageTakenTop: [
+          { name: "Boiling Scream", share: 46.6 }, { name: "Reeking Miasma", share: 21.3 },
+          { name: "Melee", share: 19.7 }, { name: "Rotting Spit", share: 8.1 }
+        ],
+        benchmark: null,
+        fightDeaths: [ { at: "91s · 71% in", by: "Melee (Kathris)" } ],
+        watchOut: "BigWigs flags pools, stages and raid-wide damage — Boiling Scream is the raid-wide hit (47% of damage taken) and the pools are stand-out-of-it damage. Kathris adds melee danger throughout.",
+        tips: "The 0.01% attempt died with you at 71% — healer survival IS the progression here. Barkskin before Boiling Scream, never stand in pools, and agree a Tranquility slot for the final stage: it was not cast once all night, and this boss is exactly what it exists for."
+      }
+    ],
+
+    spells: [
+      { name: "Regrowth", share: "38.0%", overheal: "29.1%", casts: "360" },
+      { name: "Rejuvenation", share: "24.2%", overheal: "37.6%", casts: "566" },
+      { name: "Wild Growth", share: "22.6%", overheal: "31.8%", casts: "157" },
+      { name: "Swiftmend", share: "7.4%", overheal: "9.1%", casts: "105" },
+      { name: "Bloom", share: "6.9%", overheal: "59.1%" },
+      { name: "Healing Touch", share: "0.9%", overheal: "6.6%", casts: "10" }
+    ],
+    spellNotes: [
+      "Bloom is the biggest leak: 59% overheal. Per the Forever guide, Bloom only pays out when a HoT expires naturally — this pattern means HoTs are landing on near-full targets.",
+      "Swiftmend is the model of efficiency at 9% overheal — used on real spikes, as the guide prescribes.",
+      "Remove Curse: 164 casts, 11% of all casts (1,446 total). Real GCD tax on curse-heavy fights; HPS there should be judged with that credit.",
+      "Tranquility: 0 casts in 19 pulls. Barkskin: 1 cast all night. Innervate 8, Rebirth 2, Nature's Swiftness 3."
+    ],
+
+    deaths: {
+      stats: [
+        { label: "Deaths", value: "15", sub: "3 in kills" },
+        { label: "Damage taken", value: "373,294", sub: "Across all 19 pulls" },
+        { label: "Top killer", value: "Melee", sub: "6 killing blows" },
+        { label: "Biggest source", value: "Mycosis", sub: "19.0% of damage taken" }
+      ],
+      paragraphs: [
+        "Killing blows: Melee 6, Mycosis 3, Shoot 2, Chaotic Attack 1, Boulder Toss 1, Rain of Arrows 1, Reeking Miasma 1."
+      ],
+      bullets: [
+        "Mycosis is the #1 threat: biggest damage source and 3 deaths on Ancient of Decay, all late in fights (91–100% in). BigWigs lists Mycosis as a disease DoT — this is sustained pressure and positioning around Putrefaction, not early-fight accidents.",
+        "Melee deaths cluster on Time-Lost Battalion (3) and Gharalis (2): adds reaching the healer, or standing within add range.",
+        "Sylvestris deaths came at 94–97% into wipes — end-of-fight collapse, low individual blame."
+      ],
+      sources: [
+        { name: "Mycosis", share: "19.0%", deaths: 3 },
+        { name: "Melee", share: "16.0%", deaths: 6 },
+        { name: "Boiling Scream", share: "9.4%", deaths: 0 },
+        { name: "Rain of Arrows", share: "6.7%", deaths: 1 },
+        { name: "Gruesome Wail", share: "5.5%", deaths: 0 },
+        { name: "Storm Leap", share: "5.2%", deaths: 0 }
+      ]
+    },
+
+    improvementPlan: [
+      {
+        priority: 1, title: "Use your defensives",
+        observation: "Barkskin 1 cast and Tranquility 0 casts across 19 pulls, alongside 15 deaths.",
+        why: "A dead healer heals zero — two of the deaths in kills happened while you were the raid's #1 healer, including the 0.01% Gharalis attempt.",
+        action: "Barkskin proactively before known damage spikes (Mycosis phases on Ancient, add waves on Time-Lost); assign Tranquility to one fixed raid-damage phase per boss.",
+        effect: "Fewer deaths in kills; direct parse and progression gains."
+      },
+      {
+        priority: 2, title: "Cut Bloom and Rejuvenation overhealing",
+        observation: "34% total overheal; Bloom 59%, Rejuvenation 38%.",
+        why: "That is mana and GCDs producing nothing, on the night you also died late in three Ancient pulls.",
+        action: "Let HoTs expire so Bloom pays out instead of refreshing early; stop pre-HoTing full-health targets.",
+        effect: "Same HPS at lower cost, more mana for final phases."
+      },
+      {
+        priority: 3, title: "Raise cast tempo toward the benchmark",
+        observation: "~16 CPM vs 29–31 CPM for the top Restoration parses on the same bosses.",
+        why: "The benchmark gap on Time-Lost is 950 vs 369 HPS; tempo and HoT coverage explain most of it.",
+        action: "Keep Rejuvenation rolling on more targets during movement and light phases instead of waiting for damage.",
+        effect: "Higher floor on every fight, especially add-heavy ones."
+      },
+      {
+        priority: 4, title: "Survive Time-Lost Battalion",
+        observation: "5 deaths on this boss alone, 3 to Melee from adds.",
+        why: "It is your worst parse (25) purely because of deaths; the healing itself ranked #1.",
+        action: "Max range from add spawns and agree a peel call with the tanks.",
+        effect: "Your largest single parse gain available."
+      }
+    ]
+  }
+];
+
+var CLASS_COLORS = {
+  "Death Knight":"#C41E3A","Demon Hunter":"#A330C9","Druid":"#FF7C0A",
+  "Evoker":"#33937F","Hunter":"#AAD372","Mage":"#3FC7EB","Monk":"#00FF98",
+  "Paladin":"#F48CBA","Priest":"#FFFFFF","Rogue":"#FFF468","Shaman":"#0070DD",
+  "Warlock":"#8788EE","Warrior":"#C69B6D"
+};
+var SPELL_COLORS = ["#ff7c0a","#3ec97a","#4aa3ff","#b06bff","#e6c87a","#ff5da2","#7dd3a8","#f08a8d"];
+
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function num(v){ var n = parseFloat(String(v == null ? "" : v).replace(/[^0-9.\-]/g,"")); return isNaN(n) ? null : n; }
+function parseClass(n){
+  var v = Number(n); if (n == null || n === "" || isNaN(v)) return "";
+  if (v >= 100) return "parse-gold"; if (v >= 99) return "parse-pink";
+  if (v >= 95) return "parse-orange"; if (v >= 75) return "parse-purple";
+  if (v >= 50) return "parse-blue"; if (v >= 25) return "parse-green";
+  return "parse-grey";
+}
+function parseColor(n){
+  var v = Number(n); if (isNaN(v)) return "#9d9d9d";
+  if (v >= 100) return "#e6c87a"; if (v >= 99) return "#ff5da2";
+  if (v >= 95) return "#ff8a2a"; if (v >= 75) return "#b06bff";
+  if (v >= 50) return "#4aa3ff"; if (v >= 25) return "#3ec97a";
+  return "#9d9d9d";
+}
+function ohClass(s){
+  var v = parseFloat(String(s == null ? "" : s));
+  if (isNaN(v)) return ""; if (v >= 40) return "oh-high"; if (v >= 25) return "oh-mid"; return "oh-low";
+}
+function sharePct(s){ var v = parseFloat(String(s == null ? "" : s)); return isNaN(v) ? 0 : Math.max(0, Math.min(100, v)); }
+function fmtDur(sec){
+  if (sec == null || isNaN(Number(sec))) return "";
+  var s = Math.round(Number(sec)); return Math.floor(s/60) + ":" + ("0" + (s % 60)).slice(-2);
+}
+function fmtNum(v){
+  if (v == null) return "—";
+  var n = Number(v); if (isNaN(n)) return esc(v);
+  return n.toLocaleString("en-US", { maximumFractionDigits: 1 });
+}
+function sortedReports(){
+  return REPORTS.slice().sort(function(a,b){ return String(b.date||"").localeCompare(String(a.date||"")); });
+}
+function paragraphs(list){
+  if (!list || !list.length) return "";
+  return list.map(function(p){ return "<p>" + esc(p) + "</p>"; }).join("");
+}
+function bullets(list){
+  if (!list || !list.length) return "";
+  return '<ul class="note-list">' + list.map(function(b){ return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>";
+}
+function statGrid(stats){
+  if (!stats || !stats.length) return "";
+  return '<div class="stat-grid">' + stats.map(function(s){
+    return '<div class="stat"><div class="v">' + esc(s.value) + '</div><div class="k">' + esc(s.label) + '</div>' +
+      (s.sub ? '<div class="s">' + esc(s.sub) + '</div>' : "") + '</div>';
+  }).join("") + "</div>";
+}
+function bossCpm(b){
+  if (b.casts != null && b.durationSec) { var c = Number(b.casts) / (Number(b.durationSec) / 60); return Math.round(c * 10) / 10; }
+  return null;
+}
+function mixRows(mix, color){
+  if (!mix || !mix.length) return "";
+  var max = 0; mix.forEach(function(m){ var v = num(m.share) || 0; if (v > max) max = v; });
+  if (!max) max = 1;
+  return '<div class="mix-list">' + mix.map(function(m, i){
+    var v = num(m.share) || 0;
+    var c = color || SPELL_COLORS[i % SPELL_COLORS.length];
+    return '<div class="mix-row"><span class="ml">' + esc(m.name) + '</span>' +
+      '<span class="track"><span style="width:' + Math.round(v / max * 100) + '%;background:' + c + '"></span></span>' +
+      '<span class="mv">' + (Math.round(v * 10) / 10) + '%</span></div>';
+  }).join("") + "</div>";
+}
+
+/* ---------------- Index view ---------------- */
+function renderIndex(filter){
+  var all = sortedReports();
+  var q = (filter || "").trim().toLowerCase();
+  var shown = q ? all.filter(function(r){
+    return [r.character, r.className, r.spec, r.raid, r.dateLabel, r.date].join(" ").toLowerCase().indexOf(q) !== -1;
+  }) : all;
+
+  var html = "";
+  html += '<div class="index-head"><h1>Raid log reports</h1>';
+  html += "<p>Deep-dive analysis of Warcraft Logs reports for WoW: Forever — a full section per boss with charts, spell mixes, damage taken, encounter watch-outs, tips, and a head-to-head against the top parsers on every fight.</p>";
+  html += '<div class="index-meta"><span><strong>' + all.length + "</strong> " + (all.length === 1 ? "report" : "reports") +
+    " in the archive</span><span>Newest first</span><span>Posted as a single link in #forever-bot</span></div></div>";
+
+  if (all.length > 0) {
+    html += '<div class="toolbar"><input class="search" id="search" type="search" placeholder="Search by character, raid or date…" aria-label="Search reports" value="' + esc(filter || "") + '"></div>';
+  }
+
+  if (all.length === 0) {
+    html += '<div class="empty"><div class="empty-icon" aria-hidden="true">' +
+      '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h5"/></svg></div>' +
+      "<h2>No reports yet</h2>" +
+      "<p>The archive is empty. When a log is analysed, the full report will be published here as its own page — so Discord only gets one short link instead of a wall of text.</p>" +
+      '<div class="how"><strong>How a report gets here:</strong> post a character name and a Warcraft Logs link in <strong>#forever-bot</strong>, e.g. ' +
+      "<code>Cosmic Ray https://forever.warcraftlogs.com/reports/…</code> — Jeeves runs the analysis and replies with a link straight to the new report on this page.</div></div>";
+  } else if (shown.length === 0) {
+    html += '<div class="no-results">No reports match “' + esc(filter) + '”. <a href="#/">Clear the search</a> to see the whole archive.</div>';
+  } else {
+    html += '<div class="report-list">' + shown.map(function(r){
+      var dot = CLASS_COLORS[r.className] || "#9aa1af";
+      var specLine = [r.className, r.spec].filter(Boolean).join(" · ");
+      var kills = (r.bosses || []).filter(function(b){ return b.result === "kill"; }).length;
+      var bossCount = (r.bosses || []).length;
+      var parseHtml = (r.avgParse != null && r.avgParse !== "")
+        ? '<div class="parse-box"><div class="num ' + parseClass(r.avgParse) + '">' + esc(r.avgParse) + '</div><div class="lbl">Avg parse</div></div>' : "";
+      return '<a class="report-card" href="#/' + esc(r.slug) + '">' +
+        '<div class="card-top"><div class="card-main">' +
+          '<div class="char-row"><span class="class-dot" style="background:' + dot + '"></span>' +
+          '<span class="char-name">' + esc(r.character) + "</span>" +
+          (specLine ? '<span class="char-spec">' + esc(specLine) + "</span>" : "") + "</div>" +
+          '<div class="card-sub">' + esc(r.raid) + '<span class="sep">·</span>' + esc(r.dateLabel || r.date) +
+          (bossCount ? '<span class="sep">·</span>' + kills + "/" + bossCount + " kills" : "") + "</div>" +
+        "</div>" + parseHtml + "</div>" +
+        (r.verdict ? '<p class="card-verdict">' + esc(r.verdict) + "</p>" : "") +
+        '<div class="card-foot"><span>Per-boss deep dive · Charts · You vs the best · Watch out · Tips · Plan</span><span class="open">Read report →</span></div></a>';
+    }).join("") + "</div>";
+  }
+  html += '<footer class="page-foot"><p>Reports are generated from Warcraft Logs data and judged against BigWigs encounter mechanics and Wowhead Forever class guides. Each report keeps its own link, so an old report can always be re-opened from Discord.</p></footer>';
+  return html;
+}
+
+/* ---------------- Report view ---------------- */
+function sectionHead(num, total, title, sub){
+  return '<div class="section-head"><span class="section-num">' + num + (total ? " / " + total : "") + '</span><h2>' + esc(title) + "</h2>" +
+    (sub ? '<span class="sub">' + esc(sub) + "</span>" : "") + "</div>";
+}
+
+function renderCharts(r){
+  var bosses = r.bosses || [];
+  var withParse = bosses.filter(function(b){ return b.parse != null && b.parse !== ""; });
+  var withBench = bosses.filter(function(b){ return b.benchmark && b.numericValue != null; });
+  if (!withParse.length && !withBench.length && !(r.spells && r.spells.length)) return "";
+
+  var html = '<section class="section" id="sec-charts">' + sectionHead(2, 6, "At a glance", "The whole night in three charts") + '<div class="chart-grid">';
+
+  if (withParse.length) {
+    html += '<div class="chart-panel"><h3>Parse by boss</h3><p class="csub">Warcraft Logs percentile per kill, coloured by parse tier.</p>';
+    html += withParse.map(function(b){
+      var v = Number(b.parse);
+      return '<div class="hrow"><span class="hl">' + esc(b.shortName || b.name) + '</span>' +
+        '<span class="track"><span style="width:' + Math.max(0, Math.min(100, v)) + '%;background:' + parseColor(v) + '"></span></span>' +
+        '<span class="hv ' + parseClass(v) + '">' + esc(b.parse) + "</span></div>";
+    }).join("");
+    html += '<div class="legend"><span class="li"><span class="swatch" style="background:#9d9d9d"></span>0–24</span>' +
+      '<span class="li"><span class="swatch" style="background:#3ec97a"></span>25–49</span>' +
+      '<span class="li"><span class="swatch" style="background:#4aa3ff"></span>50–74</span>' +
+      '<span class="li"><span class="swatch" style="background:#b06bff"></span>75–94</span>' +
+      '<span class="li"><span class="swatch" style="background:#ff8a2a"></span>95–98</span>' +
+      '<span class="li"><span class="swatch" style="background:#ff5da2"></span>99</span>' +
+      '<span class="li"><span class="swatch" style="background:#e6c87a"></span>100</span></div></div>';
+  }
+
+  if (r.spells && r.spells.length) {
+    html += '<div class="chart-panel"><h3>Overall spell mix</h3><p class="csub">Share of total output across the whole night.</p>';
+    html += '<div class="stack" role="img" aria-label="Stacked bar of overall spell mix">' + r.spells.map(function(s, i){
+      return '<span style="width:' + sharePct(s.share) + '%;background:' + SPELL_COLORS[i % SPELL_COLORS.length] + '" title="' + esc(s.name) + " " + esc(s.share) + '"></span>';
+    }).join("") + "</div>";
+    html += '<div class="mix-list" style="margin-top:10px">' + r.spells.map(function(s, i){
+      return '<div class="mix-row"><span class="ml"><span class="swatch" style="display:inline-block;margin-right:7px;background:' + SPELL_COLORS[i % SPELL_COLORS.length] + '"></span>' + esc(s.name) + '</span>' +
+        '<span class="track"><span style="width:' + sharePct(s.share) + '%;background:' + SPELL_COLORS[i % SPELL_COLORS.length] + '"></span></span>' +
+        '<span class="mv">' + esc(s.share) + (s.overheal ? " · " + esc(s.overheal) + " OH" : "") + "</span></div>";
+    }).join("") + "</div></div>";
+  }
+
+  if (withBench.length) {
+    var max = 0;
+    withBench.forEach(function(b){ max = Math.max(max, Number(b.numericValue) || 0, Number(b.benchmark.hps) || 0); });
+    if (!max) max = 1;
+    var unit = bosses.length && bosses[0].unit ? bosses[0].unit : "HPS";
+    html += '<div class="chart-panel wide"><h3>You vs the top parser</h3><p class="csub">' + esc(unit) + ' per boss — you against the best ' + esc([r.spec, r.className].filter(Boolean).join(" ")) + ' parse on the same fight.</p>';
+    html += withBench.map(function(b){
+      var you = Number(b.numericValue) || 0, top = Number(b.benchmark.hps) || 0;
+      var gap = top > 0 ? Math.round((1 - you / top) * 100) : 0;
+      return '<div class="pair"><div class="pl"><span>' + esc(b.shortName || b.name) + '</span><span class="gap">top is +' + gap + '%</span></div>' +
+        '<div class="prow"><span class="who">You</span><span class="track"><span style="width:' + Math.round(you / max * 100) + '%;background:' + (CLASS_COLORS[r.className] || "#4aa3ff") + '"></span></span><span class="pv">' + fmtNum(you) + "</span></div>" +
+        '<div class="prow"><span class="who">Top</span><span class="track"><span style="width:' + Math.round(top / max * 100) + '%;background:#e6c87a"></span></span><span class="pv">' + fmtNum(top) + "</span></div></div>";
+    }).join("");
+    html += "</div>";
+  }
+
+  html += "</div></section>";
+  return html;
+}
+
+function renderBenchmarkBlock(r, b){
+  var bm = b.benchmark; if (!bm) return "";
+  var unit = b.unit || "HPS";
+  var youCpm = bossCpm(b);
+  var rows = "";
+  function row(label, you, top){
+    return "<tr><td>" + esc(label) + '</td><td>' + esc(you == null || you === "" ? "—" : you) + '</td><td>' + esc(top == null || top === "" ? "—" : top) + "</td></tr>";
+  }
+  rows += row(unit, fmtNum(b.numericValue != null ? b.numericValue : b.value), bm.hps != null ? fmtNum(bm.hps) : bm.value);
+  rows += row("Casts / min", youCpm != null ? youCpm : "—", bm.cpm != null ? bm.cpm : "—");
+  rows += row("Overhealing", b.overheal || "—", bm.overheal || "—");
+
+  var cmp = "";
+  if ((b.abilityMix && b.abilityMix.length) || (bm.mix && bm.mix.length)) {
+    var names = [], seen = {};
+    (b.abilityMix || []).slice(0, 5).forEach(function(m){ if (!seen[m.name]) { seen[m.name] = 1; names.push(m.name); } });
+    (bm.mix || []).slice(0, 5).forEach(function(m){ if (!seen[m.name]) { seen[m.name] = 1; names.push(m.name); } });
+    var maxShare = 1;
+    names.forEach(function(n){
+      (b.abilityMix || []).forEach(function(m){ if (m.name === n) maxShare = Math.max(maxShare, num(m.share) || 0); });
+      (bm.mix || []).forEach(function(m){ if (m.name === n) maxShare = Math.max(maxShare, num(m.share) || 0); });
+    });
+    function shareOf(list, n){ if (!list) return null; for (var i = 0; i < list.length; i++) if (list[i].name === n) return num(list[i].share) || 0; return null; }
+    var classC = CLASS_COLORS[r.className] || "#4aa3ff";
+    cmp = names.map(function(n){
+      var y = shareOf(b.abilityMix, n), t = shareOf(bm.mix, n);
+      return '<div class="cmp-row"><div class="cl">' + esc(n) + "</div>" +
+        '<div class="prow"><span class="who">You</span><span class="track"><span style="width:' + (y == null ? 0 : Math.round(y / maxShare * 100)) + '%;background:' + classC + '"></span></span><span class="pv">' + (y == null ? "—" : y + "%") + "</span></div>" +
+        '<div class="prow"><span class="who">Top</span><span class="track"><span style="width:' + (t == null ? 0 : Math.round(t / maxShare * 100)) + '%;background:#e6c87a"></span></span><span class="pv">' + (t == null ? "—" : t + "%") + "</span></div></div>";
+    }).join("");
+    if (cmp) cmp = '<h4 style="margin-top:12px">Spell mix — you vs top</h4>' + cmp;
+  }
+
+  return '<div class="bench-block"><h4>You vs the best</h4>' +
+    '<p class="bsub">Top ' + esc([r.spec, r.className].filter(Boolean).join(" ")) + ' parse on this boss: <strong style="color:var(--text)">' + esc(bm.name || "—") + "</strong></p>" +
+    '<table class="bench-table"><thead><tr><th></th><th>' + esc(r.character) + "</th><th>" + esc(bm.name || "Top") + "</th></tr></thead><tbody>" + rows + "</tbody></table>" +
+    cmp + "</div>";
+}
+
+function renderBoss(r, b, idx){
+  var unit = b.unit || "HPS";
+  var isKill = b.result !== "wipe";
+  var html = '<article class="boss-card" id="boss-' + idx + '">';
+  html += '<div class="boss-head"><span class="fight-no">FIGHT ' + (idx + 1) + '</span><h3>' + esc(b.name) + "</h3>" +
+    '<span class="badge ' + (isKill ? "badge-kill" : "badge-wipe") + '">' + (isKill ? "Kill" : "Wipe — no kill") + "</span>" +
+    (b.durationSec ? '<span class="dur">' + fmtDur(b.durationSec) + " · " + esc(b.durationSec) + 's</span>' : "") + "</div>";
+  if (b.wipeNote) html += '<div class="boss-head" style="padding-top:2px"><p class="wipe-note">' + esc(b.wipeNote) + "</p></div>";
+  if (b.note) html += '<div class="boss-head" style="padding-top:2px"><p class="boss-note-line">' + esc(b.note) + "</p></div>";
+
+  var stats = [
+    { v: esc(b.value || "—"), k: unit },
+    { v: (b.parse != null && b.parse !== "") ? '<span class="' + parseClass(b.parse) + '">' + esc(b.parse) + "</span>" : "—", k: "Parse" },
+    { v: esc(b.rank || "—"), k: "Rank in role" },
+    { v: esc(b.active || "—"), k: "Activity" },
+    { v: esc(b.overheal || "—"), k: "Overhealing" },
+    { v: esc(b.casts != null ? b.casts : "—"), k: "Casts" }
+  ];
+  html += '<div class="stat-strip">' + stats.map(function(s){
+    return '<div class="sstat"><div class="v">' + s.v + '</div><div class="k">' + s.k + "</div></div>";
+  }).join("") + "</div>";
+
+  if (b.cooldowns && b.cooldowns.length) {
+    html += '<div class="cd-row">' + b.cooldowns.map(function(c){
+      var parts = String(c).split(" ");
+      var last = parts[parts.length - 1];
+      var label = (/^[0-9×x]+$/.test(last) && parts.length > 1)
+        ? "<strong>" + esc(parts.slice(0, -1).join(" ")) + "</strong> ×" + esc(last.replace(/^x/i, ""))
+        : esc(c);
+      return '<span class="cd-chip">' + label + "</span>";
+    }).join("") + "</div>";
+  }
+
+  html += renderBenchmarkBlock(r, b);
+
+  var hasMix = b.abilityMix && b.abilityMix.length;
+  var hasDmg = b.damageTakenTop && b.damageTakenTop.length;
+  var hasDeaths = typeof b.fightDeaths !== "undefined";
+  if (hasMix || hasDmg || hasDeaths) {
+    html += '<div class="boss-cols">';
+    if (hasMix) {
+      html += '<div class="boss-block"><h4>Spell mix — this fight</h4>' + mixRows(b.abilityMix, null) + "</div>";
+    }
+    html += "<div>";
+    if (hasDmg) {
+      var dmax = 0; b.damageTakenTop.forEach(function(d){ dmax = Math.max(dmax, num(d.share) || 0); }); if (!dmax) dmax = 1;
+      html += '<div class="boss-block"><h4>Damage taken — top sources</h4>' + b.damageTakenTop.map(function(d){
+        var v = num(d.share) || 0;
+        return '<div class="dmg-row"><span class="dl">' + esc(d.name) + '</span><span class="track"><span style="width:' + Math.round(v / dmax * 100) + '%"></span></span><span class="dv">' + (Math.round(v * 10) / 10) + "%</span></div>";
+      }).join("") + "</div>";
+    }
+    if (hasDeaths) {
+      html += '<div class="boss-block"><h4>Deaths in this fight</h4>';
+      if (b.fightDeaths && b.fightDeaths.length) {
+        html += b.fightDeaths.map(function(d){
+          return '<div class="death-line"><span class="dt">' + esc(d.at || "") + '</span><span class="db">Killed by ' + esc(d.by || "—") + "</span></div>";
+        }).join("");
+      } else {
+        html += '<div class="no-deaths">✓ No deaths — clean kill</div>';
+      }
+      html += "</div>";
+    }
+    html += "</div></div>";
+  }
+
+  if (b.watchOut) {
+    html += '<div class="alert-box watch-box"><div class="ahead"><span aria-hidden="true">⚠</span> Watch out — encounter dangers</div><p>' + esc(b.watchOut) + "</p></div>";
+  }
+  if (b.tips) {
+    html += '<div class="alert-box tips-box"><div class="ahead"><span aria-hidden="true">💡</span> Tips &amp; tricks — ' + esc(r.character) + '</div><p>' + esc(b.tips) + "</p></div>";
+  } else {
+    html += '<div class="boss-foot-space"></div>';
+  }
+  html += "</article>";
+  return html;
+}
+
+function renderReport(r){
+  var classC = CLASS_COLORS[r.className] || "#c9a44a";
+  var specLine = [r.className, r.spec, r.role].filter(Boolean).join(" · ");
+  var html = '<a class="back-link" href="#/">← All reports</a>';
+
+  /* 1 — Header banner */
+  html += '<div class="banner" style="--classc:' + classC + '"><div class="banner-top"><div>' +
+    "<h1>" + esc(r.character) + "</h1>" +
+    '<div class="spec-line">' +
+      '<span class="pill"><span class="class-dot" style="background:' + classC + '"></span>' + esc(specLine || r.className || "") + "</span>" +
+      '<span class="pill dim">' + esc(r.raid) + "</span>" +
+      '<span class="pill dim">' + esc(r.dateLabel || r.date) + "</span>" +
+    "</div>" +
+    '<div class="meta-line">' +
+      (r.code ? "<span>Report code <code>" + esc(r.code) + "</code></span>" : "") +
+      (r.logUrl ? '<span><a href="' + esc(r.logUrl) + '" target="_blank" rel="noopener">View source log ↗</a></span>' : "") +
+    "</div></div></div>";
+
+  var tiles = (r.headerStats && r.headerStats.length) ? r.headerStats : (r.summary && r.summary.stats ? r.summary.stats.slice(0, 6) : []);
+  if (r.avgParse != null && r.avgParse !== "" && !(r.headerStats && r.headerStats.length)) {
+    tiles = [{ label: "Avg parse", value: String(r.avgParse) }].concat(tiles).slice(0, 6);
+  }
+  if (tiles.length) {
+    html += '<div class="tile-grid">' + tiles.map(function(t, i){
+      var vCls = (i === 0 && r.avgParse != null && String(t.value) === String(r.avgParse)) ? " " + parseClass(r.avgParse) : "";
+      return '<div class="tile"><div class="v' + vCls + '">' + esc(t.value) + '</div><div class="k">' + esc(t.label) + "</div>" +
+        (t.sub ? '<div class="s">' + esc(t.sub) + "</div>" : "") + "</div>";
+    }).join("") + "</div>";
+  }
+  html += "</div>";
+
+  /* 2 — Verdict */
+  if (r.verdict || (r.summary && r.summary.paragraphs && r.summary.paragraphs.length)) {
+    html += '<div class="verdict"><div class="vlabel">Verdict</div>';
+    if (r.verdict) html += "<p>" + esc(r.verdict) + "</p>";
+    if (r.summary && r.summary.paragraphs) html += paragraphs(r.summary.paragraphs.slice(r.verdict ? 0 : 0));
+    html += "</div>";
+  }
+
+  /* Sticky mini-nav */
+  var nav = [{ id: "sec-overview", label: "Summary" }, { id: "sec-charts", label: "Charts" }];
+  (r.bosses || []).forEach(function(b, i){ nav.push({ id: "boss-" + i, label: b.shortName || b.name, n: i + 1 }); });
+  if (r.spells && r.spells.length) nav.push({ id: "sec-spells", label: "Spells" });
+  if (r.deaths) nav.push({ id: "sec-deaths", label: "Deaths" });
+  if (r.improvementPlan && r.improvementPlan.length) nav.push({ id: "sec-plan", label: "Plan" });
+  html += '<nav class="mini-nav" aria-label="Report sections">' + nav.map(function(n){
+    return '<button type="button" data-scroll="' + esc(n.id) + '">' + (n.n ? '<span class="np">' + n.n + "</span>" : "") + esc(n.label) + "</button>";
+  }).join("") + "</nav>";
+
+  /* Summary stats (detail) */
+  if (r.summary && r.summary.stats && r.summary.stats.length) {
+    html += '<section class="section" id="sec-overview">' + sectionHead(1, 6, "Summary", "The night in numbers") +
+      statGrid(r.summary.stats) + bullets(r.summary.bullets) + "</section>";
+  }
+
+  /* 3 — Charts */
+  html += renderCharts(r);
+
+  /* 4 — Boss by boss */
+  if (r.bosses && r.bosses.length) {
+    html += '<section class="section" id="sec-bosses">' + sectionHead(3, 6, "Boss by boss", r.bosses.length + " fights · in fight order");
+    r.bosses.forEach(function(b, i){ html += renderBoss(r, b, i); });
+    html += bullets(r.bossNotes);
+    html += "</section>";
+  }
+
+  /* Legacy overall benchmarks (only when no per-boss benchmarks) */
+  var hasPerBossBench = (r.bosses || []).some(function(b){ return b.benchmark; });
+  if (!hasPerBossBench && ((r.benchmarks && r.benchmarks.length) || (r.benchmarkNotes && r.benchmarkNotes.length))) {
+    html += '<section class="section">' + sectionHead("★", "", "Against the best");
+    (r.benchmarks || []).forEach(function(b){
+      html += '<div class="bench-card"><h3>' + esc(b.boss || "Benchmark") + "</h3>";
+      if (b.topName) html += '<p class="bench-sub">Top parse in this spec: ' + esc(b.topName) + "</p>";
+      if (b.topValue || b.yourValue) {
+        html += '<div class="bench-vs"><div class="side"><div class="who">Best</div><div class="val">' + esc(b.topValue || "—") + '</div></div>' +
+          '<div class="side"><div class="who">' + esc(r.character) + '</div><div class="val">' + esc(b.yourValue || "—") + "</div></div></div>";
+      }
+      html += paragraphs(b.paragraphs) + bullets(b.bullets) + "</div>";
+    });
+    html += bullets(r.benchmarkNotes) + "</section>";
+  }
+
+  /* 5a — Spell usage overall */
+  if ((r.spells && r.spells.length) || (r.spellNotes && r.spellNotes.length)) {
+    html += '<section class="section" id="sec-spells">' + sectionHead(4, 6, "Spell usage & efficiency", "Whole night");
+    if (r.spells && r.spells.length) {
+      var hasCasts = r.spells.some(function(s){ return s.casts; });
+      html += '<div class="table-wrap"><table class="data"><thead><tr><th>Ability</th><th class="num">Share</th>' +
+        (hasCasts ? '<th class="num">Casts</th>' : "") + '<th class="num">Overheal</th><th class="bar-cell">Share bar</th></tr></thead><tbody>';
+      r.spells.forEach(function(s, i){
+        html += "<tr><td><strong>" + esc(s.name) + '</strong></td><td class="num">' + esc(s.share || "—") + "</td>" +
+          (hasCasts ? '<td class="num">' + esc(s.casts || "—") + "</td>" : "") +
+          '<td class="num ' + ohClass(s.overheal) + '">' + esc(s.overheal || "—") + '</td>' +
+          '<td class="bar-cell"><div class="bar"><span style="width:' + sharePct(s.share) + '%;background:' + SPELL_COLORS[i % SPELL_COLORS.length] + '"></span></div></td></tr>';
+      });
+      html += "</tbody></table></div>";
+    }
+    html += bullets(r.spellNotes) + "</section>";
+  }
+
+  /* 5b — Deaths overall */
+  if (r.deaths) {
+    html += '<section class="section" id="sec-deaths">' + sectionHead(5, 6, "Deaths & damage taken", "Whole night");
+    html += statGrid(r.deaths.stats);
+    html += paragraphs(r.deaths.paragraphs);
+    html += bullets(r.deaths.bullets);
+    if (r.deaths.sources && r.deaths.sources.length) {
+      html += '<div class="table-wrap" style="margin-top:14px"><table class="data"><thead><tr><th>Source</th><th class="num">Share of damage taken</th><th class="num">Deaths</th></tr></thead><tbody>';
+      r.deaths.sources.forEach(function(s){
+        html += "<tr><td><strong>" + esc(s.name) + '</strong></td><td class="num">' + esc(s.share || "—") + '</td><td class="num">' + esc(s.deaths != null ? s.deaths : "—") + "</td></tr>";
+      });
+      html += "</tbody></table></div>";
+    }
+    html += "</section>";
+  }
+
+  /* 5c — Improvement plan */
+  if (r.improvementPlan && r.improvementPlan.length) {
+    html += '<section class="section" id="sec-plan">' + sectionHead(6, 6, "Improvement plan", "Prioritised — highest impact first");
+    r.improvementPlan.forEach(function(item, i){
+      var prio = item.priority != null ? item.priority : (i + 1);
+      var cls = prio === 1 ? "prio-1" : prio === 2 ? "prio-2" : prio === 3 ? "prio-3" : "prio-n";
+      html += '<div class="plan-item"><div class="plan-top"><span class="prio ' + cls + '">P' + esc(prio) + "</span><h3>" + esc(item.title) + "</h3></div>";
+      var rows = [["Observation", item.observation], ["Why it matters", item.why], ["Action", item.action], ["Expected effect", item.effect]]
+        .filter(function(row){ return row[1]; });
+      if (rows.length) {
+        html += '<div class="plan-rows">' + rows.map(function(row){
+          return '<div class="plan-row"><div class="k">' + esc(row[0]) + '</div><div class="v">' + esc(row[1]) + "</div></div>";
+        }).join("") + "</div>";
+      }
+      html += "</div>";
+    });
+    html += "</section>";
+  }
+
+  html += '<footer class="page-foot"><p><a href="#/">← Back to all reports</a> · Judged against BigWigs encounter data and Wowhead Forever class guides.</p></footer>';
+  return html;
+}
+
+function renderNotFound(slug){
+  return '<a class="back-link" href="#/">← All reports</a>' +
+    '<div class="not-found"><h2>Report not found</h2>' +
+    "<p>No report exists at <strong>#" + esc("/" + slug) + "</strong> yet. It may not have been published, or the link has a typo.</p>" +
+    '<a class="back-link" href="#/" style="color:var(--gold-soft)">Browse the archive →</a></div>';
+}
+
+/* ---------------- Router ---------------- */
+var app = document.getElementById("app");
+var currentFilter = "";
+
+function bindNav(){
+  var btns = app.querySelectorAll("[data-scroll]");
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener("click", function(){
+      var el = document.getElementById(this.getAttribute("data-scroll"));
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+}
+
+function route(){
+  var hash = location.hash || "#/";
+  var slug = hash.replace(/^#\/?/, "").split("?")[0];
+  if (!slug) {
+    app.innerHTML = renderIndex(currentFilter);
+    var input = document.getElementById("search");
+    if (input) {
+      input.addEventListener("input", function(){
+        currentFilter = input.value;
+        var pos = input.selectionStart;
+        app.innerHTML = renderIndex(currentFilter);
+        var next = document.getElementById("search");
+        if (next) { next.focus(); try { next.setSelectionRange(pos, pos); } catch(e){} }
+      });
+    }
+    document.title = "Warcraft Logs Reports";
+    window.scrollTo(0, 0);
+    return;
+  }
+  var report = null;
+  for (var i = 0; i < REPORTS.length; i++) {
+    if (REPORTS[i].slug === slug) { report = REPORTS[i]; break; }
+  }
+  app.innerHTML = report ? renderReport(report) : renderNotFound(slug);
+  bindNav();
+  document.title = report
+    ? report.character + " — " + report.raid + " · Warcraft Logs Reports"
+    : "Report not found · Warcraft Logs Reports";
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
