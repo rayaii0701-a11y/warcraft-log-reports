@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AH Kjøpsliste — EU PvP Horde | Cosmic</title>
-<style>body{font-family:system-ui,Arial,sans-serif;background:#14100c;color:#f0e6d2;margin:0;padding:24px;line-height:1.5}.wrap{max-width:900px;margin:0 auto}h1{color:#ffd100}h2{color:#ff7b72;margin-top:32px}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #4a3b28;padding:7px 9px;text-align:left;font-size:15px}th{background:#2a2118;color:#ffd100}.buy{color:#7ee787;font-weight:bold}.down{color:#ff7b72;font-weight:bold}.up{color:#7ee787}a{color:#79c0ff}.note{background:#2a2118;border-left:4px solid #ff7b72;padding:10px 14px;margin:14px 0}.small{color:#b8a888;font-size:13px}</style></head>
+<style>body{font-family:system-ui,Arial,sans-serif;background:#14100c;color:#f0e6d2;margin:0;padding:24px;line-height:1.5}.wrap{max-width:900px;margin:0 auto}h1{color:#ffd100}h2{color:#ff7b72;margin-top:32px}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #4a3b28;padding:7px 9px;text-align:left;font-size:15px}th{background:#2a2118;color:#ffd100}.buy{color:#7ee787;font-weight:bold}.down{color:#ff7b72;font-weight:bold}.up{color:#7ee787}a{color:#79c0ff}.note{background:#2a2118;border-left:4px solid #ff7b72;padding:10px 14px;margin:14px 0}.small{color:#b8a888;font-size:13px}.controls{position:sticky;top:0;background:#1e1811;border:1px solid #4a3b28;padding:12px;margin:14px 0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.controls input,.controls select{background:#14100c;color:#f0e6d2;border:1px solid #4a3b28;padding:8px 10px;font-size:15px;border-radius:6px}.controls input{flex:1;min-width:180px}th{cursor:pointer;user-select:none}th:hover{color:#fff}.count{color:#b8a888;font-size:13px}</style></head>
 <body><div class="wrap">
 <h1>💰 AH Kjøpsliste — WoW Forever EU PvP · Horde</h1>
 <p class="small">Oppdatert: 19. desember 2026, kl. 09:02 CET (BootyBayBroker-snapshot) · Marked: EU PvP, Horde-huset · 73 varer</p>
 <div class="note"><strong>🔮 Fase- og markedsanalyse:</strong> Darkmoon Faire opnar 4. januar 2027 i Elwynn Forest — Darkmoon-kort som har falle i dag (Beasts, Elementals, Portals og Warlords) bør kjøpast no og haldast til messa. Raid-nedjusteringane 16.–17. desember er no live, og Blizzard har sagt at consumes er for dyre og vil diskutere systemet på podcasten i januar; det dempar consume-presset, og dagens fall på flasks og potions tyder på at marknaden allereie har reagert. Ingen ny raid-fase er varsla.</div>
 <div class="note"><strong>Daglig AH-scan.</strong> «Kjøp når» = 80 % av dagens markedspris. KJØP ved fall ≥ 20 % sidan sist scan eller ≥ 15 % under historikk-snittet, SELG ved stigning ≥ 15 %. 8 varer er ikkje lista på AH no (mellom anna Demonic Rune og dei ferdige Darkmoon-trinketane) — dei står med førre pris eller «—». Sjekk alltid minste buyout før kjøp.</div>
 <h2>🔥 Alle varer — dagens priser</h2>
-<table><tr><th>Vare</th><th>Kategori</th><th>Markedspris nå</th><th>Endring siden sist scan</th><th>Listet</th><th>Kjøp når (≤)</th></tr>
+<div class="controls"><input id="q" type="search" placeholder="🔍 Søk etter vare … (f.eks. flask, lotus, dreamfoil)"><select id="cat"><option value="">Alle kategorier</option></select><select id="move"><option value="">Alle endringer</option><option value="down">📉 Bare fallende</option><option value="up">📈 Bare stigende</option></select><button id="clear" style="background:#2a2118;color:#ffd100;border:1px solid #4a3b28;padding:8px 12px;border-radius:6px;cursor:pointer">Nullstill</button><span class="count" id="count"></span></div><p class="small">Tips: klikk på en kolonneoverskrift for å sortere (pris, endring, listet). Søk og filter virker med en gang du skriver.</p>
+<table id="ahTable"><tr><th>Vare</th><th>Kategori</th><th>Markedspris nå</th><th>Endring siden sist scan</th><th>Listet</th><th>Kjøp når (≤)</th></tr>
 <tr><td>Black Lotus</td><td>Herb</td><td>7g 95s 83c</td><td>-8.3%</td><td>979</td><td class="buy">6g 36s 66c</td></tr>
 <tr><td>Dreamfoil</td><td>Herb</td><td>44s 97c</td><td class="down">-16.2%</td><td>12103</td><td class="buy">35s 98c</td></tr>
 <tr><td>Gromsblood</td><td>Herb</td><td>36s 83c</td><td class="down">-26.7%</td><td>5091</td><td class="buy">29s 46c</td></tr>
@@ -88,4 +89,20 @@
 <li>Kjøpsregel: minste buyout ≤ 80 % av markedsverdi + lite listet volum = kjøp. Over 90 % = vent.</li>
 <li>Full oversikt med anbefalingar og timing ligg i <a href="ah.xlsx">dagens Excel-ark</a>.</li></ul>
 <p class="small">Laget av Jeeves 🎩 for Cosmic — Kråkereiret / Oilshire. Priser oppdateres hver time hos BootyBayBroker.</p>
-</div></body></html>
+</div>
+<script>
+(function(){
+ const table=document.getElementById('ahTable'); if(!table) return;
+ const rows=[...table.querySelectorAll('tr')].slice(1);
+ const catSel=document.getElementById('cat'), q=document.getElementById('q'), move=document.getElementById('move'), count=document.getElementById('count');
+ const cats=[...new Set(rows.map(r=>r.cells[1].textContent.trim()))].sort();
+ cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;catSel.appendChild(o)});
+ function priceVal(s){s=s.trim(); if(s==='—'||!s) return -1; let g=0,si=0,c=0; let m=s.match(/(\d+)g/); if(m)g=+m[1]; m=s.match(/(\d+)s/); if(m)si=+m[1]; m=s.match(/(\d+)c/); if(m)c=+m[1]; return g*10000+si*100+c}
+ function apply(){const needle=q.value.toLowerCase(), cat=catSel.value, mv=move.value; let n=0; rows.forEach(r=>{const name=r.cells[0].textContent.toLowerCase(), c=r.cells[1].textContent.trim(), ch=r.cells[3].textContent.trim(); let ok=name.includes(needle)&&(!cat||c===cat); if(mv==='down') ok=ok&&ch.startsWith('-'); if(mv==='up') ok=ok&&ch.startsWith('+'); r.style.display=ok?'':'none'; if(ok)n++}); count.textContent=n+' av '+rows.length+' varer vises'}
+ [q,catSel,move].forEach(el=>el.addEventListener('input',apply)); document.getElementById('clear').onclick=()=>{q.value='';catSel.value='';move.value='';apply()};
+ const heads=table.querySelectorAll('th'); let dir={};
+ heads.forEach((th,i)=>{th.title='Klikk for å sortere'; th.addEventListener('click',()=>{dir[i]=!dir[i]; const sorted=[...rows].sort((a,b)=>{let av=a.cells[i].textContent.trim(), bv=b.cells[i].textContent.trim(); let an,bn; if(i===2||i===5){an=priceVal(av);bn=priceVal(bv)} else if(i===3){an=parseFloat(av)||0;bn=parseFloat(bv)||0} else if(i===4){an=parseInt(av.replace(/\D/g,''))||0;bn=parseInt(bv.replace(/\D/g,''))||0} else {return dir[i]?av.localeCompare(bv):bv.localeCompare(av)} return dir[i]?an-bn:bn-an}); sorted.forEach(r=>table.appendChild(r))})});
+ apply();
+})();
+</script>
+</body></html>
