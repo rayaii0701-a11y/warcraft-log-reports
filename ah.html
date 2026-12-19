@@ -4,90 +4,94 @@
 <style>body{font-family:system-ui,Arial,sans-serif;background:#14100c;color:#f0e6d2;margin:0;padding:24px;line-height:1.5}.wrap{max-width:900px;margin:0 auto}h1{color:#ffd100}h2{color:#ff7b72;margin-top:32px}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #4a3b28;padding:7px 9px;text-align:left;font-size:15px}th{background:#2a2118;color:#ffd100}.buy{color:#7ee787;font-weight:bold}.down{color:#ff7b72;font-weight:bold}.up{color:#7ee787}a{color:#79c0ff}.note{background:#2a2118;border-left:4px solid #ff7b72;padding:10px 14px;margin:14px 0}.small{color:#b8a888;font-size:13px}.controls{position:sticky;top:0;background:#1e1811;border:1px solid #4a3b28;padding:12px;margin:14px 0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.controls input,.controls select{background:#14100c;color:#f0e6d2;border:1px solid #4a3b28;padding:8px 10px;font-size:15px;border-radius:6px}.controls input{flex:1;min-width:180px}th{cursor:pointer;user-select:none}th:hover{color:#fff}.count{color:#b8a888;font-size:13px}</style></head>
 <body><div class="wrap">
 <h1>💰 AH Kjøpsliste — WoW Forever EU PvP · Horde</h1>
-<p class="small">Oppdatert: 19. desember 2026, kl. 09:02 CET (BootyBayBroker-snapshot) · Marked: EU PvP, Horde-huset · 73 varer</p>
-<div class="note"><strong>🔮 Fase- og markedsanalyse:</strong> Darkmoon Faire opnar 4. januar 2027 i Elwynn Forest — Darkmoon-kort som har falle i dag (Beasts, Elementals, Portals og Warlords) bør kjøpast no og haldast til messa. Raid-nedjusteringane 16.–17. desember er no live, og Blizzard har sagt at consumes er for dyre og vil diskutere systemet på podcasten i januar; det dempar consume-presset, og dagens fall på flasks og potions tyder på at marknaden allereie har reagert. Ingen ny raid-fase er varsla.</div>
-<div class="note"><strong>Daglig AH-scan.</strong> «Kjøp når» = 80 % av dagens markedspris. KJØP ved fall ≥ 20 % sidan sist scan eller ≥ 15 % under historikk-snittet, SELG ved stigning ≥ 15 %. 8 varer er ikkje lista på AH no (mellom anna Demonic Rune og dei ferdige Darkmoon-trinketane) — dei står med førre pris eller «—». Sjekk alltid minste buyout før kjøp.</div>
+<p class="small">Oppdatert: 19. desember 2026, kl. 23:02 CET (BootyBayBroker-snapshot) · Marked: EU PvP, Horde-huset · 77 varer</p>
+<div class="note"><strong>🔮 Fase- og markedsanalyse:</strong> Darkmoon Faire opnar 4. januar 2027 i Elwynn Forest — Darkmoon-kort som e billige no bør kjøpast og haldast til messa. Blizzard-brevet 19. desember seier at tempoet på store endringar roar sæ framover, og ingen ny raid-fase e varsla; urte-auken frå 17. desember (om lag dobbelt per node pluss bonus Black Lotus) held fram med å presse urter og flasks ned. Winter Veil går til 2. januar, med presangar 25. desember.</div>
+<div class="note"><strong>Kvelds-scan (ekstra, laurdag).</strong> «Kjøp når» = 80 % av dagens markedspris. KJØP ved fall ≥ 20 % sidan sist scan eller ≥ 15 % under historikk-snittet, SELG ved stigning ≥ 15 %. 8 varer er ikkje lista på AH no (mellom anna Demonic Rune og dei ferdige Darkmoon-trinketane) — dei står med «—». Sjekk alltid minste buyout før kjøp.</div>
 <h2>🔥 Alle varer — dagens priser</h2>
 <div class="controls"><input id="q" type="search" placeholder="🔍 Søk etter vare … (f.eks. flask, lotus, dreamfoil)"><select id="cat"><option value="">Alle kategorier</option></select><select id="move"><option value="">Alle endringer</option><option value="down">📉 Bare fallende</option><option value="up">📈 Bare stigende</option></select><button id="clear" style="background:#2a2118;color:#ffd100;border:1px solid #4a3b28;padding:8px 12px;border-radius:6px;cursor:pointer">Nullstill</button><span class="count" id="count"></span></div><p class="small">Tips: klikk på en kolonneoverskrift for å sortere (pris, endring, listet). Søk og filter virker med en gang du skriver.</p>
 <table id="ahTable"><tr><th>Vare</th><th>Kategori</th><th>Markedspris nå</th><th>Endring siden sist scan</th><th>Listet</th><th>Kjøp når (≤)</th></tr>
-<tr><td>Black Lotus</td><td>Herb</td><td>7g 95s 83c</td><td>-8.3%</td><td>979</td><td class="buy">6g 36s 66c</td></tr>
-<tr><td>Dreamfoil</td><td>Herb</td><td>44s 97c</td><td class="down">-16.2%</td><td>12103</td><td class="buy">35s 98c</td></tr>
-<tr><td>Gromsblood</td><td>Herb</td><td>36s 83c</td><td class="down">-26.7%</td><td>5091</td><td class="buy">29s 46c</td></tr>
-<tr><td>Mountain Silversage</td><td>Herb</td><td>13s 24c</td><td class="up">+41.8%</td><td>14059</td><td class="buy">10s 59c</td></tr>
-<tr><td>Plaguebloom</td><td>Herb</td><td>13s 17c</td><td class="down">-26.4%</td><td>8823</td><td class="buy">10s 54c</td></tr>
-<tr><td>Icecap</td><td>Herb</td><td>8s 86c</td><td class="down">-31.5%</td><td>3973</td><td class="buy">7s 9c</td></tr>
-<tr><td>Golden Sansam</td><td>Herb</td><td>9s 23c</td><td class="down">-36.0%</td><td>3263</td><td class="buy">7s 38c</td></tr>
-<tr><td>Arthas&#x27; Tears</td><td>Herb</td><td>12s 43c</td><td class="down">-29.7%</td><td>5894</td><td class="buy">9s 94c</td></tr>
-<tr><td>Sungrass</td><td>Herb</td><td>8s 37c</td><td class="down">-35.6%</td><td>5855</td><td class="buy">6s 70c</td></tr>
-<tr><td>Blindweed</td><td>Herb</td><td>23s 94c</td><td class="down">-46.3%</td><td>14425</td><td class="buy">19s 15c</td></tr>
-<tr><td>Ghost Mushroom</td><td>Herb</td><td>27s 83c</td><td class="down">-41.2%</td><td>5155</td><td class="buy">22s 26c</td></tr>
-<tr><td>Firebloom</td><td>Herb</td><td>11s 25c</td><td class="down">-48.7%</td><td>5287</td><td class="buy">9s</td></tr>
-<tr><td>Purple Lotus</td><td>Herb</td><td>5s 36c</td><td class="down">-28.4%</td><td>5353</td><td class="buy">4s 29c</td></tr>
-<tr><td>Flask of Supreme Power</td><td>Flasks</td><td>18g 50s 51c</td><td class="down">-17.5%</td><td>323</td><td class="buy">14g 80s 41c</td></tr>
-<tr><td>Flask of the Titans</td><td>Flasks</td><td>17g 37s 46c</td><td class="down">-27.7%</td><td>395</td><td class="buy">13g 89s 97c</td></tr>
-<tr><td>Flask of Distilled Wisdom</td><td>Flasks</td><td>19g 93s 11c</td><td class="down">-20.2%</td><td>300</td><td class="buy">15g 94s 49c</td></tr>
+<tr><td>Black Lotus</td><td>Herb</td><td>7g 45s 30c</td><td>-6.3%</td><td>2935</td><td class="buy">5g 96s 24c</td></tr>
+<tr><td>Dreamfoil</td><td>Herb</td><td>40s 51c</td><td>-9.9%</td><td>21742</td><td class="buy">32s 41c</td></tr>
+<tr><td>Gromsblood</td><td>Herb</td><td>40s 48c</td><td>+9.9%</td><td>9177</td><td class="buy">32s 38c</td></tr>
+<tr><td>Mountain Silversage</td><td>Herb</td><td>4s 51c</td><td class="down">-65.9%</td><td>20228</td><td class="buy">3s 61c</td></tr>
+<tr><td>Plaguebloom</td><td>Herb</td><td>11s 27c</td><td>-14.4%</td><td>10719</td><td class="buy">9s 2c</td></tr>
+<tr><td>Icecap</td><td>Herb</td><td>10s 53c</td><td class="up">+18.8%</td><td>4171</td><td class="buy">8s 42c</td></tr>
+<tr><td>Golden Sansam</td><td>Herb</td><td>10s 72c</td><td class="up">+16.1%</td><td>2161</td><td class="buy">8s 58c</td></tr>
+<tr><td>Arthas&#x27; Tears</td><td>Herb</td><td>9s 34c</td><td class="down">-24.9%</td><td>15114</td><td class="buy">7s 47c</td></tr>
+<tr><td>Sungrass</td><td>Herb</td><td>9s 2c</td><td>+7.8%</td><td>7570</td><td class="buy">7s 22c</td></tr>
+<tr><td>Blindweed</td><td>Herb</td><td>27s 36c</td><td>+14.3%</td><td>14728</td><td class="buy">21s 89c</td></tr>
+<tr><td>Ghost Mushroom</td><td>Herb</td><td>22s 31c</td><td class="down">-19.8%</td><td>8314</td><td class="buy">17s 85c</td></tr>
+<tr><td>Firebloom</td><td>Herb</td><td>9s 98c</td><td>-11.3%</td><td>3181</td><td class="buy">7s 98c</td></tr>
+<tr><td>Purple Lotus</td><td>Herb</td><td>4s 40c</td><td class="down">-17.9%</td><td>4770</td><td class="buy">3s 52c</td></tr>
+<tr><td>Flask of Supreme Power</td><td>Flasks</td><td>17g 73s 97c</td><td>-4.1%</td><td>994</td><td class="buy">14g 19s 18c</td></tr>
+<tr><td>Flask of the Titans</td><td>Flasks</td><td>18g 12s 50c</td><td>+4.3%</td><td>450</td><td class="buy">14g 50s</td></tr>
+<tr><td>Flask of Distilled Wisdom</td><td>Flasks</td><td>18g 5s 39c</td><td>-9.4%</td><td>687</td><td class="buy">14g 44s 31c</td></tr>
 <tr><td>Demonic Rune</td><td>Healer consumes</td><td>—</td><td>—</td><td>—</td><td class="buy">—</td></tr>
 <tr><td>Mageblood Potion</td><td>Healer consumes</td><td>—</td><td>—</td><td>—</td><td class="buy">—</td></tr>
-<tr><td>Nightfin Soup</td><td>Healer consumes</td><td>1s 97c</td><td class="up">+36.8%</td><td>3303</td><td class="buy">1s 58c</td></tr>
+<tr><td>Nightfin Soup</td><td>Healer consumes</td><td>1s 4c</td><td class="down">-47.2%</td><td>2527</td><td class="buy">83c</td></tr>
 <tr><td>Brilliant Mana Oil</td><td>Healer consumes</td><td>—</td><td>—</td><td>—</td><td class="buy">—</td></tr>
-<tr><td>Elixir of the Sages</td><td>Healer consumes</td><td>47s 81c</td><td>+1.8%</td><td>194</td><td class="buy">38s 25c</td></tr>
-<tr><td>Greater Arcane Elixir</td><td>Healer consumes</td><td>1g 9s 92c</td><td class="down">-19.3%</td><td>1029</td><td class="buy">87s 94c</td></tr>
-<tr><td>Elixir of Fortitude</td><td>Healer consumes</td><td>30s 13c</td><td class="down">-16.3%</td><td>767</td><td class="buy">24s 10c</td></tr>
-<tr><td>Rumsey Rum Black Label</td><td>Healer consumes</td><td>32s 37c</td><td>-9.6%</td><td>1989</td><td class="buy">25s 90c</td></tr>
+<tr><td>Elixir of the Sages</td><td>Healer consumes</td><td>73s 84c</td><td class="up">+54.4%</td><td>1208</td><td class="buy">59s 7c</td></tr>
+<tr><td>Greater Arcane Elixir</td><td>Healer consumes</td><td>1g 0s 82c</td><td>-8.3%</td><td>2621</td><td class="buy">80s 66c</td></tr>
+<tr><td>Elixir of Fortitude</td><td>Healer consumes</td><td>19s 15c</td><td class="down">-36.4%</td><td>2451</td><td class="buy">15s 32c</td></tr>
+<tr><td>Rumsey Rum Black Label</td><td>Healer consumes</td><td>36s 79c</td><td>+13.7%</td><td>1984</td><td class="buy">29s 43c</td></tr>
 <tr><td>Living Action Potion</td><td>Raid consumes</td><td>—</td><td>—</td><td>—</td><td class="buy">—</td></tr>
-<tr><td>Free Action Potion</td><td>Raid consumes</td><td>15s 95c</td><td>-12.1%</td><td>1021</td><td class="buy">12s 76c</td></tr>
-<tr><td>Limited Invulnerability Potion</td><td>Raid consumes</td><td>95s 86c</td><td class="down">-35.4%</td><td>1105</td><td class="buy">76s 69c</td></tr>
-<tr><td>Greater Nature Protection Potion</td><td>Raid consumes</td><td>90s 98c</td><td class="down">-23.9%</td><td>252</td><td class="buy">72s 78c</td></tr>
-<tr><td>Greater Fire Protection Potion</td><td>Raid consumes</td><td>70s 40c</td><td class="down">-26.9%</td><td>880</td><td class="buy">56s 32c</td></tr>
-<tr><td>Major Mana Potion</td><td>Potions</td><td>1g 12s 3c</td><td class="down">-19.5%</td><td>1704</td><td class="buy">89s 62c</td></tr>
-<tr><td>Elixir of the Mongoose</td><td>Elixirs</td><td>53s 95c</td><td class="down">-18.1%</td><td>3100</td><td class="buy">43s 16c</td></tr>
-<tr><td>Greater Eternal Essence</td><td>Enchanting</td><td>3g 11s 91c</td><td>-0.4%</td><td>2447</td><td class="buy">2g 49s 53c</td></tr>
-<tr><td>Nexus Crystal</td><td>Enchanting</td><td>40g 38s 46c</td><td class="up">+24.7%</td><td>238</td><td class="buy">32g 30s 77c</td></tr>
-<tr><td>Large Brilliant Shard</td><td>Enchanting</td><td>2g 2s 99c</td><td>+2.3%</td><td>1888</td><td class="buy">1g 62s 39c</td></tr>
-<tr><td>Illusion Dust</td><td>Enchanting</td><td>17s 77c</td><td>-9.1%</td><td>10684</td><td class="buy">14s 22c</td></tr>
-<tr><td>Dream Dust</td><td>Enchanting</td><td>26s 16c</td><td>-9.3%</td><td>3408</td><td class="buy">20s 93c</td></tr>
-<tr><td>Greater Nether Essence</td><td>Enchanting</td><td>1g 73s 46c</td><td>+5.2%</td><td>1749</td><td class="buy">1g 38s 77c</td></tr>
-<tr><td>Living Essence</td><td>Elemental</td><td>5g 14s 92c</td><td>-2.4%</td><td>425</td><td class="buy">4g 11s 94c</td></tr>
-<tr><td>Essence of Water</td><td>Elemental</td><td>3g 57s 72c</td><td>-1.5%</td><td>720</td><td class="buy">2g 86s 18c</td></tr>
-<tr><td>Essence of Earth</td><td>Elemental</td><td>79s 48c</td><td class="down">-32.3%</td><td>645</td><td class="buy">63s 58c</td></tr>
-<tr><td>Essence of Air</td><td>Elemental</td><td>55s 90c</td><td class="down">-18.8%</td><td>1329</td><td class="buy">44s 72c</td></tr>
-<tr><td>Essence of Fire</td><td>Elemental</td><td>34s 74c</td><td class="down">-24.6%</td><td>1775</td><td class="buy">27s 79c</td></tr>
-<tr><td>Essence of Undeath</td><td>Elemental</td><td>81s 68c</td><td>-9.1%</td><td>418</td><td class="buy">65s 34c</td></tr>
-<tr><td>Mooncloth</td><td>Cloth</td><td>39g 75s 55c</td><td>-1.3%</td><td>243</td><td class="buy">31g 80s 44c</td></tr>
-<tr><td>Runecloth</td><td>Cloth</td><td>5s 45c</td><td>+7.7%</td><td>10772</td><td class="buy">4s 36c</td></tr>
-<tr><td>Arcanite Bar</td><td>Metal &amp; Stone</td><td>24g 26s 83c</td><td>-2.2%</td><td>333</td><td class="buy">19g 41s 46c</td></tr>
-<tr><td>Arcane Crystal</td><td>Other</td><td>6g 17s 58c</td><td>+1.0%</td><td>310</td><td class="buy">4g 94s 6c</td></tr>
-<tr><td>Dark Rune</td><td>Other</td><td>2g 3s 21c</td><td>+3.8%</td><td>825</td><td class="buy">1g 62s 57c</td></tr>
-<tr><td>Guardian Stone</td><td>Other</td><td>4g 85s 51c</td><td class="up">+54.6%</td><td>164</td><td class="buy">3g 88s 41c</td></tr>
-<tr><td>Elemental Earth</td><td>Other</td><td>91s 20c</td><td>-1.2%</td><td>1397</td><td class="buy">72s 96c</td></tr>
-<tr><td>Cured Rugged Hide</td><td>Leather</td><td>11g 65s 88c</td><td class="up">+42.4%</td><td>406</td><td class="buy">9g 32s 70c</td></tr>
-<tr><td>Devilsaur Leather</td><td>Leather</td><td>71s 92c</td><td class="down">-18.3%</td><td>1927</td><td class="buy">57s 54c</td></tr>
-<tr><td>Ace of Beasts</td><td>Darkmoon</td><td>4g 69s</td><td class="down">-33.0%</td><td>27</td><td class="buy">3g 75s 20c</td></tr>
-<tr><td>Two of Beasts</td><td>Darkmoon</td><td>8g 33s 81c</td><td class="down">-40.7%</td><td>22</td><td class="buy">6g 67s 5c</td></tr>
-<tr><td>Three of Beasts</td><td>Darkmoon</td><td>5g 65s 97c</td><td>-9.1%</td><td>28</td><td class="buy">4g 52s 78c</td></tr>
-<tr><td>Four of Beasts</td><td>Darkmoon</td><td>8g 96s 25c</td><td class="up">+85.3%</td><td>27</td><td class="buy">7g 17s</td></tr>
-<tr><td>Five of Beasts</td><td>Darkmoon</td><td>4g 99s 98c</td><td class="up">+46.4%</td><td>19</td><td class="buy">3g 99s 98c</td></tr>
-<tr><td>Six of Beasts</td><td>Darkmoon</td><td>4g 98s 32c</td><td class="down">-22.7%</td><td>13</td><td class="buy">3g 98s 66c</td></tr>
-<tr><td>Seven of Beasts</td><td>Darkmoon</td><td>4g 99s 98c</td><td class="down">-22.3%</td><td>14</td><td class="buy">3g 99s 98c</td></tr>
-<tr><td>Eight of Beasts</td><td>Darkmoon</td><td>6g 44s</td><td class="down">-24.2%</td><td>21</td><td class="buy">5g 15s 20c</td></tr>
+<tr><td>Free Action Potion</td><td>Raid consumes</td><td>21s 89c</td><td class="up">+37.2%</td><td>1679</td><td class="buy">17s 51c</td></tr>
+<tr><td>Limited Invulnerability Potion</td><td>Raid consumes</td><td>83s 11c</td><td>-13.3%</td><td>630</td><td class="buy">66s 49c</td></tr>
+<tr><td>Greater Nature Protection Potion</td><td>Raid consumes</td><td>1g 40s 63c</td><td class="up">+54.6%</td><td>1286</td><td class="buy">1g 12s 50c</td></tr>
+<tr><td>Greater Fire Protection Potion</td><td>Raid consumes</td><td>86s 17c</td><td class="up">+22.4%</td><td>2646</td><td class="buy">68s 94c</td></tr>
+<tr><td>Major Mana Potion</td><td>Potions</td><td>1g 4s 57c</td><td>-6.7%</td><td>2688</td><td class="buy">83s 66c</td></tr>
+<tr><td>Elixir of the Mongoose</td><td>Elixirs</td><td>41s 30c</td><td class="down">-23.4%</td><td>3815</td><td class="buy">33s 4c</td></tr>
+<tr><td>Greater Eternal Essence</td><td>Enchanting</td><td>3g 25s 38c</td><td>+4.3%</td><td>1715</td><td class="buy">2g 60s 30c</td></tr>
+<tr><td>Nexus Crystal</td><td>Enchanting</td><td>39g 59s 24c</td><td>-2.0%</td><td>393</td><td class="buy">31g 67s 39c</td></tr>
+<tr><td>Large Brilliant Shard</td><td>Enchanting</td><td>2g 15s 54c</td><td>+6.2%</td><td>3096</td><td class="buy">1g 72s 43c</td></tr>
+<tr><td>Illusion Dust</td><td>Enchanting</td><td>23s 28c</td><td class="up">+31.0%</td><td>4266</td><td class="buy">18s 62c</td></tr>
+<tr><td>Dream Dust</td><td>Enchanting</td><td>31s 31c</td><td class="up">+19.7%</td><td>3157</td><td class="buy">25s 5c</td></tr>
+<tr><td>Greater Nether Essence</td><td>Enchanting</td><td>1g 77s 79c</td><td>+2.5%</td><td>2092</td><td class="buy">1g 42s 23c</td></tr>
+<tr><td>Living Essence</td><td>Elemental</td><td>4g 82s 19c</td><td>-6.4%</td><td>1018</td><td class="buy">3g 85s 75c</td></tr>
+<tr><td>Essence of Water</td><td>Elemental</td><td>3g 69s 17c</td><td>+3.2%</td><td>834</td><td class="buy">2g 95s 34c</td></tr>
+<tr><td>Essence of Earth</td><td>Elemental</td><td>1g 5s 41c</td><td class="up">+32.6%</td><td>1048</td><td class="buy">84s 33c</td></tr>
+<tr><td>Essence of Air</td><td>Elemental</td><td>56s 76c</td><td>+1.5%</td><td>4124</td><td class="buy">45s 41c</td></tr>
+<tr><td>Essence of Fire</td><td>Elemental</td><td>37s 88c</td><td>+9.0%</td><td>2433</td><td class="buy">30s 30c</td></tr>
+<tr><td>Essence of Undeath</td><td>Elemental</td><td>69s 82c</td><td>-14.5%</td><td>725</td><td class="buy">55s 86c</td></tr>
+<tr><td>Mooncloth</td><td>Cloth</td><td>41g 62s 43c</td><td>+4.7%</td><td>333</td><td class="buy">33g 29s 94c</td></tr>
+<tr><td>Runecloth</td><td>Cloth</td><td>5s 43c</td><td>-0.4%</td><td>10106</td><td class="buy">4s 34c</td></tr>
+<tr><td>Arcanite Bar</td><td>Metal &amp; Stone</td><td>25g 65s 78c</td><td>+5.7%</td><td>395</td><td class="buy">20g 52s 62c</td></tr>
+<tr><td>Arcane Crystal</td><td>Other</td><td>6g 25s 33c</td><td>+1.3%</td><td>371</td><td class="buy">5g 0s 26c</td></tr>
+<tr><td>Dark Rune</td><td>Other</td><td>1g 99s 1c</td><td>-2.1%</td><td>773</td><td class="buy">1g 59s 21c</td></tr>
+<tr><td>Guardian Stone</td><td>Other</td><td>2g 96s 2c</td><td class="down">-39.0%</td><td>304</td><td class="buy">2g 36s 82c</td></tr>
+<tr><td>Elemental Earth</td><td>Other</td><td>1g 2s 59c</td><td>+12.5%</td><td>2387</td><td class="buy">82s 7c</td></tr>
+<tr><td>Cured Rugged Hide</td><td>Leather</td><td>8g 16s 89c</td><td class="down">-29.9%</td><td>1023</td><td class="buy">6g 53s 51c</td></tr>
+<tr><td>Devilsaur Leather</td><td>Leather</td><td>77s 84c</td><td>+8.2%</td><td>1536</td><td class="buy">62s 27c</td></tr>
+<tr><td>Ace of Beasts</td><td>Darkmoon</td><td>3g 65s 6c</td><td class="down">-22.2%</td><td>59</td><td class="buy">2g 92s 5c</td></tr>
+<tr><td>Two of Beasts</td><td>Darkmoon</td><td>5g 74s 3c</td><td class="down">-31.2%</td><td>61</td><td class="buy">4g 59s 22c</td></tr>
+<tr><td>Three of Beasts</td><td>Darkmoon</td><td>5g 56s 66c</td><td>-1.6%</td><td>42</td><td class="buy">4g 45s 33c</td></tr>
+<tr><td>Four of Beasts</td><td>Darkmoon</td><td>6g 75s 5c</td><td class="down">-24.7%</td><td>63</td><td class="buy">5g 40s 4c</td></tr>
+<tr><td>Five of Beasts</td><td>Darkmoon</td><td>10g 23s 42c</td><td class="up">+104.7%</td><td>109</td><td class="buy">8g 18s 74c</td></tr>
+<tr><td>Six of Beasts</td><td>Darkmoon</td><td>5g 53s 90c</td><td>+11.2%</td><td>76</td><td class="buy">4g 43s 12c</td></tr>
+<tr><td>Seven of Beasts</td><td>Darkmoon</td><td>6g 48s 98c</td><td class="up">+29.8%</td><td>89</td><td class="buy">5g 19s 18c</td></tr>
+<tr><td>Eight of Beasts</td><td>Darkmoon</td><td>4g 73s 53c</td><td class="down">-26.5%</td><td>61</td><td class="buy">3g 78s 82c</td></tr>
 <tr><td>Darkmoon Card: Blue Dragon</td><td>Darkmoon</td><td>—</td><td>—</td><td>—</td><td class="buy">—</td></tr>
-<tr><td>Ace of Elementals</td><td>Darkmoon</td><td>11g 89s 26c</td><td class="down">-33.6%</td><td>18</td><td class="buy">9g 51s 41c</td></tr>
-<tr><td>Ace of Portals</td><td>Darkmoon</td><td>1g 40s</td><td class="down">-30.0%</td><td>32</td><td class="buy">1g 12s</td></tr>
-<tr><td>Ace of Warlords</td><td>Darkmoon</td><td>58g 55s 55c</td><td>-1.8%</td><td>12</td><td class="buy">46g 84s 44c</td></tr>
+<tr><td>Ace of Elementals</td><td>Darkmoon</td><td>17g 75s</td><td class="up">+49.3%</td><td>15</td><td class="buy">14g 20s</td></tr>
+<tr><td>Ace of Portals</td><td>Darkmoon</td><td>1g 36s 69c</td><td>-2.4%</td><td>27</td><td class="buy">1g 9s 35c</td></tr>
+<tr><td>Ace of Warlords</td><td>Darkmoon</td><td>56g 49s 55c</td><td>-3.5%</td><td>67</td><td class="buy">45g 19s 64c</td></tr>
 <tr><td>Darkmoon Card: Maelstrom</td><td>Darkmoon</td><td>—</td><td>—</td><td>—</td><td class="buy">—</td></tr>
 <tr><td>Darkmoon Card: Twisting Nether</td><td>Darkmoon</td><td>—</td><td>—</td><td>—</td><td class="buy">—</td></tr>
 <tr><td>Darkmoon Card: Heroism</td><td>Darkmoon</td><td>—</td><td>—</td><td>—</td><td class="buy">—</td></tr>
-<tr><td>Edgemaster&#x27;s Handguards</td><td>BoE gear</td><td>7g 32s 99c</td><td>-14.2%</td><td>10</td><td class="buy">5g 86s 39c</td></tr>
-<tr><td>Krol Blade</td><td>BoE gear</td><td>97g 16s 44c</td><td>+5.2%</td><td>25</td><td class="buy">77g 73s 15c</td></tr>
-<tr><td>Freezing Band</td><td>BoE gear</td><td>17g 88s</td><td class="down">-47.2%</td><td>21</td><td class="buy">14g 30s 40c</td></tr>
-<tr><td>Alcor&#x27;s Sunrazor</td><td>BoE gear</td><td>740g 0s</td><td>-12.9%</td><td>1</td><td class="buy">592g 0s</td></tr>
-<tr><td>Myrmidon&#x27;s Signet</td><td>BoE gear</td><td>91g 80s</td><td>-3.4%</td><td>4</td><td class="buy">73g 44s</td></tr>
-<tr><td>Stockade Pauldrons</td><td>BoE gear</td><td>120g 95s 96c</td><td class="up">+18.0%</td><td>11</td><td class="buy">96g 76s 77c</td></tr>
+<tr><td>Edgemaster&#x27;s Handguards</td><td>BoE gear</td><td>7g 95s 45c</td><td>+8.5%</td><td>37</td><td class="buy">6g 36s 36c</td></tr>
+<tr><td>Krol Blade</td><td>BoE gear</td><td>90g 77s 97c</td><td>-6.6%</td><td>15</td><td class="buy">72g 62s 38c</td></tr>
+<tr><td>Freezing Band</td><td>BoE gear</td><td>20g 32s 57c</td><td>+13.7%</td><td>28</td><td class="buy">16g 26s 6c</td></tr>
+<tr><td>Alcor&#x27;s Sunrazor</td><td>BoE gear</td><td>649g 0s</td><td>-12.3%</td><td>8</td><td class="buy">519g 20s</td></tr>
+<tr><td>Myrmidon&#x27;s Signet</td><td>BoE gear</td><td>79g 48s</td><td>-13.4%</td><td>31</td><td class="buy">63g 58s 40c</td></tr>
+<tr><td>Stockade Pauldrons</td><td>BoE gear</td><td>115g 97s 19c</td><td>-4.1%</td><td>17</td><td class="buy">92g 77s 75c</td></tr>
+<tr><td>Dark Iron Ore</td><td>Metal &amp; Stone</td><td>51s 68c</td><td>ny</td><td>5848</td><td class="buy">41s 34c</td></tr>
+<tr><td>Thorium Ore</td><td>Metal &amp; Stone</td><td>14s 23c</td><td>ny</td><td>6185</td><td class="buy">11s 38c</td></tr>
+<tr><td>Heavy Thorium Ore</td><td>Metal &amp; Stone</td><td>31s 26c</td><td>ny</td><td>2838</td><td class="buy">25s 1c</td></tr>
+<tr><td>Flask of Natural Aggression</td><td>Flasks</td><td>37g 39s 89c</td><td>ny</td><td>321</td><td class="buy">29g 91s 91c</td></tr>
 </table>
 <h2>🎯 Slik finner du undercuts</h2>
 <ul><li>Åpne <a href="https://bootybaybroker.com/forever/ah?region=eu&amp;realm=camwow-eu4-realm-2-pvp&amp;faction=horde">EU PvP Horde på BootyBayBroker</a> — minste buyout mot markedsverdi per vare.</li>
 <li>Kjøpsregel: minste buyout ≤ 80 % av markedsverdi + lite listet volum = kjøp. Over 90 % = vent.</li>
-<li>Full oversikt med anbefalingar og timing ligg i <a href="ah.xlsx">dagens Excel-ark</a>.</li></ul>
+<li>Full oversikt med anbefalingar og timing ligg i <a href="ah.xlsx">dagens Excel-ark</a> og <a href="ah.csv">CSV-fila</a>.</li></ul>
 <p class="small">Laget av Jeeves 🎩 for Cosmic — Kråkereiret / Oilshire. Priser oppdateres hver time hos BootyBayBroker.</p>
 </div>
 <script>
