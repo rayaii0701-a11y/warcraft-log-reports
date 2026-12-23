@@ -267,6 +267,44 @@
   .plan-row{display:grid;grid-template-columns:118px 1fr;gap:6px 14px;padding:9px 0;border-top:1px solid var(--border-soft)}
   .plan-row .k{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);font-weight:600;padding-top:2px}
   .plan-row .v{font-size:14.5px;color:#ddd9d0}
+  /* ---------- Consume audit (kind: "consume") ---------- */
+  .kind-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-soft);border:1px solid rgba(201,164,74,.5);background:rgba(201,164,74,.08);border-radius:999px;padding:2px 8px;line-height:1.5;white-space:nowrap}
+  .details-tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .details-tools button{appearance:none;border:1px solid var(--border-soft);background:var(--surface);color:var(--muted);font:inherit;font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;min-height:32px}
+  .details-tools button:hover,.details-tools button:focus-visible{color:var(--gold-soft);border-color:var(--gold);outline:none}
+  details.audit-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);margin-bottom:12px;overflow:hidden}
+  details.audit-card > summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:14px 16px;min-height:44px}
+  details.audit-card > summary::-webkit-details-marker{display:none}
+  details.audit-card > summary:hover{background:var(--surface-2)}
+  details.audit-card > summary:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+  .audit-card .sum-name{font-family:var(--font-display);font-size:18px;font-weight:600;line-height:1.25}
+  .audit-card .sum-meta{font-size:13px;color:var(--muted)}
+  .audit-card .sum-right{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .audit-card .chev{color:var(--muted-2);font-size:13px;transition:transform .15s ease}
+  details.audit-card[open ] > summary .chev{transform:rotate(180deg)}
+  .count-chip{font-size:12px;font-weight:600;border:1px solid var(--border-soft);background:var(--bg-2);color:var(--muted);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .count-chip.bad{color:#ff9a9d;border-color:rgba(229,72,77,.45)}
+  .count-chip.warn{color:#f2d06b;border-color:rgba(234,179,8,.4)}
+  .count-chip.good{color:#7fe0a8;border-color:rgba(62,201,122,.4)}
+  .audit-table-wrap{border-top:1px solid var(--border-soft);overflow:hidden}
+  table.audit{width:100%;border-collapse:collapse;font-size:13px}
+  table.audit thead th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);font-weight:600;padding:9px 12px;background:var(--bg-2);border-bottom:1px solid var(--border-soft)}
+  table.audit tbody td{padding:9px 12px;border-bottom:1px solid var(--border-soft);vertical-align:top;line-height:1.45}
+  table.audit tbody tr:last-child td{border-bottom:none}
+  table.audit td.pname{font-weight:600;white-space:nowrap}
+  table.audit td.pname .pspec{display:block;font-weight:500;font-size:12px;color:var(--muted);white-space:normal}
+  table.audit td.food{text-align:center;font-family:var(--font-mono);font-weight:700;white-space:nowrap}
+  .up-good{color:#7fe0a8}.up-bad{color:#ff9a9d}.up-mid{color:#f2d06b}
+  .cell-missing{display:block;margin-top:4px;font-size:12px;color:#eec27a;line-height:1.4}
+  .cell-none{color:#ff9a9d}
+  .slot-name{font-family:var(--font-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+  .vb{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;line-height:1.5;white-space:nowrap;border:1px solid}
+  .vb-best{color:#7fe0a8;border-color:rgba(62,201,122,.5);background:rgba(62,201,122,.1)}
+  .vb-alternative{color:#cde86b;border-color:rgba(163,201,62,.5);background:rgba(163,201,62,.1)}
+  .vb-other{color:#f2d06b;border-color:rgba(234,179,8,.45);background:rgba(234,179,8,.08)}
+  .vb-missing{color:#ff9a9d;border-color:rgba(229,72,77,.5);background:rgba(229,72,77,.1)}
+  .vb-present{color:var(--muted);border-color:var(--border);background:var(--bg-2)}
+  .legend-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:12.5px;color:var(--muted);margin:0 0 14px}
   .not-found{padding:48px 10px;text-align:center}
   .not-found h2{font-family:var(--font-display);font-size:24px;margin:0 0 8px}
   .not-found p{color:var(--muted);margin:0 0 18px}
@@ -300,6 +338,14 @@
     .bar-cell{display:none}
     .plan-row{grid-template-columns:1fr;gap:2px}
     .plan-row .k{padding-top:0}
+    table.audit thead{display:none}
+    table.audit tbody tr{display:block;padding:8px 12px 10px;border-bottom:1px solid var(--border-soft)}
+    table.audit tbody tr:last-child{border-bottom:none}
+    table.audit tbody td{display:block;border-bottom:none;padding:3px 0}
+    table.audit tbody td::before{content:attr(data-label);display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);font-weight:600;margin-bottom:1px}
+    table.audit td.pname{white-space:normal}
+    table.audit td.food{text-align:left}
+    .audit-card .sum-right{margin-left:0}
     .empty{padding:36px 20px 32px}
     .mini-nav{border-radius:10px}
     .mini-nav button{font-size:12.5px;padding:5px 9px}
@@ -362,6 +408,17 @@
     improvementPlan: [ { priority, title, observation,
                          why, action, effect } ]
   }
+
+  Raid-wide variant — kind: "consume" (consumable & enchant audit).
+  Same header fields (character is "Whole Raid"), plus:
+    consumeBosses: [ { name, result: "kill"|"wipe", note?,
+      rows: [ { player, classSpec, flask, elixirs, missing?,
+                food, weapon, bonus } ] } ],
+    enchantAudit: [ { player, classSpec, gearAt,
+      slots: [ { slot, item, enchant, best,
+                 verdict: "best"|"alternative"|"other"|"missing"|"present" } ] } ]
+  Rendered as: header + verdict, summary paragraphs, one uptime
+  table per boss, the per-player enchant audit, improvementPlan.
   ============================================================
 */
 var REPORTS = [
@@ -1114,6 +1171,3959 @@ var REPORTS = [
         effect: "Broader HoT coverage, more Bloom payouts landing on real damage, and parses moving from the 40–50s toward his own 85–97 standard."
       }
     ]
+  },
+  {
+    "slug": "consume-hyjal-summit-2026-12-21",
+    "kind": "consume",
+    "character": "Whole Raid",
+    "className": "All classes",
+    "spec": "Consumables & Enchants",
+    "role": "Raid audit",
+    "raid": "Hyjal Summit",
+    "date": "2026-12-21",
+    "dateLabel": "21 Dec 2026",
+    "verdict": "Flask and food discipline in this raid is strong — 93% of player-bosses ran a flask and 98% were fed — but the raid leaves real performance on the table in preparation: all four healers ran their elixir pair on only 2–3 of 11 bosses, one rogue raided the entire night with no flask at all and another with no weapon poison or stone, and every single player is missing at least one enchant the Wowhead Forever list calls for.",
+    "logUrl": "https://forever.warcraftlogs.com/reports/DfNKh1ar3Pzv2gZ6",
+    "code": "DfNKh1ar3Pzv2gZ6",
+    "headerStats": [
+      {
+        "label": "Players audited",
+        "value": "20",
+        "sub": "Every player in a boss fight"
+      },
+      {
+        "label": "Bosses",
+        "value": "11",
+        "sub": "10 kills + Council of Thorns progress"
+      },
+      {
+        "label": "Flask coverage",
+        "value": "93%",
+        "sub": "Of player-bosses at 50%+ uptime"
+      },
+      {
+        "label": "Elixir coverage",
+        "value": "81%",
+        "sub": "Player-bosses with an expected elixir up"
+      },
+      {
+        "label": "Food coverage",
+        "value": "98%",
+        "sub": "Well Fed at 50%+ uptime"
+      },
+      {
+        "label": "Missing enchants",
+        "value": "51",
+        "sub": "Across all 20 players — plus 70 off-list"
+      }
+    ],
+    "summary": {
+      "stats": [
+        {
+          "label": "Players audited",
+          "value": "20",
+          "sub": "Every player in a boss fight"
+        },
+        {
+          "label": "Bosses",
+          "value": "11",
+          "sub": "10 kills + Council of Thorns progress"
+        },
+        {
+          "label": "Flask coverage",
+          "value": "93%",
+          "sub": "Of player-bosses at 50%+ uptime"
+        },
+        {
+          "label": "Elixir coverage",
+          "value": "81%",
+          "sub": "Player-bosses with an expected elixir up"
+        },
+        {
+          "label": "Food coverage",
+          "value": "98%",
+          "sub": "Well Fed at 50%+ uptime"
+        },
+        {
+          "label": "Missing enchants",
+          "value": "51",
+          "sub": "Across all 20 players — plus 70 off-list"
+        }
+      ],
+      "paragraphs": [
+        "Method: buff uptimes were measured per boss from the log's buff bands (kill fight per boss; best wipe for Council of Thorns), judged against the Wowhead Forever Enchants & Consumables list for each player's spec. Enchants were audited from combatant info at each player's first boss fight. Uptime lost to death counts as lost — elixirs and food drop when you die; flasks do not.",
+        "The headline pattern is the healers. Cosmic Ray, Miwok Ns, Vici Heal and Chainsmoker Goett all ran the correct pair — Greater Cleric's Elixir + Greater Mageblood Elixir — but only on 2–3 of the 11 bosses, always as a pair, which points to elixirs expiring or not being reapplied between pulls rather than a wrong choice. Chainsmoker also let his weapon oil lapse on 3 bosses. At the other end, Rip Tombstone (Subtlety Rogue) had no flask on any of the 11 bosses, and Mythman Nosneak (Subtlety Rogue) had no main-hand temporary enchant — no poison or stone — on any boss. Enchants: 51 slots with no enchant at all and 70 with an enchant that is not on the spec's Wowhead list, spread over all 20 players; Èmperor Palpatine (7 missing) and The Shy (6 missing) are the worst.",
+        "Cross-checked with Claude (via Composio) — second opinion included in the improvement plan."
+      ]
+    },
+    "consumeBosses": [
+      {
+        "name": "Bandalar, Summit Guardian",
+        "result": "kill",
+        "rows": [
+          {
+            "player": "Aiwer Cloud",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Greater Strength 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Birger Olsen",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Chainsmoker Goett",
+            "classSpec": "Shaman/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Owl, Elixir of the Phalanx"
+          },
+          {
+            "player": "Cosmic Ray",
+            "classSpec": "Druid/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Troll's Blood Elixir"
+          },
+          {
+            "player": "Deathdemonic Dudu",
+            "classSpec": "Druid/Feral",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Weighted V",
+            "bonus": "Camp Benefits 91%",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Midge Nor",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Miwok Ns",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Mythman Nosneak",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Juju Power, Ground Scorpok Assay, Elixir of Greater Fortitude"
+          },
+          {
+            "player": "Nagi Ni",
+            "classSpec": "Paladin/Retribution",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Elixir of the Grizzly, Elixir of the Owl, Elixir of the Phalanx, Greater Mageblood Elixir, Juju Might"
+          },
+          {
+            "player": "Northaz War",
+            "classSpec": "Warrior/Protection",
+            "flask": "0% none",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V",
+            "bonus": "Winterfall Firewater 100%, Rumsey Rum Black Label 100%",
+            "missing": "missing: Troll's Blood Elixir, Lung Juice Cocktail"
+          },
+          {
+            "player": "Powerword Xd",
+            "classSpec": "Priest/Shadow",
+            "flask": "100% Supreme Power",
+            "elixirs": "Shadow Power 100% · Greater Arcane Elixir 100%",
+            "food": "100%",
+            "weapon": "MH Minor Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Owl, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Rip Tombstone",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "0% none",
+            "elixirs": "Elixir of the Mongoose 10% · Greater Strength 10% · Winterfall Firewater 10% · Elixir of the Phalanx 10%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH +11 Melee Critical Strike",
+            "bonus": "—",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Snugbug Gg",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "Rumsey Rum Black Label 100%",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Tarm Terror",
+            "classSpec": "Mage/Fire",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Fire Power, Greater Mageblood Elixir, Elixir of the Phalanx"
+          },
+          {
+            "player": "The Shy",
+            "classSpec": "Hunter/Survival",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Shadow Oil",
+            "bonus": "Winterfall Firewater 100%",
+            "missing": "missing: Juju Might, Greater Mageblood Elixir, Elixir of Greater Intellect, Ground Scorpok Assay"
+          },
+          {
+            "player": "Trazed Morrow",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Tyni Totem",
+            "classSpec": "Shaman/Enhancement",
+            "flask": "100% Supreme Power",
+            "elixirs": "Elixir of the Grizzly 100% · Greater Agility 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH Shadow Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Arcane Elixir, Elixir of the Phalanx, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Vici Heal",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Whiplash Maxrus",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Èmperor Palpatine",
+            "classSpec": "Paladin/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Greater Arcane Elixir, Elixir of the Mongoose, Elixir of Greater Strength, Greater Mageblood Elixir, Gift of Arthas, Juju Might"
+          }
+        ]
+      },
+      {
+        "name": "Ancient of Decay",
+        "result": "kill",
+        "rows": [
+          {
+            "player": "Aiwer Cloud",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Greater Strength 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Birger Olsen",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Chainsmoker Goett",
+            "classSpec": "Shaman/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Owl, Elixir of the Phalanx"
+          },
+          {
+            "player": "Cosmic Ray",
+            "classSpec": "Druid/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Troll's Blood Elixir"
+          },
+          {
+            "player": "Deathdemonic Dudu",
+            "classSpec": "Druid/Feral",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 80% · Juju Power 100% · Winterfall Firewater 80% · Greater Mageblood Elixir 80% · Elixir of the Phalanx 80%",
+            "food": "100%",
+            "weapon": "MH Weighted V",
+            "bonus": "—"
+          },
+          {
+            "player": "Midge Nor",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Miwok Ns",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Mythman Nosneak",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Juju Power, Ground Scorpok Assay, Elixir of Greater Fortitude"
+          },
+          {
+            "player": "Nagi Ni",
+            "classSpec": "Paladin/Retribution",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Elixir of the Grizzly, Elixir of the Owl, Elixir of the Phalanx, Greater Mageblood Elixir, Juju Might"
+          },
+          {
+            "player": "Northaz War",
+            "classSpec": "Warrior/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V",
+            "bonus": "Winterfall Firewater 100%, Rumsey Rum Black Label 100%",
+            "missing": "missing: Troll's Blood Elixir, Lung Juice Cocktail"
+          },
+          {
+            "player": "Powerword Xd",
+            "classSpec": "Priest/Shadow",
+            "flask": "100% Supreme Power",
+            "elixirs": "Shadow Power 100% · Greater Arcane Elixir 100%",
+            "food": "100%",
+            "weapon": "MH Minor Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Owl, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Rip Tombstone",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "0% none",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH +11 Melee Critical Strike",
+            "bonus": "—",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Snugbug Gg",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "Rumsey Rum Black Label 100%",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Tarm Terror",
+            "classSpec": "Mage/Fire",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Fire Power, Greater Mageblood Elixir, Elixir of the Phalanx"
+          },
+          {
+            "player": "The Shy",
+            "classSpec": "Hunter/Survival",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Shadow Oil",
+            "bonus": "Winterfall Firewater 100%",
+            "missing": "missing: Juju Might, Greater Mageblood Elixir, Elixir of Greater Intellect, Ground Scorpok Assay"
+          },
+          {
+            "player": "Trazed Morrow",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Tyni Totem",
+            "classSpec": "Shaman/Enhancement",
+            "flask": "100% Supreme Power",
+            "elixirs": "Elixir of the Grizzly 100% · Greater Agility 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH Shadow Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Arcane Elixir, Elixir of the Phalanx, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Vici Heal",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Whiplash Maxrus",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Èmperor Palpatine",
+            "classSpec": "Paladin/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Greater Arcane Elixir, Elixir of the Mongoose, Elixir of Greater Strength, Greater Mageblood Elixir, Gift of Arthas, Juju Might"
+          }
+        ]
+      },
+      {
+        "name": "Time-Lost Battalion",
+        "result": "kill",
+        "rows": [
+          {
+            "player": "Aiwer Cloud",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Greater Strength 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Birger Olsen",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Chainsmoker Goett",
+            "classSpec": "Shaman/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "Greater Cleric's Elixir 61% · Greater Mageblood Elixir 61%",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Owl, Elixir of the Phalanx"
+          },
+          {
+            "player": "Cosmic Ray",
+            "classSpec": "Druid/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "Greater Cleric's Elixir 77% · Greater Mageblood Elixir 77%",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Troll's Blood Elixir"
+          },
+          {
+            "player": "Deathdemonic Dudu",
+            "classSpec": "Druid/Feral",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 44% · Juju Power 100% · Winterfall Firewater 44% · Greater Mageblood Elixir 44% · Elixir of the Phalanx 44%",
+            "food": "100%",
+            "weapon": "MH Weighted V",
+            "bonus": "—"
+          },
+          {
+            "player": "Midge Nor",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Miwok Ns",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "Greater Cleric's Elixir 80% · Greater Mageblood Elixir 80%",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Whale"
+          },
+          {
+            "player": "Mythman Nosneak",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Juju Power, Ground Scorpok Assay, Elixir of Greater Fortitude"
+          },
+          {
+            "player": "Nagi Ni",
+            "classSpec": "Paladin/Retribution",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Elixir of the Grizzly, Elixir of the Owl, Elixir of the Phalanx, Greater Mageblood Elixir, Juju Might"
+          },
+          {
+            "player": "Northaz War",
+            "classSpec": "Warrior/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V",
+            "bonus": "Winterfall Firewater 100%",
+            "missing": "missing: Troll's Blood Elixir, Lung Juice Cocktail"
+          },
+          {
+            "player": "Powerword Xd",
+            "classSpec": "Priest/Shadow",
+            "flask": "100% Supreme Power",
+            "elixirs": "Shadow Power 68% · Greater Arcane Elixir 68% · Greater Mageblood Elixir 68%",
+            "food": "100%",
+            "weapon": "MH Minor Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Owl"
+          },
+          {
+            "player": "Rip Tombstone",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "0% none",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH +11 Melee Critical Strike",
+            "bonus": "—",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Snugbug Gg",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "Rumsey Rum Black Label 100%",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Tarm Terror",
+            "classSpec": "Mage/Fire",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Fire Power, Greater Mageblood Elixir, Elixir of the Phalanx"
+          },
+          {
+            "player": "The Shy",
+            "classSpec": "Hunter/Survival",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "0%",
+            "weapon": "MH +11 Melee Critical Strike · OH Shadow Oil",
+            "bonus": "Winterfall Firewater 100%",
+            "missing": "missing: Juju Might, Greater Mageblood Elixir, Elixir of Greater Intellect, Ground Scorpok Assay"
+          },
+          {
+            "player": "Trazed Morrow",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Tyni Totem",
+            "classSpec": "Shaman/Enhancement",
+            "flask": "100% Supreme Power",
+            "elixirs": "Elixir of the Grizzly 100% · Greater Agility 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH Shadow Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Arcane Elixir, Elixir of the Phalanx, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Vici Heal",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "Greater Cleric's Elixir 24% · Greater Mageblood Elixir 24%",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Whale"
+          },
+          {
+            "player": "Whiplash Maxrus",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Èmperor Palpatine",
+            "classSpec": "Paladin/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Greater Arcane Elixir, Elixir of the Mongoose, Elixir of Greater Strength, Greater Mageblood Elixir, Gift of Arthas, Juju Might"
+          }
+        ]
+      },
+      {
+        "name": "Sylvestris Dusksong",
+        "result": "kill",
+        "rows": [
+          {
+            "player": "Aiwer Cloud",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Greater Strength 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Birger Olsen",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Chainsmoker Goett",
+            "classSpec": "Shaman/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "Greater Cleric's Elixir 81% · Greater Mageblood Elixir 81% · Elixir of the Whale 81%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Phalanx"
+          },
+          {
+            "player": "Cosmic Ray",
+            "classSpec": "Druid/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Troll's Blood Elixir"
+          },
+          {
+            "player": "Deathdemonic Dudu",
+            "classSpec": "Druid/Feral",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Weighted V",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Midge Nor",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Miwok Ns",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Mythman Nosneak",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100%",
+            "food": "0%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Juju Power, Juju Might, Ground Scorpok Assay, Elixir of Greater Fortitude"
+          },
+          {
+            "player": "Nagi Ni",
+            "classSpec": "Paladin/Retribution",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Elixir of the Grizzly, Elixir of the Owl, Elixir of the Phalanx, Greater Mageblood Elixir, Juju Might"
+          },
+          {
+            "player": "Northaz War",
+            "classSpec": "Warrior/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V",
+            "bonus": "Winterfall Firewater 100%",
+            "missing": "missing: Troll's Blood Elixir, Lung Juice Cocktail"
+          },
+          {
+            "player": "Powerword Xd",
+            "classSpec": "Priest/Shadow",
+            "flask": "100% Supreme Power",
+            "elixirs": "Shadow Power 100% · Greater Arcane Elixir 100%",
+            "food": "100%",
+            "weapon": "MH Minor Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Owl, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Rip Tombstone",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "0% none",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH +11 Melee Critical Strike",
+            "bonus": "—",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Snugbug Gg",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Tarm Terror",
+            "classSpec": "Mage/Fire",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Fire Power, Greater Mageblood Elixir, Elixir of the Phalanx"
+          },
+          {
+            "player": "The Shy",
+            "classSpec": "Hunter/Survival",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 92% · Greater Strength 92%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Shadow Oil",
+            "bonus": "Winterfall Firewater 92%, Camp Benefits 92%",
+            "missing": "missing: Juju Might, Greater Mageblood Elixir, Elixir of Greater Intellect, Ground Scorpok Assay"
+          },
+          {
+            "player": "Trazed Morrow",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Tyni Totem",
+            "classSpec": "Shaman/Enhancement",
+            "flask": "100% Supreme Power",
+            "elixirs": "Elixir of the Grizzly 100% · Greater Agility 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH Shadow Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Arcane Elixir, Elixir of the Phalanx, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Vici Heal",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Whiplash Maxrus",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Èmperor Palpatine",
+            "classSpec": "Paladin/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Greater Arcane Elixir, Elixir of the Mongoose, Elixir of Greater Strength, Greater Mageblood Elixir, Gift of Arthas, Juju Might"
+          }
+        ]
+      },
+      {
+        "name": "Old Gloomlurker",
+        "result": "kill",
+        "rows": [
+          {
+            "player": "Aiwer Cloud",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Greater Strength 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Birger Olsen",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Chainsmoker Goett",
+            "classSpec": "Shaman/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Owl, Elixir of the Phalanx"
+          },
+          {
+            "player": "Cosmic Ray",
+            "classSpec": "Druid/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Troll's Blood Elixir"
+          },
+          {
+            "player": "Deathdemonic Dudu",
+            "classSpec": "Druid/Feral",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Weighted V",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Midge Nor",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Miwok Ns",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Mythman Nosneak",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Juju Power, Ground Scorpok Assay, Elixir of Greater Fortitude"
+          },
+          {
+            "player": "Nagi Ni",
+            "classSpec": "Paladin/Retribution",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Elixir of the Grizzly, Elixir of the Owl, Elixir of the Phalanx, Greater Mageblood Elixir, Juju Might"
+          },
+          {
+            "player": "Northaz War",
+            "classSpec": "Warrior/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V",
+            "bonus": "Winterfall Firewater 100%",
+            "missing": "missing: Troll's Blood Elixir, Lung Juice Cocktail"
+          },
+          {
+            "player": "Powerword Xd",
+            "classSpec": "Priest/Shadow",
+            "flask": "100% Supreme Power",
+            "elixirs": "Shadow Power 100% · Greater Arcane Elixir 100%",
+            "food": "100%",
+            "weapon": "MH Minor Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Owl, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Rip Tombstone",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "0% none",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH +11 Melee Critical Strike",
+            "bonus": "—",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Snugbug Gg",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "Rumsey Rum Black Label 100%",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Tarm Terror",
+            "classSpec": "Mage/Fire",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Fire Power, Greater Mageblood Elixir, Elixir of the Phalanx"
+          },
+          {
+            "player": "The Shy",
+            "classSpec": "Hunter/Survival",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Shadow Oil",
+            "bonus": "Winterfall Firewater 100%",
+            "missing": "missing: Juju Might, Greater Mageblood Elixir, Elixir of Greater Intellect, Ground Scorpok Assay"
+          },
+          {
+            "player": "Trazed Morrow",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Tyni Totem",
+            "classSpec": "Shaman/Enhancement",
+            "flask": "100% Supreme Power",
+            "elixirs": "Elixir of the Grizzly 100% · Greater Agility 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH Shadow Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Arcane Elixir, Elixir of the Phalanx, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Vici Heal",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Whiplash Maxrus",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Èmperor Palpatine",
+            "classSpec": "Paladin/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Greater Arcane Elixir, Elixir of the Mongoose, Elixir of Greater Strength, Greater Mageblood Elixir, Gift of Arthas, Juju Might"
+          }
+        ]
+      },
+      {
+        "name": "Gharalis the Abyssal",
+        "result": "kill",
+        "rows": [
+          {
+            "player": "Aiwer Cloud",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Greater Strength 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Birger Olsen",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Chainsmoker Goett",
+            "classSpec": "Shaman/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Owl, Elixir of the Phalanx"
+          },
+          {
+            "player": "Cosmic Ray",
+            "classSpec": "Druid/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Troll's Blood Elixir"
+          },
+          {
+            "player": "Deathdemonic Dudu",
+            "classSpec": "Druid/Feral",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Weighted V",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Midge Nor",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Miwok Ns",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Mythman Nosneak",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Juju Power, Ground Scorpok Assay, Elixir of Greater Fortitude"
+          },
+          {
+            "player": "Nagi Ni",
+            "classSpec": "Paladin/Retribution",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Elixir of the Grizzly, Elixir of the Owl, Elixir of the Phalanx, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Northaz War",
+            "classSpec": "Warrior/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V",
+            "bonus": "Winterfall Firewater 100%",
+            "missing": "missing: Troll's Blood Elixir, Lung Juice Cocktail"
+          },
+          {
+            "player": "Powerword Xd",
+            "classSpec": "Priest/Shadow",
+            "flask": "100% Supreme Power",
+            "elixirs": "Shadow Power 100% · Greater Arcane Elixir 100%",
+            "food": "100%",
+            "weapon": "MH Minor Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Owl, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Rip Tombstone",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "0% none",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH +11 Melee Critical Strike",
+            "bonus": "—",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Snugbug Gg",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "Rumsey Rum Black Label 100%",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Tarm Terror",
+            "classSpec": "Mage/Fire",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Fire Power, Greater Mageblood Elixir, Elixir of the Phalanx"
+          },
+          {
+            "player": "The Shy",
+            "classSpec": "Hunter/Survival",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Shadow Oil",
+            "bonus": "Winterfall Firewater 100%",
+            "missing": "missing: Juju Might, Greater Mageblood Elixir, Elixir of Greater Intellect, Ground Scorpok Assay"
+          },
+          {
+            "player": "Trazed Morrow",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Tyni Totem",
+            "classSpec": "Shaman/Enhancement",
+            "flask": "100% Supreme Power",
+            "elixirs": "Elixir of the Grizzly 100% · Greater Agility 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH Shadow Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Arcane Elixir, Elixir of the Phalanx, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Vici Heal",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Whiplash Maxrus",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Èmperor Palpatine",
+            "classSpec": "Paladin/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Greater Arcane Elixir, Elixir of the Mongoose, Elixir of Greater Strength, Greater Mageblood Elixir, Gift of Arthas, Juju Might"
+          }
+        ]
+      },
+      {
+        "name": "Kathris the Haunted",
+        "result": "kill",
+        "rows": [
+          {
+            "player": "Aiwer Cloud",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Greater Strength 86% · Elixir of the Mongoose 86% · Winterfall Firewater 86% · Elixir of Minor Force 86% · Elixir of the Phalanx 86%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH +11 Melee Critical Strike",
+            "bonus": "—",
+            "missing": "missing: Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Birger Olsen",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 86% · Winterfall Firewater 86% · Elixir of Minor Force 86% · Elixir of the Phalanx 86%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Chainsmoker Goett",
+            "classSpec": "Shaman/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Owl, Elixir of the Phalanx"
+          },
+          {
+            "player": "Cosmic Ray",
+            "classSpec": "Druid/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "Greater Cleric's Elixir 86% · Greater Mageblood Elixir 86%",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Troll's Blood Elixir"
+          },
+          {
+            "player": "Deathdemonic Dudu",
+            "classSpec": "Druid/Feral",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 86% · Juju Power 100% · Winterfall Firewater 86% · Greater Mageblood Elixir 86% · Elixir of the Phalanx 86%",
+            "food": "100%",
+            "weapon": "MH Weighted V",
+            "bonus": "—"
+          },
+          {
+            "player": "Midge Nor",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 84% · Elixir of the Mongoose 84% · Shadow Power 84%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Miwok Ns",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "Greater Cleric's Elixir 86% · Greater Mageblood Elixir 86%",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Whale"
+          },
+          {
+            "player": "Mythman Nosneak",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 86% · Winterfall Firewater 86%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Juju Power, Ground Scorpok Assay, Elixir of Greater Fortitude"
+          },
+          {
+            "player": "Nagi Ni",
+            "classSpec": "Paladin/Retribution",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH Shadow Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Elixir of the Grizzly, Elixir of the Owl, Elixir of the Phalanx, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Northaz War",
+            "classSpec": "Warrior/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 87%",
+            "food": "100%",
+            "weapon": "MH Sharpened V",
+            "bonus": "Winterfall Firewater 87%",
+            "missing": "missing: Elixir of the Phalanx, Troll's Blood Elixir, Lung Juice Cocktail"
+          },
+          {
+            "player": "Powerword Xd",
+            "classSpec": "Priest/Shadow",
+            "flask": "100% Supreme Power",
+            "elixirs": "Shadow Power 85% · Greater Arcane Elixir 85% · Greater Mageblood Elixir 85%",
+            "food": "100%",
+            "weapon": "MH Minor Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Owl"
+          },
+          {
+            "player": "Rip Tombstone",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "0% none",
+            "elixirs": "Elixir of the Mongoose 86% · Greater Strength 86% · Winterfall Firewater 86% · Elixir of the Phalanx 86%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH +11 Melee Critical Strike",
+            "bonus": "—",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Snugbug Gg",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 86% · Greater Strength 86% · Winterfall Firewater 86% · Elixir of the Phalanx 86%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "Rumsey Rum Black Label 86%",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Tarm Terror",
+            "classSpec": "Mage/Fire",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 87% · Elixir of the Mongoose 87% · Greater Mageblood Elixir 86%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Fire Power, Elixir of the Phalanx"
+          },
+          {
+            "player": "The Shy",
+            "classSpec": "Hunter/Survival",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 86% · Greater Strength 86%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Shadow Oil",
+            "bonus": "Winterfall Firewater 86%",
+            "missing": "missing: Juju Might, Greater Mageblood Elixir, Elixir of Greater Intellect, Ground Scorpok Assay"
+          },
+          {
+            "player": "Trazed Morrow",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 86% · Elixir of the Mongoose 86% · Greater Mageblood Elixir 86% · Shadow Power 86%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—"
+          },
+          {
+            "player": "Tyni Totem",
+            "classSpec": "Shaman/Enhancement",
+            "flask": "100% Supreme Power",
+            "elixirs": "Elixir of the Grizzly 86% · Greater Agility 86% · Winterfall Firewater 86%",
+            "food": "100%",
+            "weapon": "MH Shadow Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Arcane Elixir, Elixir of the Phalanx, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Vici Heal",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "Greater Cleric's Elixir 86% · Greater Mageblood Elixir 86%",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Whale"
+          },
+          {
+            "player": "Whiplash Maxrus",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 86% · Elixir of the Mongoose 86% · Greater Mageblood Elixir 86% · Shadow Power 86%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—"
+          },
+          {
+            "player": "Èmperor Palpatine",
+            "classSpec": "Paladin/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Phalanx, Elixir of Holy Power, Greater Arcane Elixir, Elixir of the Mongoose, Elixir of Greater Strength, Greater Mageblood Elixir, Gift of Arthas, Juju Might"
+          }
+        ]
+      },
+      {
+        "name": "Anara Chillwind",
+        "result": "kill",
+        "rows": [
+          {
+            "player": "Aiwer Cloud",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Greater Strength 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Birger Olsen",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Chainsmoker Goett",
+            "classSpec": "Shaman/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Owl, Elixir of the Phalanx"
+          },
+          {
+            "player": "Cosmic Ray",
+            "classSpec": "Druid/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Troll's Blood Elixir"
+          },
+          {
+            "player": "Deathdemonic Dudu",
+            "classSpec": "Druid/Feral",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Weighted V",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Midge Nor",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 35% · Elixir of the Mongoose 35% · Shadow Power 35%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Miwok Ns",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Mythman Nosneak",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Juju Power, Ground Scorpok Assay, Elixir of Greater Fortitude"
+          },
+          {
+            "player": "Nagi Ni",
+            "classSpec": "Paladin/Retribution",
+            "flask": "100% Supreme Power",
+            "elixirs": "Holy Power 34% · Greater Arcane Elixir 34% · Elixir of the Mongoose 34% · Winterfall Firewater 34% · Greater Strength 34%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Grizzly, Elixir of the Owl, Elixir of the Phalanx, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Northaz War",
+            "classSpec": "Warrior/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Elixir of the Mongoose 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Juju Power, Elixir of the Phalanx, Troll's Blood Elixir, Lung Juice Cocktail"
+          },
+          {
+            "player": "Powerword Xd",
+            "classSpec": "Priest/Shadow",
+            "flask": "100% Supreme Power",
+            "elixirs": "Shadow Power 100% · Greater Arcane Elixir 100%",
+            "food": "100%",
+            "weapon": "MH Minor Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Owl, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Rip Tombstone",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "0% none",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH +11 Melee Critical Strike",
+            "bonus": "—",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Snugbug Gg",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Tarm Terror",
+            "classSpec": "Mage/Fire",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Fire Power, Greater Mageblood Elixir, Elixir of the Phalanx"
+          },
+          {
+            "player": "The Shy",
+            "classSpec": "Hunter/Survival",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Shadow Oil",
+            "bonus": "Winterfall Firewater 100%",
+            "missing": "missing: Juju Might, Greater Mageblood Elixir, Elixir of Greater Intellect, Ground Scorpok Assay"
+          },
+          {
+            "player": "Trazed Morrow",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Tyni Totem",
+            "classSpec": "Shaman/Enhancement",
+            "flask": "100% Supreme Power",
+            "elixirs": "Elixir of the Grizzly 99% · Greater Agility 99% · Winterfall Firewater 99%",
+            "food": "100%",
+            "weapon": "MH Shadow Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Arcane Elixir, Elixir of the Phalanx, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Vici Heal",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Whiplash Maxrus",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Èmperor Palpatine",
+            "classSpec": "Paladin/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Phalanx, Elixir of Holy Power, Greater Arcane Elixir, Elixir of the Mongoose, Elixir of Greater Strength, Greater Mageblood Elixir, Gift of Arthas, Juju Might"
+          }
+        ]
+      },
+      {
+        "name": "Elder Minderel",
+        "result": "kill",
+        "rows": [
+          {
+            "player": "Aiwer Cloud",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Greater Strength 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH +11 Melee Critical Strike",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Birger Olsen",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Chainsmoker Goett",
+            "classSpec": "Shaman/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Owl, Elixir of the Phalanx"
+          },
+          {
+            "player": "Cosmic Ray",
+            "classSpec": "Druid/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Troll's Blood Elixir"
+          },
+          {
+            "player": "Deathdemonic Dudu",
+            "classSpec": "Druid/Feral",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Weighted V",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Midge Nor",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Miwok Ns",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Mythman Nosneak",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Juju Power, Ground Scorpok Assay, Elixir of Greater Fortitude"
+          },
+          {
+            "player": "Nagi Ni",
+            "classSpec": "Paladin/Retribution",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Elixir of the Grizzly, Elixir of the Owl, Elixir of the Phalanx, Greater Mageblood Elixir, Juju Might"
+          },
+          {
+            "player": "Northaz War",
+            "classSpec": "Warrior/Protection",
+            "flask": "38% Flask of the Titans",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V",
+            "bonus": "Winterfall Firewater 100%",
+            "missing": "missing: Elixir of the Phalanx, Troll's Blood Elixir, Lung Juice Cocktail"
+          },
+          {
+            "player": "Powerword Xd",
+            "classSpec": "Priest/Shadow",
+            "flask": "100% Supreme Power",
+            "elixirs": "Shadow Power 100% · Greater Arcane Elixir 100%",
+            "food": "100%",
+            "weapon": "MH Minor Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Owl, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Rip Tombstone",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "0% none",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH +11 Melee Critical Strike",
+            "bonus": "—",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Snugbug Gg",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "Rumsey Rum Black Label 100%",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Tarm Terror",
+            "classSpec": "Mage/Fire",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Fire Power, Greater Mageblood Elixir, Elixir of the Phalanx"
+          },
+          {
+            "player": "The Shy",
+            "classSpec": "Hunter/Survival",
+            "flask": "100% Flask of the Titans (off-list)",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Shadow Oil",
+            "bonus": "Winterfall Firewater 100%",
+            "missing": "missing: Juju Might, Greater Mageblood Elixir, Elixir of Greater Intellect, Ground Scorpok Assay"
+          },
+          {
+            "player": "Trazed Morrow",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Tyni Totem",
+            "classSpec": "Shaman/Enhancement",
+            "flask": "100% Supreme Power",
+            "elixirs": "Elixir of the Grizzly 100% · Greater Agility 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH Shadow Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Arcane Elixir, Elixir of the Phalanx, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Vici Heal",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Whiplash Maxrus",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Èmperor Palpatine",
+            "classSpec": "Paladin/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Greater Arcane Elixir, Elixir of the Mongoose, Elixir of Greater Strength, Greater Mageblood Elixir, Gift of Arthas, Juju Might"
+          }
+        ]
+      },
+      {
+        "name": "Tracker Stillwind",
+        "result": "kill",
+        "rows": [
+          {
+            "player": "Aiwer Cloud",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Greater Strength 48% · Elixir of the Mongoose 48% · Winterfall Firewater 48% · Elixir of Minor Force 48% · Elixir of the Phalanx 48%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Birger Olsen",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 50% · Winterfall Firewater 50% · Elixir of Minor Force 50% · Elixir of the Phalanx 50%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Chainsmoker Goett",
+            "classSpec": "Shaman/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Owl, Elixir of the Phalanx"
+          },
+          {
+            "player": "Cosmic Ray",
+            "classSpec": "Druid/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Troll's Blood Elixir"
+          },
+          {
+            "player": "Deathdemonic Dudu",
+            "classSpec": "Druid/Feral",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Weighted V",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Midge Nor",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Miwok Ns",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "none up",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Cleric's Elixir, Greater Mageblood Elixir, Elixir of the Whale"
+          },
+          {
+            "player": "Mythman Nosneak",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Juju Power, Ground Scorpok Assay, Elixir of Greater Fortitude"
+          },
+          {
+            "player": "Nagi Ni",
+            "classSpec": "Paladin/Retribution",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Elixir of the Grizzly, Elixir of the Owl, Elixir of the Phalanx, Greater Mageblood Elixir, Juju Might"
+          },
+          {
+            "player": "Northaz War",
+            "classSpec": "Warrior/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 47%",
+            "food": "100%",
+            "weapon": "MH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Phalanx, Troll's Blood Elixir, Lung Juice Cocktail"
+          },
+          {
+            "player": "Powerword Xd",
+            "classSpec": "Priest/Shadow",
+            "flask": "100% Supreme Power",
+            "elixirs": "Shadow Power 89% · Greater Arcane Elixir 89% · Greater Mageblood Elixir 89%",
+            "food": "100%",
+            "weapon": "MH Minor Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Owl"
+          },
+          {
+            "player": "Rip Tombstone",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "0% none",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH +11 Melee Critical Strike",
+            "bonus": "—",
+            "missing": "missing: Juju Might, Ground Scorpok Assay, Elixir of Greater Fortitude"
+          },
+          {
+            "player": "Snugbug Gg",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Sharpened V",
+            "bonus": "Rumsey Rum Black Label 100%",
+            "missing": "missing: Juju Might, Ground Scorpok Assay"
+          },
+          {
+            "player": "Tarm Terror",
+            "classSpec": "Mage/Fire",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 50% · Elixir of the Mongoose 50% · Greater Mageblood Elixir 50%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Fire Power, Elixir of the Phalanx"
+          },
+          {
+            "player": "The Shy",
+            "classSpec": "Hunter/Survival",
+            "flask": "100% Flask of the Titans (off-list)",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH +11 Melee Critical Strike · OH Shadow Oil",
+            "bonus": "Winterfall Firewater 100%",
+            "missing": "missing: Juju Might, Greater Mageblood Elixir, Elixir of Greater Intellect, Ground Scorpok Assay"
+          },
+          {
+            "player": "Trazed Morrow",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Tyni Totem",
+            "classSpec": "Shaman/Enhancement",
+            "flask": "0% none",
+            "elixirs": "Elixir of the Grizzly 55% · Greater Agility 55% · Winterfall Firewater 55%",
+            "food": "100%",
+            "weapon": "MH Shadow Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Arcane Elixir, Elixir of the Phalanx, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Vici Heal",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "Greater Cleric's Elixir 97% · Greater Mageblood Elixir 97%",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Whale"
+          },
+          {
+            "player": "Whiplash Maxrus",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 50% · Elixir of the Mongoose 50% · Greater Mageblood Elixir 50% · Shadow Power 50%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—"
+          },
+          {
+            "player": "Èmperor Palpatine",
+            "classSpec": "Paladin/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Holy Power, Greater Arcane Elixir, Elixir of the Mongoose, Elixir of Greater Strength, Greater Mageblood Elixir, Gift of Arthas, Juju Might"
+          }
+        ]
+      },
+      {
+        "name": "Council of Thorns",
+        "result": "wipe",
+        "rows": [
+          {
+            "player": "Aiwer Cloud",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Greater Strength 100% · Elixir of the Mongoose 100% · Elixir of the Phalanx 100%",
+            "food": "0%",
+            "weapon": "MH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Juju Might, Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Birger Olsen",
+            "classSpec": "Warrior/Fury",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Juju Power 100% · Elixir of the Mongoose 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Elixir of Minor Force, Troll's Blood Elixir, R.O.I.D.S."
+          },
+          {
+            "player": "Chainsmoker Goett",
+            "classSpec": "Shaman/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "Greater Cleric's Elixir 99% · Greater Mageblood Elixir 99%",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Owl, Elixir of the Phalanx"
+          },
+          {
+            "player": "Cosmic Ray",
+            "classSpec": "Druid/Restoration",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "Greater Cleric's Elixir 24% · Greater Mageblood Elixir 26%",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Troll's Blood Elixir"
+          },
+          {
+            "player": "Deathdemonic Dudu",
+            "classSpec": "Druid/Feral",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Juju Power 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Midge Nor",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Owl 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Miwok Ns",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "Greater Cleric's Elixir 42% · Greater Mageblood Elixir 44%",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Whale"
+          },
+          {
+            "player": "Mythman Nosneak",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Juju Power, Ground Scorpok Assay, Elixir of Greater Fortitude"
+          },
+          {
+            "player": "Nagi Ni",
+            "classSpec": "Paladin/Retribution",
+            "flask": "100% Supreme Power",
+            "elixirs": "Holy Power 46% · Greater Arcane Elixir 48% · Elixir of the Mongoose 37% · Greater Strength 49%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Grizzly, Elixir of the Owl, Elixir of the Phalanx, Greater Mageblood Elixir, Juju Might"
+          },
+          {
+            "player": "Northaz War",
+            "classSpec": "Warrior/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Elixir of the Mongoose 98% · Elixir of the Phalanx 98%",
+            "food": "100%",
+            "weapon": "MH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Juju Power, Troll's Blood Elixir, Lung Juice Cocktail"
+          },
+          {
+            "player": "Powerword Xd",
+            "classSpec": "Priest/Shadow",
+            "flask": "100% Supreme Power",
+            "elixirs": "Shadow Power 88% · Greater Arcane Elixir 88% · Greater Mageblood Elixir 88%",
+            "food": "100%",
+            "weapon": "MH Minor Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Owl"
+          },
+          {
+            "player": "Rip Tombstone",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "0% none",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH Sharpened V",
+            "bonus": "—",
+            "missing": "missing: Juju Might, Ground Scorpok Assay, Elixir of Greater Fortitude"
+          },
+          {
+            "player": "Snugbug Gg",
+            "classSpec": "Rogue/Subtlety",
+            "flask": "100% Flask of Natural Aggression",
+            "elixirs": "Elixir of the Mongoose 100% · Greater Strength 100% · Winterfall Firewater 100% · Elixir of the Phalanx 100%",
+            "food": "100%",
+            "weapon": "MH Sharpened V · OH Sharpened V",
+            "bonus": "Rumsey Rum Black Label 100%",
+            "missing": "missing: Ground Scorpok Assay"
+          },
+          {
+            "player": "Tarm Terror",
+            "classSpec": "Mage/Fire",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of Fire Power, Greater Mageblood Elixir, Elixir of the Phalanx"
+          },
+          {
+            "player": "The Shy",
+            "classSpec": "Hunter/Survival",
+            "flask": "100% Flask of the Titans (off-list)",
+            "elixirs": "Elixir of the Mongoose 16% · Greater Strength 18%",
+            "food": "100%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Juju Might, Greater Mageblood Elixir, Elixir of Greater Intellect, Ground Scorpok Assay"
+          },
+          {
+            "player": "Trazed Morrow",
+            "classSpec": "Warlock/Affliction",
+            "flask": "0% none",
+            "elixirs": "Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Arcane Elixir, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Tyni Totem",
+            "classSpec": "Shaman/Enhancement",
+            "flask": "100% Supreme Power",
+            "elixirs": "Elixir of the Grizzly 100% · Greater Agility 100% · Winterfall Firewater 100%",
+            "food": "100%",
+            "weapon": "MH Shadow Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Arcane Elixir, Elixir of the Phalanx, Greater Mageblood Elixir"
+          },
+          {
+            "player": "Vici Heal",
+            "classSpec": "Priest/Holy",
+            "flask": "100% Distilled Wisdom",
+            "elixirs": "Greater Cleric's Elixir 98% · Greater Mageblood Elixir 98%",
+            "food": "100%",
+            "weapon": "MH Lesser Mana Oil",
+            "bonus": "—",
+            "missing": "missing: Elixir of the Whale"
+          },
+          {
+            "player": "Whiplash Maxrus",
+            "classSpec": "Warlock/Affliction",
+            "flask": "100% Supreme Power",
+            "elixirs": "Greater Arcane Elixir 100% · Elixir of the Mongoose 100% · Shadow Power 100%",
+            "food": "100%",
+            "weapon": "MH Wizard Oil",
+            "bonus": "—",
+            "missing": "missing: Greater Mageblood Elixir"
+          },
+          {
+            "player": "Èmperor Palpatine",
+            "classSpec": "Paladin/Protection",
+            "flask": "100% Flask of the Titans",
+            "elixirs": "Elixir of the Phalanx 90% · Holy Power 90%",
+            "food": "0%",
+            "weapon": "MH none",
+            "bonus": "—",
+            "missing": "missing: Greater Arcane Elixir, Elixir of the Mongoose, Elixir of Greater Strength, Greater Mageblood Elixir, Gift of Arthas, Juju Might"
+          }
+        ],
+        "note": "Wipe — best pull, 16.87% boss HP left."
+      }
+    ],
+    "enchantAudit": [
+      {
+        "player": "Aiwer Cloud",
+        "classSpec": "Warrior/Fury",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Lionheart Helm",
+            "enchant": "— none —",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "missing"
+          },
+          {
+            "slot": "neck",
+            "item": "Mark of Fordring",
+            "enchant": "— none —",
+            "best": "Enchant Necklace - Strength",
+            "verdict": "missing"
+          },
+          {
+            "slot": "shoulder",
+            "item": "Spaulders of Heroism",
+            "enchant": "— none —",
+            "best": "Chromatic Mantle of the Dawn",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Howler's Furs",
+            "enchant": "+5 Agility",
+            "best": "Enchant Cloak - Agility",
+            "verdict": "best"
+          },
+          {
+            "slot": "chest",
+            "item": "Timbermaw Tunic",
+            "enchant": "+2 All Stats",
+            "best": "Enchant Chest - Greater Stats",
+            "verdict": "best"
+          },
+          {
+            "slot": "wrist",
+            "item": "Bracers of Heroism",
+            "enchant": "+5 Strength",
+            "best": "Enchant Bracer - Superior Strength",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Devilsaur Gauntlets",
+            "enchant": "— none —",
+            "best": "Enchant Gloves - Superior Strength",
+            "verdict": "missing"
+          },
+          {
+            "slot": "legs",
+            "item": "Devilsaur Leggings",
+            "enchant": "— none —",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "missing"
+          },
+          {
+            "slot": "feet",
+            "item": "Earthshaker Sabatons",
+            "enchant": "Speed Increase",
+            "best": "Enchant Boots - Minor Speed",
+            "verdict": "best"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Persuader",
+            "enchant": "Crusader",
+            "best": "Enchant Weapon - Crusader",
+            "verdict": "best"
+          },
+          {
+            "slot": "offHand",
+            "item": "Mirah's Song",
+            "enchant": "Crusader",
+            "best": "Enchant Weapon - Crusader",
+            "verdict": "best"
+          }
+        ]
+      },
+      {
+        "player": "Birger Olsen",
+        "classSpec": "Warrior/Fury",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Fury Visor",
+            "enchant": "+4 Haste",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "other"
+          },
+          {
+            "slot": "neck",
+            "item": "Mark of Fordring",
+            "enchant": "+3 Strength",
+            "best": "Enchant Necklace - Strength",
+            "verdict": "best"
+          },
+          {
+            "slot": "shoulder",
+            "item": "Razorsteel Shoulders",
+            "enchant": "— none —",
+            "best": "Chromatic Mantle of the Dawn",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Howler's Furs",
+            "enchant": "+5 Agility",
+            "best": "Enchant Cloak - Agility",
+            "verdict": "best"
+          },
+          {
+            "slot": "chest",
+            "item": "Dynastic Breastplate",
+            "enchant": "+2 All Stats",
+            "best": "Enchant Chest - Greater Stats",
+            "verdict": "best"
+          },
+          {
+            "slot": "wrist",
+            "item": "Battleborn Armbraces",
+            "enchant": "+5 Strength",
+            "best": "Enchant Bracer - Superior Strength",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Devilsaur Gauntlets",
+            "enchant": "Strength +10",
+            "best": "Enchant Gloves - Superior Strength",
+            "verdict": "other"
+          },
+          {
+            "slot": "legs",
+            "item": "Devilsaur Leggings",
+            "enchant": "+4 Haste",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "other"
+          },
+          {
+            "slot": "feet",
+            "item": "Lavawalker Greaves",
+            "enchant": "Speed Increase",
+            "best": "Enchant Boots - Minor Speed",
+            "verdict": "best"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Dal'Rend's Sacred Charge",
+            "enchant": "Crusader",
+            "best": "Enchant Weapon - Crusader",
+            "verdict": "best"
+          },
+          {
+            "slot": "offHand",
+            "item": "Dal'Rend's Tribal Guardian",
+            "enchant": "Crusader",
+            "best": "Enchant Weapon - Crusader",
+            "verdict": "best"
+          }
+        ]
+      },
+      {
+        "player": "Chainsmoker Goett",
+        "classSpec": "Shaman/Restoration",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Living Crown",
+            "enchant": "— none —",
+            "best": "Arcanum of Focus",
+            "verdict": "missing"
+          },
+          {
+            "slot": "neck",
+            "item": "Animated Chain Necklace",
+            "enchant": "Healing Spells +11, Damage Spells +4",
+            "best": "Enchant Necklace - Healing Power",
+            "verdict": "other"
+          },
+          {
+            "slot": "back",
+            "item": "Drape of Recovery",
+            "enchant": "— none —",
+            "best": "Enchant Cloak - Greater Resistance",
+            "verdict": "missing"
+          },
+          {
+            "slot": "chest",
+            "item": "Robes of the Exalted",
+            "enchant": "+18 Mana",
+            "best": "Enchant Chest - Greater Stats",
+            "verdict": "other"
+          },
+          {
+            "slot": "wrist",
+            "item": "Bracers of The Five Thunders",
+            "enchant": "Healing Spells +16, Damage Spells +6",
+            "best": "Enchant Bracer - Healing Power",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Grasp of The Five Thunders",
+            "enchant": "+3 Haste",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "other"
+          },
+          {
+            "slot": "legs",
+            "item": "Devout Skirt",
+            "enchant": "— none —",
+            "best": "Arcanum of Focus",
+            "verdict": "missing"
+          },
+          {
+            "slot": "feet",
+            "item": "Faith Healer's Boots",
+            "enchant": "Speed Increase",
+            "best": "Enchant Boots - Speed",
+            "verdict": "best"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Gift of the Elven Magi",
+            "enchant": "Insight",
+            "best": "Enchant Weapon - Insight",
+            "verdict": "best"
+          },
+          {
+            "slot": "offHand",
+            "item": "Lei of the Lifegiver",
+            "enchant": "+6 Intellect and +5 Spirit",
+            "best": "Enchant Off-Hand - Wisdom",
+            "verdict": "other"
+          }
+        ]
+      },
+      {
+        "player": "Cosmic Ray",
+        "classSpec": "Druid/Restoration",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Wildheart Cowl",
+            "enchant": "— none —",
+            "best": "Lesser Arcane Amalgamation",
+            "verdict": "missing"
+          },
+          {
+            "slot": "neck",
+            "item": "Heart of the Fiend",
+            "enchant": "— none —",
+            "best": "Enchant Necklace - Healing Power",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Royal Tribunal Cloak",
+            "enchant": "— none —",
+            "best": "Enchant Cloak - Greater Resistance",
+            "verdict": "missing"
+          },
+          {
+            "slot": "chest",
+            "item": "Robes of the Exalted",
+            "enchant": "+2 All Stats",
+            "best": "Enchant Chest - Greater Stats",
+            "verdict": "best"
+          },
+          {
+            "slot": "wrist",
+            "item": "Feralheart Bindings",
+            "enchant": "+3 Versatility",
+            "best": "Enchant Bracer - Healing Power",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Feralheart Gauntlets",
+            "enchant": "Spell Power +4 and Armor +24",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "best"
+          },
+          {
+            "slot": "legs",
+            "item": "Ghoul Skin Leggings",
+            "enchant": "Spell Power +4 and Armor +24",
+            "best": "Lesser Arcane Amalgamation",
+            "verdict": "other"
+          },
+          {
+            "slot": "feet",
+            "item": "Wildheart Boots",
+            "enchant": "Spell Power +4 and Armor +24",
+            "best": "Enchant Boots - Speed",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Gift of the Elven Magi",
+            "enchant": "Insight",
+            "best": "Enchant Weapon - Insight",
+            "verdict": "best"
+          },
+          {
+            "slot": "offHand",
+            "item": "Penelope's Rose",
+            "enchant": "— none —",
+            "best": "Enchant Off-Hand - Wisdom",
+            "verdict": "missing"
+          }
+        ]
+      },
+      {
+        "player": "Deathdemonic Dudu",
+        "classSpec": "Druid/Feral",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Feralheart Cap",
+            "enchant": "+3 Agility",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "other"
+          },
+          {
+            "slot": "neck",
+            "item": "Amulet of the Darkmoon",
+            "enchant": "+3 Agility",
+            "best": "Enchant Necklace - Agility",
+            "verdict": "best"
+          },
+          {
+            "slot": "shoulder",
+            "item": "Feralheart Epaulets",
+            "enchant": "— none —",
+            "best": "Chromatic Mantle of the Dawn",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Cape of the Black Baron",
+            "enchant": "+5 Agility",
+            "best": "Enchant Cloak - Agility",
+            "verdict": "best"
+          },
+          {
+            "slot": "chest",
+            "item": "Timbermaw Tunic",
+            "enchant": "+2 All Stats",
+            "best": "Enchant Chest - Greater Stats",
+            "verdict": "best"
+          },
+          {
+            "slot": "wrist",
+            "item": "Feralheart Bands",
+            "enchant": "+9 Agility",
+            "best": "Enchant Bracer - Superior Agility",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Timbermaw Brawlers",
+            "enchant": "Agility +10",
+            "best": "Enchant Gloves - Greater Agility",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "legs",
+            "item": "Warbear Woolies",
+            "enchant": "+3 Agility",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "other"
+          },
+          {
+            "slot": "feet",
+            "item": "Feralheart Walkers",
+            "enchant": "+4 Agility",
+            "best": "Enchant Boots - Greater Agility",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "mainHand",
+            "item": "The Unstoppable Force",
+            "enchant": "+2 Weapon Damage",
+            "best": "Enchant 2H Weapon - Superior Impact",
+            "verdict": "other"
+          }
+        ]
+      },
+      {
+        "player": "Midge Nor",
+        "classSpec": "Warlock/Affliction",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Spellweaver's Turban",
+            "enchant": "— none —",
+            "best": "Arcanum of Focus",
+            "verdict": "missing"
+          },
+          {
+            "slot": "neck",
+            "item": "Nacreous Shell Necklace",
+            "enchant": "+6 Spell Power",
+            "best": "Enchant Necklace - Spell Power",
+            "verdict": "best"
+          },
+          {
+            "slot": "shoulder",
+            "item": "Felcloth Shoulders",
+            "enchant": "— none —",
+            "best": "Chromatic Mantle of the Dawn",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Arcanoweave Cloak",
+            "enchant": "+5 All Resistances",
+            "best": "Enchant Cloak - Greater Resistance",
+            "verdict": "other"
+          },
+          {
+            "slot": "chest",
+            "item": "Robe of Winter Night",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "best"
+          },
+          {
+            "slot": "wrist",
+            "item": "Deathmist Bracers",
+            "enchant": "+16 Spell Power",
+            "best": "Enchant Bracer - Greater Spellpower",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Felcloth Gloves",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "best"
+          },
+          {
+            "slot": "legs",
+            "item": "Skyshroud Leggings",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Arcanum of Focus",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "feet",
+            "item": "Dragonrider Boots",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "best"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Lord Valthalak's Staff of Command",
+            "enchant": "+65 Spell Power",
+            "best": "Enchant Weapon - Revelation",
+            "verdict": "alternative"
+          }
+        ]
+      },
+      {
+        "player": "Miwok Ns",
+        "classSpec": "Priest/Holy",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Virtuous Crown",
+            "enchant": "+3 Spell Power",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "other"
+          },
+          {
+            "slot": "neck",
+            "item": "Animated Chain Necklace",
+            "enchant": "— none —",
+            "best": "Enchant Necklace - Healing Power",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Drape of Recovery",
+            "enchant": "— none —",
+            "best": "Enchant Cloak - Greater Resistance",
+            "verdict": "missing"
+          },
+          {
+            "slot": "chest",
+            "item": "Virtuous Robe",
+            "enchant": "+45 Mana",
+            "best": "Enchant Chest - Greater Stats",
+            "verdict": "other"
+          },
+          {
+            "slot": "wrist",
+            "item": "Virtuous Bracers",
+            "enchant": "+5 Versatility",
+            "best": "Enchant Bracer - Healing Power",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Virtuous Mitts",
+            "enchant": "Spell Power +5 and Armor +32",
+            "best": "Enchant Gloves - Minor Haste",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "legs",
+            "item": "Virtuous Skirt",
+            "enchant": "Spell Power +5 and Armor +32",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "other"
+          },
+          {
+            "slot": "feet",
+            "item": "Virtuous Sandals",
+            "enchant": "Speed Increase",
+            "best": "Enchant Boots - Speed",
+            "verdict": "best"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Gallowsbough",
+            "enchant": "Insight",
+            "best": "Enchant Weapon - Insight",
+            "verdict": "best"
+          }
+        ]
+      },
+      {
+        "player": "Mythman Nosneak",
+        "classSpec": "Rogue/Subtlety",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Darkmantle Cap",
+            "enchant": "— none —",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "missing"
+          },
+          {
+            "slot": "neck",
+            "item": "Will of the Martyr",
+            "enchant": "+3 Agility",
+            "best": "Enchant Necklace - Agility",
+            "verdict": "best"
+          },
+          {
+            "slot": "back",
+            "item": "Cape of the Black Baron",
+            "enchant": "+5 Agility",
+            "best": "Enchant Cloak - Agility",
+            "verdict": "best"
+          },
+          {
+            "slot": "chest",
+            "item": "Darkmantle Tunic",
+            "enchant": "Attack Power +10 and Armor +40",
+            "best": "Enchant Chest - Greater Stats",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "wrist",
+            "item": "Darkmantle Bracers",
+            "enchant": "+9 Agility",
+            "best": "Enchant Bracer - Superior Agility",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Darkmantle Grips",
+            "enchant": "Agility +10",
+            "best": "Enchant Gloves - Greater Agility",
+            "verdict": "other"
+          },
+          {
+            "slot": "legs",
+            "item": "Darkmantle Pants",
+            "enchant": "Attack Power +10 and Armor +40",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "other"
+          },
+          {
+            "slot": "feet",
+            "item": "Darkmantle Footpads",
+            "enchant": "Speed Increase",
+            "best": "Enchant Boots - Speed",
+            "verdict": "best"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Dal'Rend's Sacred Charge",
+            "enchant": "Crusader",
+            "best": "Enchant Weapon - Crusader",
+            "verdict": "best"
+          },
+          {
+            "slot": "offHand",
+            "item": "Dal'Rend's Tribal Guardian",
+            "enchant": "Crusader",
+            "best": "Enchant Weapon - Agility",
+            "verdict": "alternative"
+          }
+        ]
+      },
+      {
+        "player": "Nagi Ni",
+        "classSpec": "Paladin/Retribution",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Soulforge Greathelm",
+            "enchant": "+4 Haste",
+            "best": "Arcanum of Rapidity",
+            "verdict": "other"
+          },
+          {
+            "slot": "neck",
+            "item": "Nacreous Shell Necklace",
+            "enchant": "— none —",
+            "best": "Enchant Necklace - Spell Power",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Arcanoweave Cloak",
+            "enchant": "— none —",
+            "best": "Enchant Cloak - Agility",
+            "verdict": "missing"
+          },
+          {
+            "slot": "chest",
+            "item": "Soulforge Breastplate",
+            "enchant": "+3 All Stats",
+            "best": "Enchant Chest - Greater Stats",
+            "verdict": "best"
+          },
+          {
+            "slot": "wrist",
+            "item": "Soulforge Bracers",
+            "enchant": "+16 Spell Power",
+            "best": "Enchant Bracer - Superior Strength",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Soulforge Gauntlets",
+            "enchant": "+3 Haste",
+            "best": "Enchant Gloves - Holy Power",
+            "verdict": "other"
+          },
+          {
+            "slot": "legs",
+            "item": "Soulforge Legplates",
+            "enchant": "+4 Haste",
+            "best": "Arcanum of Rapidity",
+            "verdict": "other"
+          },
+          {
+            "slot": "feet",
+            "item": "Soulforge Warboots",
+            "enchant": "Speed Increase",
+            "best": "Enchant Boots - Greater Agility",
+            "verdict": "other"
+          },
+          {
+            "slot": "mainHand",
+            "item": "The Unstoppable Force",
+            "enchant": "Crusader",
+            "best": "Enchant Weapon - Crusader",
+            "verdict": "best"
+          }
+        ]
+      },
+      {
+        "player": "Northaz War",
+        "classSpec": "Warrior/Protection",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Faceguard of Heroism",
+            "enchant": "+39 Health",
+            "best": "Lesser Arcanum of Constitution",
+            "verdict": "other"
+          },
+          {
+            "slot": "neck",
+            "item": "Horn of Ve'han",
+            "enchant": "— none —",
+            "best": "Enchant Necklace - Agility",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Howler's Furs",
+            "enchant": "+5 Agility",
+            "best": "Enchant Cloak - Agility",
+            "verdict": "best"
+          },
+          {
+            "slot": "chest",
+            "item": "Breastplate of Heroism",
+            "enchant": "Defense +4 and Stamina +10",
+            "best": "Enchant Chest - Greater Stats",
+            "verdict": "other"
+          },
+          {
+            "slot": "wrist",
+            "item": "Wristguards of Heroism",
+            "enchant": "+5 Stamina",
+            "best": "Enchant Bracer - Superior Stamina",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Handguards of Heroism",
+            "enchant": "Agility +10",
+            "best": "Enchant Gloves - Superior Agility",
+            "verdict": "other"
+          },
+          {
+            "slot": "legs",
+            "item": "Talusguard Legplates",
+            "enchant": "Defense +4 and Stamina +10",
+            "best": "Lesser Arcanum of Constitution",
+            "verdict": "other"
+          },
+          {
+            "slot": "feet",
+            "item": "Sabatons of Heroism",
+            "enchant": "Speed Increase",
+            "best": "Enchant Boots - Speed",
+            "verdict": "best"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Dal'Rend's Sacred Charge",
+            "enchant": "Crusader",
+            "best": "Enchant Weapon - Crusader",
+            "verdict": "best"
+          },
+          {
+            "slot": "offHand",
+            "item": "Draconian Deflector",
+            "enchant": "+5 Stamina",
+            "best": "—",
+            "verdict": "present"
+          }
+        ]
+      },
+      {
+        "player": "Powerword Xd",
+        "classSpec": "Priest/Shadow",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "High Councillor's Circlet",
+            "enchant": "— none —",
+            "best": "Arcanum of Focus",
+            "verdict": "missing"
+          },
+          {
+            "slot": "neck",
+            "item": "Star of Mystaria",
+            "enchant": "— none —",
+            "best": "Enchant Necklace - Spell Power",
+            "verdict": "missing"
+          },
+          {
+            "slot": "shoulder",
+            "item": "Mantle of the Timbermaw",
+            "enchant": "— none —",
+            "best": "Shadow Mantle of the Dawn",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Arcanoweave Cloak",
+            "enchant": "— none —",
+            "best": "Enchant Cloak - Greater Resistance",
+            "verdict": "missing"
+          },
+          {
+            "slot": "chest",
+            "item": "Robe of Winter Night",
+            "enchant": "Spell Power +5 and Armor +32",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "best"
+          },
+          {
+            "slot": "wrist",
+            "item": "Elegant Bracers",
+            "enchant": "+16 Spell Power",
+            "best": "Enchant Bracer - Greater Spellpower",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "High Councillor's Gloves",
+            "enchant": "Spell Power +5 and Armor +32",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "best"
+          },
+          {
+            "slot": "legs",
+            "item": "Mystical Leggings",
+            "enchant": "Spell Power +5 and Armor +32",
+            "best": "Arcanum of Focus",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "feet",
+            "item": "Resplendent Boots",
+            "enchant": "Spell Power +5 and Armor +32",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "best"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Nanaya's Control Spire",
+            "enchant": "Revelation",
+            "best": "Enchant Weapon - Spell Power",
+            "verdict": "other"
+          }
+        ]
+      },
+      {
+        "player": "Rip Tombstone",
+        "classSpec": "Rogue/Subtlety",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Shadowcraft Cap",
+            "enchant": "— none —",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "missing"
+          },
+          {
+            "slot": "neck",
+            "item": "Mark of Fordring",
+            "enchant": "+3 Agility",
+            "best": "Enchant Necklace - Agility",
+            "verdict": "best"
+          },
+          {
+            "slot": "shoulder",
+            "item": "Shadowcraft Spaulders",
+            "enchant": "+2 Shadow Resistance",
+            "best": "—",
+            "verdict": "present"
+          },
+          {
+            "slot": "back",
+            "item": "Eskhandar's Pelt",
+            "enchant": "+5 Agility",
+            "best": "Enchant Cloak - Agility",
+            "verdict": "best"
+          },
+          {
+            "slot": "chest",
+            "item": "Shadowcraft Tunic",
+            "enchant": "+3 All Stats",
+            "best": "Enchant Chest - Greater Stats",
+            "verdict": "best"
+          },
+          {
+            "slot": "wrist",
+            "item": "Shadowcraft Bracers",
+            "enchant": "+4 Strength",
+            "best": "Enchant Bracer - Superior Agility",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Devilsaur Gauntlets",
+            "enchant": "Agility +10",
+            "best": "Enchant Gloves - Greater Agility",
+            "verdict": "other"
+          },
+          {
+            "slot": "legs",
+            "item": "Devilsaur Leggings",
+            "enchant": "Attack Power +10 and Armor +40",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "other"
+          },
+          {
+            "slot": "feet",
+            "item": "Shadowcraft Boots",
+            "enchant": "Speed Increase",
+            "best": "Enchant Boots - Speed",
+            "verdict": "best"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Dal'Rend's Sacred Charge",
+            "enchant": "Crusader",
+            "best": "Enchant Weapon - Crusader",
+            "verdict": "best"
+          },
+          {
+            "slot": "offHand",
+            "item": "Dal'Rend's Tribal Guardian",
+            "enchant": "Crusader",
+            "best": "Enchant Weapon - Agility",
+            "verdict": "alternative"
+          }
+        ]
+      },
+      {
+        "player": "Snugbug Gg",
+        "classSpec": "Rogue/Subtlety",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Darkmantle Cap",
+            "enchant": "+4 Haste",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "other"
+          },
+          {
+            "slot": "neck",
+            "item": "Beads of Ogre Might",
+            "enchant": "— none —",
+            "best": "Enchant Necklace - Agility",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Howler's Furs",
+            "enchant": "+5 Agility",
+            "best": "Enchant Cloak - Agility",
+            "verdict": "best"
+          },
+          {
+            "slot": "chest",
+            "item": "Darkmantle Tunic",
+            "enchant": "— none —",
+            "best": "Enchant Chest - Greater Stats",
+            "verdict": "missing"
+          },
+          {
+            "slot": "wrist",
+            "item": "Darkmantle Bracers",
+            "enchant": "+9 Agility",
+            "best": "Enchant Bracer - Superior Agility",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Devilsaur Gauntlets",
+            "enchant": "Agility +10",
+            "best": "Enchant Gloves - Greater Agility",
+            "verdict": "other"
+          },
+          {
+            "slot": "legs",
+            "item": "Devilsaur Leggings",
+            "enchant": "+4 Haste",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "other"
+          },
+          {
+            "slot": "feet",
+            "item": "Darkmantle Footpads",
+            "enchant": "Speed Increase",
+            "best": "Enchant Boots - Speed",
+            "verdict": "best"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Edge of Obsession",
+            "enchant": "Crusader",
+            "best": "Enchant Weapon - Crusader",
+            "verdict": "best"
+          },
+          {
+            "slot": "offHand",
+            "item": "Distracting Dagger",
+            "enchant": "Crusader",
+            "best": "Enchant Weapon - Agility",
+            "verdict": "alternative"
+          }
+        ]
+      },
+      {
+        "player": "Tarm Terror",
+        "classSpec": "Mage/Fire",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Spellweaver's Turban",
+            "enchant": "+3 Spell Power",
+            "best": "Arcanum of Focus",
+            "verdict": "other"
+          },
+          {
+            "slot": "neck",
+            "item": "Nacreous Shell Necklace",
+            "enchant": "+6 Spell Power",
+            "best": "Enchant Necklace - Spell Power",
+            "verdict": "best"
+          },
+          {
+            "slot": "shoulder",
+            "item": "Shroud of the Nathrezim",
+            "enchant": "— none —",
+            "best": "Chromatic Mantle of the Dawn",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Arcanoweave Cloak",
+            "enchant": "— none —",
+            "best": "Enchant Cloak - Greater Resistance",
+            "verdict": "missing"
+          },
+          {
+            "slot": "chest",
+            "item": "Robe of the Archmage",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "best"
+          },
+          {
+            "slot": "wrist",
+            "item": "Sorcerer's Bindings",
+            "enchant": "+16 Spell Power",
+            "best": "Enchant Bracer - Greater Spellpower",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Sorcerer's Gauntlets",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Enchant Gloves - Fire Power",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "legs",
+            "item": "Moonscribe Trousers",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Arcanum of Focus",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "feet",
+            "item": "Kayser's Boots of Precision",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "best"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Elemental Mage Staff",
+            "enchant": "+65 Spell Power",
+            "best": "Enchant Weapon - Revelation",
+            "verdict": "alternative"
+          }
+        ]
+      },
+      {
+        "player": "The Shy",
+        "classSpec": "Hunter/Survival",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Black Dragonscale Helm",
+            "enchant": "— none —",
+            "best": "Arcanum of Rapidity",
+            "verdict": "missing"
+          },
+          {
+            "slot": "neck",
+            "item": "Seed of Unreason",
+            "enchant": "— none —",
+            "best": "Enchant Necklace - Agility",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Shadow Prowler's Cloak",
+            "enchant": "— none —",
+            "best": "Enchant Cloak - Agility",
+            "verdict": "missing"
+          },
+          {
+            "slot": "chest",
+            "item": "Beaststalker's Tunic",
+            "enchant": "— none —",
+            "best": "Enchant Chest - Greater Stats",
+            "verdict": "missing"
+          },
+          {
+            "slot": "wrist",
+            "item": "Beastmaster's Bindings",
+            "enchant": "+9 Agility",
+            "best": "Enchant Bracer - Superior Agility",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Devilsaur Gauntlets",
+            "enchant": "+3 Haste",
+            "best": "Enchant Gloves - Minor Haste",
+            "verdict": "other"
+          },
+          {
+            "slot": "legs",
+            "item": "Devilsaur Leggings",
+            "enchant": "— none —",
+            "best": "Arcanum of Rapidity",
+            "verdict": "missing"
+          },
+          {
+            "slot": "feet",
+            "item": "Windreaver Greaves",
+            "enchant": "Minor Speed Increase",
+            "best": "Enchant Boots - Greater Agility",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Krol Blade",
+            "enchant": "Crusader",
+            "best": "Enchant 2H Weapon - Agility",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "offHand",
+            "item": "Bonescraper",
+            "enchant": "+3 Agility",
+            "best": "—",
+            "verdict": "present"
+          },
+          {
+            "slot": "ranged",
+            "item": "Riphook",
+            "enchant": "— none —",
+            "best": "Saf-T Ultra Precision Scope",
+            "verdict": "missing"
+          }
+        ]
+      },
+      {
+        "player": "Trazed Morrow",
+        "classSpec": "Warlock/Affliction",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Spellweaver's Turban",
+            "enchant": "+3 Spell Power",
+            "best": "Arcanum of Focus",
+            "verdict": "other"
+          },
+          {
+            "slot": "neck",
+            "item": "Orb of the Darkmoon",
+            "enchant": "+6 Spell Power",
+            "best": "Enchant Necklace - Spell Power",
+            "verdict": "best"
+          },
+          {
+            "slot": "shoulder",
+            "item": "Felcloth Shoulders",
+            "enchant": "+2 Shadow Resistance",
+            "best": "Chromatic Mantle of the Dawn",
+            "verdict": "other"
+          },
+          {
+            "slot": "back",
+            "item": "Arcanoweave Cloak",
+            "enchant": "+5 All Resistances",
+            "best": "Enchant Cloak - Greater Resistance",
+            "verdict": "other"
+          },
+          {
+            "slot": "chest",
+            "item": "Robe of the Void",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "best"
+          },
+          {
+            "slot": "wrist",
+            "item": "Netherpearl Cuffs",
+            "enchant": "+16 Spell Power",
+            "best": "Enchant Bracer - Greater Spellpower",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Felcloth Gloves",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "best"
+          },
+          {
+            "slot": "legs",
+            "item": "Skyshroud Leggings",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Arcanum of Focus",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "feet",
+            "item": "Dragonrider Boots",
+            "enchant": "Speed Increase",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Headmaster's Charge",
+            "enchant": "Revelation",
+            "best": "Enchant Weapon - Revelation",
+            "verdict": "best"
+          }
+        ]
+      },
+      {
+        "player": "Tyni Totem",
+        "classSpec": "Shaman/Enhancement",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Skyfury Helm",
+            "enchant": "— none —",
+            "best": "Arcanum of Rapidity",
+            "verdict": "missing"
+          },
+          {
+            "slot": "neck",
+            "item": "Star of Mystaria",
+            "enchant": "— none —",
+            "best": "Enchant Necklace - Strength",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Arcanoweave Cloak",
+            "enchant": "+5 Agility",
+            "best": "Enchant Cloak - Agility",
+            "verdict": "best"
+          },
+          {
+            "slot": "chest",
+            "item": "Timbermaw Tunic",
+            "enchant": "+3 All Stats",
+            "best": "Enchant Chest - Greater Stats",
+            "verdict": "best"
+          },
+          {
+            "slot": "wrist",
+            "item": "Bands of The Five Thunders",
+            "enchant": "+4 Strength",
+            "best": "Enchant Bracer - Superior Strength",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Songwood Grasps",
+            "enchant": "Strength +10",
+            "best": "Enchant Gloves - Superior Strength",
+            "verdict": "other"
+          },
+          {
+            "slot": "legs",
+            "item": "Legguards of Bitter Cold",
+            "enchant": "Attack Power +10 and Armor +40",
+            "best": "Arcanum of Rapidity",
+            "verdict": "other"
+          },
+          {
+            "slot": "feet",
+            "item": "Treads of The Five Thunders",
+            "enchant": "Attack Power +10 and Armor +40",
+            "best": "Enchant Boots - Greater Agility",
+            "verdict": "other"
+          },
+          {
+            "slot": "mainHand",
+            "item": "The Unstoppable Force",
+            "enchant": "Crusader",
+            "best": "Enchant Weapon - Crusader",
+            "verdict": "best"
+          }
+        ]
+      },
+      {
+        "player": "Vici Heal",
+        "classSpec": "Priest/Holy",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Halo of Conviction",
+            "enchant": "+3 Spell Power",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "other"
+          },
+          {
+            "slot": "neck",
+            "item": "Amulet of the Redeemed",
+            "enchant": "Healing Spells +11, Damage Spells +4",
+            "best": "Enchant Necklace - Healing Power",
+            "verdict": "other"
+          },
+          {
+            "slot": "back",
+            "item": "Archivist Cape",
+            "enchant": "+2 Armor",
+            "best": "Enchant Cloak - Greater Resistance",
+            "verdict": "other"
+          },
+          {
+            "slot": "chest",
+            "item": "Robes of the Exalted",
+            "enchant": "+18 Mana",
+            "best": "Enchant Chest - Greater Stats",
+            "verdict": "other"
+          },
+          {
+            "slot": "wrist",
+            "item": "Rootsilk Cuffs",
+            "enchant": "+2 Versatility",
+            "best": "Enchant Bracer - Healing Power",
+            "verdict": "other"
+          },
+          {
+            "slot": "hands",
+            "item": "Hands of the Exalted Herald",
+            "enchant": "+3 Haste",
+            "best": "Enchant Gloves - Minor Haste",
+            "verdict": "other"
+          },
+          {
+            "slot": "legs",
+            "item": "Padre's Trousers",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "other"
+          },
+          {
+            "slot": "feet",
+            "item": "Vinerot Sandals",
+            "enchant": "Speed Increase",
+            "best": "Enchant Boots - Speed",
+            "verdict": "best"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Lorespinner",
+            "enchant": "Insight",
+            "best": "Enchant Weapon - Insight",
+            "verdict": "best"
+          },
+          {
+            "slot": "offHand",
+            "item": "Penelope's Rose",
+            "enchant": "+6 Intellect and +5 Spirit",
+            "best": "Enchant Off-Hand - Excellent Spirit",
+            "verdict": "other"
+          }
+        ]
+      },
+      {
+        "player": "Whiplash Maxrus",
+        "classSpec": "Warlock/Affliction",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Spellweaver's Turban",
+            "enchant": "+3 Spell Power",
+            "best": "Arcanum of Focus",
+            "verdict": "other"
+          },
+          {
+            "slot": "neck",
+            "item": "Emberfury Talisman",
+            "enchant": "— none —",
+            "best": "Enchant Necklace - Spell Power",
+            "verdict": "missing"
+          },
+          {
+            "slot": "shoulder",
+            "item": "Felcloth Shoulders",
+            "enchant": "— none —",
+            "best": "Chromatic Mantle of the Dawn",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Arcanoweave Cloak",
+            "enchant": "+5 All Resistances",
+            "best": "Enchant Cloak - Greater Resistance",
+            "verdict": "other"
+          },
+          {
+            "slot": "chest",
+            "item": "Felcloth Robe",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "best"
+          },
+          {
+            "slot": "wrist",
+            "item": "Netherpearl Cuffs",
+            "enchant": "— none —",
+            "best": "Enchant Bracer - Greater Spellpower",
+            "verdict": "missing"
+          },
+          {
+            "slot": "hands",
+            "item": "Elegant Gloves",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "best"
+          },
+          {
+            "slot": "legs",
+            "item": "Skyshroud Leggings",
+            "enchant": "Spell Power +6 and Armor +40",
+            "best": "Arcanum of Focus",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "feet",
+            "item": "Dragonrider Boots",
+            "enchant": "Minor Speed Increase",
+            "best": "Mystic Rugged Armor Kit",
+            "verdict": "alternative"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Witchblade",
+            "enchant": "— none —",
+            "best": "Enchant Weapon - Revelation",
+            "verdict": "missing"
+          },
+          {
+            "slot": "offHand",
+            "item": "Obsidian Bauble",
+            "enchant": "— none —",
+            "best": "Enchant Off-Hand - Superior Intellect",
+            "verdict": "missing"
+          }
+        ]
+      },
+      {
+        "player": "Èmperor Palpatine",
+        "classSpec": "Paladin/Protection",
+        "gearAt": "Bandalar, Summit Guardian",
+        "slots": [
+          {
+            "slot": "head",
+            "item": "Helm of the Executioner",
+            "enchant": "— none —",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "missing"
+          },
+          {
+            "slot": "neck",
+            "item": "Jarkal's Enhancing Necklace",
+            "enchant": "— none —",
+            "best": "Enchant Necklace - Deflection",
+            "verdict": "missing"
+          },
+          {
+            "slot": "shoulder",
+            "item": "Lightforge Spaulders",
+            "enchant": "— none —",
+            "best": "Chromatic Mantle of the Dawn",
+            "verdict": "missing"
+          },
+          {
+            "slot": "back",
+            "item": "Regal Direhorn Drape",
+            "enchant": "— none —",
+            "best": "Enchant Cloak - Agility",
+            "verdict": "missing"
+          },
+          {
+            "slot": "chest",
+            "item": "Warden's Resolve",
+            "enchant": "Defense +4 and Stamina +10",
+            "best": "Enchant Chest - Major Stamina",
+            "verdict": "other"
+          },
+          {
+            "slot": "wrist",
+            "item": "Soulforge Wristguards",
+            "enchant": "— none —",
+            "best": "Enchant Bracer - Superior Deflection",
+            "verdict": "missing"
+          },
+          {
+            "slot": "hands",
+            "item": "Soulforge Handguards",
+            "enchant": "Defense +4 and Stamina +10",
+            "best": "Rugged Armor Kit",
+            "verdict": "other"
+          },
+          {
+            "slot": "legs",
+            "item": "Deathbone Legguards",
+            "enchant": "Defense +4 and Stamina +10",
+            "best": "Lesser Arcanum of Voracity",
+            "verdict": "other"
+          },
+          {
+            "slot": "feet",
+            "item": "Deathbone Sabatons",
+            "enchant": "Defense +4 and Stamina +10",
+            "best": "Enchant Boots - Greater Stamina",
+            "verdict": "other"
+          },
+          {
+            "slot": "mainHand",
+            "item": "Iceblade Hacker",
+            "enchant": "— none —",
+            "best": "Enchant Weapon - Crusader",
+            "verdict": "missing"
+          },
+          {
+            "slot": "offHand",
+            "item": "Draconian Deflector",
+            "enchant": "— none —",
+            "best": "Enchant Shield - Greater Stamina",
+            "verdict": "missing"
+          }
+        ]
+      }
+    ],
+    "improvementPlan": [
+      {
+        "priority": 1,
+        "title": "Healer elixirs: reapply between every pull",
+        "observation": "All four healers (Cosmic Ray 9/11 bosses, Miwok Ns 9/11, Vici Heal 8/11, Chainsmoker Goett 8/11) had no expected elixir at 50%+ uptime; when they did run elixirs it was always the correct pair (Greater Cleric's + Greater Mageblood) together.",
+        "why": "That pair is the healers' mana and throughput engine in Forever — Greater Mageblood alone is 20 MP5. Running it on a quarter of the bosses is the largest single preparation loss in this raid.",
+        "action": "Add a pre-pull elixir check to the ready check: healers confirm Cleric's + Mageblood up before every boss, and carry spares — elixirs drop on death, so a wipe means re-drinking.",
+        "effect": "Full elixir coverage on all 11 bosses for the healing team; the pair pattern shows they already own the elixirs — this is purely a routine fix."
+      },
+      {
+        "priority": 2,
+        "title": "Fix the two full-night omissions: Rip Tombstone's flask and Mythman Nosneak's weapon",
+        "observation": "Rip Tombstone had no flask on any of the 11 bosses (the only player with a complete flask blackout). Mythman Nosneak had no main-hand temporary enchant — no poison or sharpening stone — on any boss.",
+        "why": "A flask is the biggest single consumable a rogue can bring, and a rogue without a weapon imbue loses damage on every swing of every fight. These are not partial lapses; they are 11-for-11 omissions.",
+        "action": "Direct word with both players before the next raid: flask (Natural Precision/Aggression per the Subtlety list) and poisons/stones are not optional. Verify at the first ready check.",
+        "effect": "Both players at full flask and weapon-temp coverage from the first pull of the next raid."
+      },
+      {
+        "priority": 3,
+        "title": "Raid-wide enchant audit before the next lockout",
+        "observation": "51 slots with no enchant at all and 70 with an off-list enchant, across all 20 players — nobody is fully clean. Worst: Èmperor Palpatine (7 missing), The Shy (6), Powerword Xd (5), Aiwer Cloud (5), Whiplash Maxrus (5).",
+        "why": "Enchants are permanent, one-time costs — unlike elixirs they never need reapplying. Every missing slot is free stats the raid has already decided not to take.",
+        "action": "Officer-led gear check against the Wowhead Forever per-spec list (the audit section above names every slot). Missing slots first, off-list slots second; Vici Heal (8 off-list, 0 missing) needs a list walkthrough rather than a shopping trip.",
+        "effect": "Zero missing slots raid-wide next raid; off-list count cut to a handful of deliberate choices."
+      },
+      {
+        "priority": 4,
+        "title": "Weapon oils and stones lapse mid-night — reapply on the same check as elixirs",
+        "observation": "Chainsmoker Goett and Miwok Ns each missed their main-hand oil on 3 bosses, Birger Olsen on 3, Èmperor Palpatine on 8; several others on 1–2. Flasks persisted (they survive death) while the short weapon buffs quietly expired.",
+        "why": "Weapon temp buffs are short-duration and death-sensitive; without a routine they predictably vanish after the first few bosses — exactly the pattern in the data.",
+        "action": "Fold weapon temp into the same pre-pull check as point 1: oil/stone/poison confirmed with elixirs, every pull.",
+        "effect": "Weapon-temp coverage from 86% of player-bosses to effectively 100%."
+      },
+      {
+        "priority": 5,
+        "title": "Keep the flask and food standard — it is already the raid's strength",
+        "observation": "Flask uptime at 50%+ on 93% of player-bosses and food on 98%; the only flask gaps are Rip Tombstone (11 bosses), Northaz War (2) and single bosses for Tyni Totem and Trazed Morrow.",
+        "why": "This is the part of preparation the raid already does right; naming it keeps the standard visible and isolates the real problems (elixirs, weapon buffs, enchants) instead of a generic 'use more consumes' message.",
+        "action": "No change — officers only chase the named exceptions.",
+        "effect": "The standard holds, and consume feedback stays credible because it praises what is actually good."
+      }
+    ]
   }
 ];
 
@@ -1225,6 +5235,24 @@ function renderIndex(filter){
     html += '<div class="report-list">' + shown.map(function(r){
       var dot = CLASS_COLORS[r.className] || "#9aa1af";
       var specLine = [r.className, r.spec].filter(Boolean).join(" · ");
+      if (r.kind === "consume") {
+        var cb = r.consumeBosses || [];
+        var cKills = cb.filter(function(b){ return b.result === "kill"; }).length;
+        var flaskStat = null;
+        (r.headerStats || []).forEach(function(s){ if (s.label === "Flask coverage") flaskStat = s; });
+        var cParse = flaskStat ? '<div class="parse-box"><div class="num" style="color:var(--green)">' + esc(flaskStat.value) + '</div><div class="lbl">Flask coverage</div></div>' : "";
+        return '<a class="report-card" href="#/' + esc(r.slug) + '">' +
+          '<div class="card-top"><div class="card-main">' +
+            '<div class="char-row"><span class="class-dot" style="background:' + dot + '"></span>' +
+            '<span class="char-name">' + esc(r.character) + "</span>" +
+            '<span class="kind-tag">Raid consume audit</span></div>' +
+            '<div class="card-sub">' + esc(r.raid) + '<span class="sep">·</span>' + esc(r.dateLabel || r.date) +
+            (cb.length ? '<span class="sep">·</span>' + cKills + "/" + cb.length + " kills" : "") +
+            ((r.enchantAudit || []).length ? '<span class="sep">·</span>' + r.enchantAudit.length + " players audited" : "") + "</div>" +
+          "</div>" + cParse + "</div>" +
+          (r.verdict ? '<p class="card-verdict">' + esc(r.verdict) + "</p>" : "") +
+          '<div class="card-foot"><span>Consume uptime by boss · Enchant audit · Improvement plan</span><span class="open">Read report →</span></div></a>';
+      }
       var kills = (r.bosses || []).filter(function(b){ return b.result === "kill"; }).length;
       var bossCount = (r.bosses || []).length;
       var parseHtml = (r.avgParse != null && r.avgParse !== "")
@@ -1424,6 +5452,93 @@ function renderBoss(r, b, idx){
   return html;
 }
 
+/* ---------------- Consume audit (kind: "consume") ---------------- */
+function uptimeClass(v){
+  var n = parseFloat(String(v == null ? "" : v));
+  if (isNaN(n)) return "";
+  if (n >= 50) return "up-good"; if (n > 0) return "up-mid"; return "up-bad";
+}
+function detailsTools(target, label){
+  return '<div class="details-tools"><button type="button" data-details="' + esc(target) + '" data-open="1">Expand all ' + esc(label) + '</button>' +
+    '<button type="button" data-details="' + esc(target) + '" data-open="0">Collapse all</button></div>';
+}
+function renderConsumeBosses(r){
+  var bosses = r.consumeBosses || [];
+  if (!bosses.length) return "";
+  var html = '<section class="section" id="sec-consume">' + sectionHead(2, 4, "Consume uptime by boss", "Kill fight per boss · best wipe for Council of Thorns");
+  html += "<p>Buff uptime per player, judged against the Wowhead Forever Enchants &amp; Consumables list for each spec. Uptime lost to death counts as lost — elixirs and food drop when you die; flasks do not.</p>";
+  html += detailsTools("consume-bosses", "bosses");
+  html += '<div id="consume-bosses">' + bosses.map(function(b, bi){
+    var rows = b.rows || [];
+    var flaskUp = rows.filter(function(x){ return parseFloat(x.flask) > 0; }).length;
+    var foodUp = rows.filter(function(x){ return parseFloat(x.food) > 0; }).length;
+    var isKill = b.result !== "wipe";
+    var h = '<details class="audit-card"' + (bi === 0 ? " open" : "") + '><summary>' +
+      '<span class="sum-name">' + esc(b.name) + '</span>' +
+      '<span class="badge ' + (isKill ? "badge-kill" : "badge-wipe") + '">' + (isKill ? "Kill" : "Wipe") + "</span>" +
+      (b.note ? '<span class="sum-meta">' + esc(b.note) + "</span>" : "") +
+      '<span class="sum-right"><span class="count-chip">Flask ' + flaskUp + "/" + rows.length + '</span>' +
+      '<span class="count-chip">Fed ' + foodUp + "/" + rows.length + '</span>' +
+      '<span class="chev" aria-hidden="true">▾</span></span></summary>';
+    h += '<div class="audit-table-wrap"><table class="audit"><thead><tr><th>Player</th><th>Flask</th><th>Elixirs</th><th>Food</th><th>Weapon</th><th>Bonus</th></tr></thead><tbody>';
+    h += rows.map(function(x){
+      var cls = String(x.classSpec || "").split("/")[0];
+      var dot = CLASS_COLORS[cls] || "#9aa1af";
+      var flaskBad = parseFloat(x.flask) === 0;
+      var weaponNone = /(^|\s·\s)MH none/.test(x.weapon || "") || (x.weapon || "") === "none";
+      return "<tr>" +
+        '<td class="pname" data-label="Player"><span class="class-dot" style="background:' + dot + '"></span> ' + esc(x.player) +
+          '<span class="pspec">' + esc(x.classSpec) + "</span></td>" +
+        '<td data-label="Flask"' + (flaskBad ? ' class="cell-none"' : "") + ">" + esc(x.flask) + "</td>" +
+        '<td data-label="Elixirs">' + esc(x.elixirs) + (x.missing ? '<span class="cell-missing">' + esc(x.missing) + "</span>" : "") + "</td>" +
+        '<td class="food ' + uptimeClass(x.food) + '" data-label="Food">' + esc(x.food) + "</td>" +
+        '<td data-label="Weapon"' + (weaponNone ? ' class="cell-none"' : "") + ">" + esc(x.weapon) + "</td>" +
+        '<td data-label="Bonus">' + esc(x.bonus) + "</td></tr>";
+    }).join("");
+    h += "</tbody></table></div></details>";
+    return h;
+  }).join("") + "</div></section>";
+  return html;
+}
+
+function renderEnchantAudit(r){
+  var players = r.enchantAudit || [];
+  if (!players.length) return "";
+  var html = '<section class="section" id="sec-enchants">' + sectionHead(3, 4, "Enchant audit", "Gear at first boss fight · vs the Wowhead Forever list");
+  html += '<div class="legend-row"><span>Verdicts:</span>' +
+    '<span class="vb vb-best">Best</span><span>on the Wowhead list</span>' +
+    '<span class="vb vb-alternative">Alternative</span><span>accepted alternative</span>' +
+    '<span class="vb vb-other">Other</span><span>enchanted, but off-list</span>' +
+    '<span class="vb vb-missing">Missing</span><span>no enchant at all</span>' +
+    '<span class="vb vb-present">Present</span><span>no Wowhead entry for the slot</span></div>';
+  html += detailsTools("enchant-players", "players");
+  html += '<div id="enchant-players">' + players.map(function(p, pi){
+    var slots = p.slots || [];
+    function count(v){ return slots.filter(function(s){ return s.verdict === v; }).length; }
+    var chips = "";
+    if (count("missing")) chips += '<span class="count-chip bad">' + count("missing") + " missing</span>";
+    if (count("other")) chips += '<span class="count-chip warn">' + count("other") + " off-list</span>";
+    chips += '<span class="count-chip good">' + (count("best") + count("alternative")) + " on-list</span>";
+    var h = '<details class="audit-card"' + (pi === 0 ? " open" : "") + '><summary>' +
+      '<span class="sum-name">' + esc(p.player) + '</span>' +
+      '<span class="sum-meta">' + esc(p.classSpec) + " · gear at " + esc(p.gearAt) + '</span>' +
+      '<span class="sum-right">' + chips + '<span class="chev" aria-hidden="true">▾</span></span></summary>';
+    h += '<div class="audit-table-wrap"><table class="audit"><thead><tr><th>Slot</th><th>Item</th><th>Enchant</th><th>Wowhead best</th><th>Verdict</th></tr></thead><tbody>';
+    h += slots.map(function(s){
+      var v = String(s.verdict || "present").toLowerCase();
+      return "<tr>" +
+        '<td data-label="Slot"><span class="slot-name">' + esc(s.slot) + "</span></td>" +
+        '<td data-label="Item">' + esc(s.item) + "</td>" +
+        '<td data-label="Enchant">' + esc(s.enchant) + "</td>" +
+        '<td data-label="Wowhead best">' + esc(s.best) + "</td>" +
+        '<td data-label="Verdict"><span class="vb vb-' + esc(v) + '">' + esc(v) + "</span></td></tr>";
+    }).join("");
+    h += "</tbody></table></div></details>";
+    return h;
+  }).join("") + "</div></section>";
+  return html;
+}
+
 function renderReport(r){
   var classC = CLASS_COLORS[r.className] || "#c9a44a";
   var specLine = [r.className, r.spec, r.role].filter(Boolean).join(" · ");
@@ -1456,25 +5571,37 @@ function renderReport(r){
   html += "</div>";
 
   /* 2 — Verdict */
+  var isConsume = r.kind === "consume";
   if (r.verdict || (r.summary && r.summary.paragraphs && r.summary.paragraphs.length)) {
     html += '<div class="verdict"><div class="vlabel">Verdict</div>';
     if (r.verdict) html += "<p>" + esc(r.verdict) + "</p>";
-    if (r.summary && r.summary.paragraphs) html += paragraphs(r.summary.paragraphs.slice(r.verdict ? 0 : 0));
+    if (!isConsume && r.summary && r.summary.paragraphs) html += paragraphs(r.summary.paragraphs.slice(r.verdict ? 0 : 0));
     html += "</div>";
   }
 
   /* Sticky mini-nav */
-  var nav = [{ id: "sec-overview", label: "Summary" }, { id: "sec-charts", label: "Charts" }];
-  (r.bosses || []).forEach(function(b, i){ nav.push({ id: "boss-" + i, label: b.shortName || b.name, n: i + 1 }); });
-  if (r.spells && r.spells.length) nav.push({ id: "sec-spells", label: "Spells" });
-  if (r.deaths) nav.push({ id: "sec-deaths", label: "Deaths" });
-  if (r.improvementPlan && r.improvementPlan.length) nav.push({ id: "sec-plan", label: "Plan" });
+  var nav;
+  if (isConsume) {
+    nav = [{ id: "sec-overview", label: "Summary" }, { id: "sec-consume", label: "Uptime by boss" },
+      { id: "sec-enchants", label: "Enchant audit" }, { id: "sec-plan", label: "Plan" }];
+  } else {
+    nav = [{ id: "sec-overview", label: "Summary" }, { id: "sec-charts", label: "Charts" }];
+    (r.bosses || []).forEach(function(b, i){ nav.push({ id: "boss-" + i, label: b.shortName || b.name, n: i + 1 }); });
+    if (r.spells && r.spells.length) nav.push({ id: "sec-spells", label: "Spells" });
+    if (r.deaths) nav.push({ id: "sec-deaths", label: "Deaths" });
+    if (r.improvementPlan && r.improvementPlan.length) nav.push({ id: "sec-plan", label: "Plan" });
+  }
   html += '<nav class="mini-nav" aria-label="Report sections">' + nav.map(function(n){
     return '<button type="button" data-scroll="' + esc(n.id) + '">' + (n.n ? '<span class="np">' + n.n + "</span>" : "") + esc(n.label) + "</button>";
   }).join("") + "</nav>";
 
-  /* Summary stats (detail) */
-  if (r.summary && r.summary.stats && r.summary.stats.length) {
+  /* Summary (detail) */
+  if (isConsume) {
+    if (r.summary && r.summary.paragraphs && r.summary.paragraphs.length) {
+      html += '<section class="section" id="sec-overview">' + sectionHead(1, 4, "Summary", "How this audit was measured") +
+        paragraphs(r.summary.paragraphs) + "</section>";
+    }
+  } else if (r.summary && r.summary.stats && r.summary.stats.length) {
     html += '<section class="section" id="sec-overview">' + sectionHead(1, 6, "Summary", "The night in numbers") +
       statGrid(r.summary.stats) + bullets(r.summary.bullets) + "</section>";
   }
@@ -1540,9 +5667,17 @@ function renderReport(r){
     html += "</section>";
   }
 
+  /* Consume audit sections (kind: "consume") */
+  if (isConsume) {
+    html += renderConsumeBosses(r);
+    html += renderEnchantAudit(r);
+  }
+
   /* 5c — Improvement plan */
   if (r.improvementPlan && r.improvementPlan.length) {
-    html += '<section class="section" id="sec-plan">' + sectionHead(6, 6, "Improvement plan", "Prioritised — highest impact first");
+    html += '<section class="section" id="sec-plan">' + (isConsume
+      ? sectionHead(4, 4, "Improvement plan", "Prioritised — highest impact first")
+      : sectionHead(6, 6, "Improvement plan", "Prioritised — highest impact first"));
     r.improvementPlan.forEach(function(item, i){
       var prio = item.priority != null ? item.priority : (i + 1);
       var cls = prio === 1 ? "prio-1" : prio === 2 ? "prio-2" : prio === 3 ? "prio-3" : "prio-n";
@@ -1559,7 +5694,11 @@ function renderReport(r){
     html += "</section>";
   }
 
-  html += '<footer class="page-foot"><p><a href="#/">← Back to all reports</a> · Judged against BigWigs encounter data and Wowhead Forever class guides.</p></footer>';
+  html += '<footer class="page-foot"><p><a href="#/">← Back to all reports</a> · ' +
+    (isConsume
+      ? "Judged against the Wowhead Forever Enchants &amp; Consumables list for each player's spec."
+      : "Judged against BigWigs encounter data and Wowhead Forever class guides.") +
+    "</p></footer>";
   return html;
 }
 
@@ -1588,6 +5727,16 @@ function bindNav(){
     btns[i].addEventListener("click", function(){
       var el = document.getElementById(this.getAttribute("data-scroll"));
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+  var toggles = app.querySelectorAll("[data-details]");
+  for (var j = 0; j < toggles.length; j++) {
+    toggles[j].addEventListener("click", function(){
+      var box = document.getElementById(this.getAttribute("data-details"));
+      if (!box) return;
+      var open = this.getAttribute("data-open") === "1";
+      var ds = box.querySelectorAll("details");
+      for (var k = 0; k < ds.length; k++) ds[k].open = open;
     });
   }
 }
