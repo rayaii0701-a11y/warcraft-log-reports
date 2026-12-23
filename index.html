@@ -774,6 +774,346 @@ var REPORTS = [
         effect: "Removes the non-Mycosis death and cuts breath damage taken."
       }
     ]
+  },
+  {
+    slug: "cosmic-ray-hyjal-summit-2026-12-21",
+    character: "Cosmic Ray",
+    className: "Druid",
+    spec: "Restoration",
+    role: "Healer",
+    raid: "Hyjal Summit",
+    date: "2026-12-21",
+    dateLabel: "21 Dec 2026",
+    avgParse: 70,
+    verdict: "Cosmic Ray was the clear #1 healer in his own raid on all ten kills, with a 97 parse on Time-Lost Battalion and 89s on Bandalar and Elder Minderel — the throughput and uptime (94–98% active on almost every kill) are genuinely strong. The gap to the best same-spec players is not activity, it is efficiency: 37.7% overheal overall, peaking at 57.8% on Kathris, while every benchmark sits at 17–31% overheal, and zero Tranquility casts across 27 pulls left the raid's biggest planned cooldown unused on a night that ended with 11 wipes on Council of Thorns.",
+    logUrl: "https://forever.warcraftlogs.com/reports/DfNKh1ar3Pzv2gZ6",
+    code: "DfNKh1ar3Pzv2gZ6",
+
+    headerStats: [
+      { label: "Avg parse", value: "70", sub: "Best: Time-Lost Battalion, 97" },
+      { label: "Overall HPS", value: "587", sub: "3,345,896 total healing" },
+      { label: "Overhealing", value: "37.7%", sub: "Benchmarks sit at 17–31%" },
+      { label: "Activity", value: "94–98%", sub: "In kills — Kathris the exception" },
+      { label: "Deaths", value: "9", sub: "Only 2 of them in kills" },
+      { label: "Casts / min", value: "20.6", sub: "1,955 total casts" }
+    ],
+
+    summary: {
+      stats: [
+        { label: "Kills", value: "10/11", sub: "27 pulls total" },
+        { label: "Avg parse (kills)", value: "70", sub: "Best: Time-Lost Battalion, 97" },
+        { label: "Healer rank", value: "#1 of 4", sub: "On every kill" },
+        { label: "Overall HPS", value: "587", sub: "3,345,896 total healing" },
+        { label: "Activity in kills", value: "94–98%", sub: "Kathris dipped to 83.8%" },
+        { label: "Casts per minute", value: "20.6", sub: "1,955 total casts" },
+        { label: "Overhealing", value: "37.7%", sub: "Peaked at 57.8% on Kathris" },
+        { label: "Deaths", value: "9", sub: "2 in kills · 3 to Malady" }
+      ],
+      paragraphs: [
+        "Ten kills from 27 pulls, and the raid's #1 healer on every one of them: average parse 70, with a 97 on Time-Lost Battalion (716.8 HPS) and 89s on Bandalar and Elder Minderel. Uptime is not the issue — 94–98% active on almost every kill. Efficiency is: 37.7% overheal across the night against same-spec benchmarks at 17–31%, zero Tranquility casts in 27 pulls, and nine deaths, six of them to three named, telegraphed boss abilities.",
+        "Progression boss: Council of Thorns — 11 pulls, no kill, best attempt stopped at 16.87% HP remaining. Total damage taken across the night: 287,313. Utility was heavy and real: 66 Remove Curse and 72 Abolish Poison casts across all pulls."
+      ]
+    },
+
+    bosses: [
+      {
+        name: "Bandalar, Summit Guardian", shortName: "Bandalar",
+        result: "kill", durationSec: 147,
+        value: "816", numericValue: 816.4, unit: "HPS",
+        parse: 89, rank: "1/4", active: "98%", overheal: "41.9%", casts: 62,
+        cooldowns: [ "Innervate 1" ],
+        abilityMix: [
+          { name: "Regrowth", share: 40.3 }, { name: "Rejuvenation", share: 27.5 },
+          { name: "Wild Growth", share: 20.2 }, { name: "Bloom", share: 8.6 },
+          { name: "Swiftmend", share: 3.5 }
+        ],
+        damageTakenTop: [ { name: "Melee", share: 100 } ],
+        benchmark: { name: "Littlecat Ofc", hps: 1563.7, cpm: 33.1, overheal: "17.8%",
+          mix: [ { name: "Regrowth", share: 57.2 }, { name: "Rejuvenation", share: 18.9 }, { name: "Bloom", share: 9.7 }, { name: "Wild Growth", share: 4.0 } ] },
+        fightDeaths: [],
+        watchOut: "Heaven's Wrath bombs and the Wild Slash frontal cone are the damage spikes; Entangling Roots and Force of Nature add pressure. Only magic dispels are listed for this boss in BigWigs — nothing for a druid to dispel here. Cosmic took only melee damage all fight (918) — positioning was clean.",
+        tips: "His best HPS fight of the night, but the benchmark nearly doubles it by landing Regrowth at 11.0% overheal instead of 38.3% — same spell, better target selection. Rejuvenation at 47.2% overheal and Bloom at 60.8% overheal mean HoTs went onto near-full targets; per the Restoration guide, let HoTs expire for the Bloom payout instead of refreshing early."
+      },
+      {
+        name: "Ancient of Decay", shortName: "Ancient",
+        result: "kill", durationSec: 111,
+        value: "488", numericValue: 488.3, unit: "HPS",
+        parse: 80, rank: "1/4", active: "96%", overheal: "48.8%", casts: 44,
+        abilityMix: [
+          { name: "Rejuvenation", share: 42.5 }, { name: "Regrowth", share: 28.5 },
+          { name: "Swiftmend", share: 11.6 }, { name: "Wild Growth", share: 7.7 },
+          { name: "Bloom", share: 6.0 }, { name: "Healing Touch", share: 3.7 }
+        ],
+        damageTakenTop: [ { name: "Spore Explosion", share: 100 } ],
+        benchmark: { name: "Happy Hats", hps: 1127.8, cpm: 30.6, overheal: "17.8%",
+          mix: [ { name: "Rejuvenation", share: 36.4 }, { name: "Regrowth", share: 31.9 }, { name: "Bloom", share: 10.6 } ] },
+        fightDeaths: [],
+        watchOut: "Mycosis is a disease (BigWigs flags dispel=\"disease\") — druids cannot dispel disease, so pre-HoT the Mycosis targets instead. Putrefaction explosions and Rotting Breath are the raid-damage moments, and Spore-Scarred is the debuff to watch. The only damage Cosmic took was one Spore Explosion (1,565).",
+        tips: "Nearly half of all healing was overheal (48.8%) on the lowest-damage fight of the night — this is a HoT-discipline fight, not a throughput fight. Swiftmend use was textbook (11.6% share at 8.0% overheal, saved for spikes). Match the benchmark's patience: fewer, better-timed Rejuvenations — theirs overhealed 13.8% against your 51.9%. The benchmark also pressed Barkskin here; you did not."
+      },
+      {
+        name: "Time-Lost Battalion", shortName: "Time-Lost",
+        result: "kill", durationSec: 185,
+        value: "717", numericValue: 716.8, unit: "HPS",
+        parse: 97, rank: "1/4", active: "97%", overheal: "33.4%", casts: 65,
+        cooldowns: [ "Abolish Poison 3", "Remove Curse 3", "Innervate 1" ],
+        abilityMix: [
+          { name: "Regrowth", share: 39.0 }, { name: "Wild Growth", share: 24.9 },
+          { name: "Rejuvenation", share: 20.2 }, { name: "Bloom", share: 8.3 },
+          { name: "Swiftmend", share: 7.7 }
+        ],
+        damageTakenTop: [
+          { name: "Melee", share: 22.3 }, { name: "Arcane Bloom", share: 19.1 },
+          { name: "Boulder Toss", share: 15.7 }, { name: "Phasic Rend", share: 9.3 }
+        ],
+        benchmark: { name: "Vanessa Ofthewoods", hps: 1021.8, cpm: 30.3, overheal: "27.4%",
+          mix: [ { name: "Rejuvenation (Rank 8)", share: 24.0 }, { name: "Regrowth", share: 19.9 }, { name: "Wild Growth", share: 12.8 }, { name: "Bloom", share: 10.8 } ] },
+        fightDeaths: [ { at: "144s · 77% in", by: "Glaive (Huntress)" } ],
+        watchOut: "A multi-add fight with curse, magic and poison dispels all live (Curse of the Mountain, Fel Kindling, Slow Poison). Avalanche Wave knockback, Boulder Toss and Chaos Brand are the spike sources — and Glaive from the Huntress adds is exactly what killed him.",
+        tips: "This is the template fight — Wild Growth at 24.9% into raid damage, the lowest overheal of the night among the big fights, and a 97 parse earned in 144 seconds, not 185: he died at 77% on his best fight. Two lessons: (1) position away from Huntress Glaive lines late in the fight; dying at 77% costs more than any cast gains. (2) The benchmark decursed 8 times vs his 3 while still out-healing him, and downranked Rejuvenation (Rank 8) for efficiency — dispel duty and throughput are not a trade-off at the top level."
+      },
+      {
+        name: "Sylvestris Dusksong", shortName: "Sylvestris",
+        result: "kill", durationSec: 173,
+        value: "566", numericValue: 566, unit: "HPS",
+        parse: 85, rank: "1/4", active: "95%", overheal: "48.2%", casts: 71,
+        cooldowns: [ "Remove Curse 16", "Nature's Swiftness 1", "Innervate 1" ],
+        abilityMix: [
+          { name: "Regrowth", share: 45.4 }, { name: "Wild Growth", share: 25.2 },
+          { name: "Rejuvenation", share: 20.0 }, { name: "Bloom", share: 7.4 },
+          { name: "Swiftmend", share: 2.0 }
+        ],
+        damageTakenTop: [
+          { name: "Storm Leap", share: 40.7 }, { name: "Rupture", share: 33.9 },
+          { name: "Ricochet", share: 21.9 }, { name: "Lightning Aura", share: 3.5 }
+        ],
+        benchmark: { name: "Gay Power", hps: 1008.6, cpm: 27.9, overheal: "30.9%",
+          mix: [ { name: "Regrowth", share: 43.2 }, { name: "Wild Growth", share: 24.4 }, { name: "Rejuvenation", share: 15.1 }, { name: "Bloom", share: 7.2 } ] },
+        fightDeaths: [],
+        watchOut: "Curse dispels are the healer tax here (Ruination is a curse, dispel=\"curse\"), plus Charged Shot tank hits, Rain of Arrows raid damage, and Ricochet and Storm Leap movement.",
+        tips: "Credit where due: 16 of his 71 casts were Remove Curse — real GCD tax — and he still parsed 85 and ranked #1. But Rejuvenation at 62.0% overheal and Bloom at 73.3% overheal show HoTs were sprayed between decurses onto healthy targets. The benchmark carried almost the identical decurse load (15) at 30.9% overheal. With this much decursing, make every heal count: Regrowth the actually-hurt target, skip the maintenance Rejuvenation."
+      },
+      {
+        name: "Old Gloomlurker", shortName: "Gloomlurker",
+        result: "kill", durationSec: 169,
+        value: "593", numericValue: 592.8, unit: "HPS",
+        parse: 47, rank: "1/4", active: "94%", overheal: "50.7%", casts: 63,
+        cooldowns: [ "Innervate 1" ],
+        abilityMix: [
+          { name: "Rejuvenation", share: 31.8 }, { name: "Wild Growth", share: 31.4 },
+          { name: "Regrowth", share: 28.9 }, { name: "Bloom", share: 5.2 },
+          { name: "Swiftmend", share: 2.7 }
+        ],
+        damageTakenTop: [
+          { name: "Gruesome Wail", share: 60.4 }, { name: "Writhing Agony", share: 39.6 }
+        ],
+        benchmark: { name: "Betsujin Druid", hps: 1521.2, cpm: 29.4, overheal: "23.8%",
+          mix: [ { name: "Regrowth", share: 48.6 }, { name: "Wild Growth", share: 27.1 }, { name: "Rejuvenation", share: 18.1 } ] },
+        fightDeaths: [],
+        watchOut: "Gruesome Wail is the raid-wide pulse to pre-HoT and Wild Growth into (60.4% of damage taken); Mournful Blow is a tank knockback — expect a tank healing spike after it. Beseech the Mists summons an add and Renewing Fog heals the boss side; no dispels are listed for druids here.",
+        tips: "His lowest parse among the early kills (47) with the night's second-worst overheal among kills. The benchmark shows the answer is not more Wild Growth — he already cast it 10 times — it is Wild Growth timed to Gruesome Wail so it lands at 11.8% overheal instead of 47.1%. Pre-cast it into the Wail timer instead of reacting after."
+      },
+      {
+        name: "Gharalis the Abyssal", shortName: "Gharalis",
+        result: "kill", durationSec: 162,
+        value: "652", numericValue: 652.4, unit: "HPS",
+        parse: 59, rank: "1/4", active: "98%", overheal: "34.6%", casts: 53,
+        cooldowns: [ "Innervate 1" ],
+        note: "The 16 Dec progression wall — best attempt 0.01% HP left then — died in a single pull this time.",
+        abilityMix: [
+          { name: "Rejuvenation", share: 34.1 }, { name: "Regrowth", share: 31.3 },
+          { name: "Wild Growth", share: 21.9 }, { name: "Bloom", share: 9.0 },
+          { name: "Swiftmend", share: 3.7 }
+        ],
+        damageTakenTop: [
+          { name: "Boiling Scream", share: 46.6 }, { name: "Rotting Spit", share: 34.5 },
+          { name: "Reeking Miasma", share: 18.9 }
+        ],
+        benchmark: { name: "Capt Nx", hps: 1431.9, cpm: 36.1, overheal: "25.4%",
+          mix: [ { name: "Rejuvenation", share: 48.7 }, { name: "Regrowth", share: 27.3 }, { name: "Bloom", share: 10.3 }, { name: "Swiftmend", share: 8.9 } ] },
+        fightDeaths: [],
+        watchOut: "Boiling Scream is the raid-damage cast to have Wild Growth rolling for (46.6% of damage taken); Rotting Spit leaves pools (BigWigs flags it underyou) — do not stand in them while casting the 2.5–3s Wild Growth. Reeking Miasma snares, and Vicious Bite is the tank hit with a bleed dispel type listed — not a druid dispel, so HoT through it.",
+        tips: "A clean, death-free revenge kill with solid 97.6% activity. The benchmark's CPM (36.1) is far above his pace here (53 casts in 162s ≈ 19.6 CPM in-fight) — more, smaller casts, especially Rejuvenation coverage (the benchmark ran it at 48.7%), is where the extra ~780 HPS lives. Swiftmend share (3.7%) was low versus the benchmark's 8.9% at 2.1% overheal on a fight with steady tank bites."
+      },
+      {
+        name: "Kathris the Haunted", shortName: "Kathris",
+        result: "kill", durationSec: 172,
+        value: "405", numericValue: 405, unit: "HPS",
+        parse: 58, rank: "1/4", active: "83.8%", overheal: "57.8%", casts: 58,
+        cooldowns: [ "Remove Curse 7", "Nature's Swiftness 1", "Innervate 1" ],
+        pullsNote: "Kill on pull 3 of 3 — the best wipe stopped at 7.61% boss HP left.",
+        note: "Died in all three Kathris pulls — to Malady in the kill and in both wipes.",
+        abilityMix: [
+          { name: "Regrowth", share: 37.9 }, { name: "Rejuvenation", share: 23.1 },
+          { name: "Wild Growth", share: 19.2 }, { name: "Swiftmend", share: 11.3 },
+          { name: "Bloom", share: 8.4 }
+        ],
+        damageTakenTop: [
+          { name: "Malady", share: 42.8 }, { name: "Haunt", share: 30.5 },
+          { name: "Fractured Soul", share: 22.1 }, { name: "Shadow Vent", share: 4.6 }
+        ],
+        benchmark: { name: "Veretis Eidell", hps: 1071.7, cpm: 29.1, overheal: "23.7%",
+          mix: [ { name: "Rejuvenation", share: 37.4 }, { name: "Regrowth", share: 31.4 }, { name: "Wild Growth", share: 12.6 } ] },
+        fightDeaths: [ { at: "148s · 86% in", by: "Malady (Fragmented Soul)" } ],
+        watchOut: "Malady is the killer — 42.8% of damage taken in the kill and the killing blow in all three Kathris pulls. Haunt is a 1.5s cast into a 5s channel on a ~26s cycle; Soul Tether and Soul Rip punish positioning; Cause Insanity, Aura of Fear and Shriek (kick) disrupt casting; Tortured Mind is a curse (dispel=\"curse\") and the decurse load adds to healer pressure. Shadow Vent is stand-out-of-it.",
+        tips: "This is the fight to study. Activity dropped to 83.8% (fear/interrupt disruption plus movement) while overheal hit 57.8% — the worst efficiency of the night: casts were going out, but into the wrong moments and targets (Regrowth 53.0% OH, Rejuvenation 62.8%, Wild Growth 62.1%). Malady killed him in every single pull: pre-HoT himself, use Barkskin proactively when Malady/Fractured Soul pressure is on (he cast no Barkskin all night), and keep a Swiftmend reserved for his own Malady — his Swiftmend overheal here was 0.4%, proving he can land it perfectly when he chooses the moment."
+      },
+      {
+        name: "Anara Chillwind", shortName: "Anara",
+        result: "kill", durationSec: 125,
+        value: "544", numericValue: 543.9, unit: "HPS",
+        parse: 49, rank: "1/4", active: "98%", overheal: "47.1%", casts: 39,
+        cooldowns: [ "Innervate 1" ],
+        pullsNote: "Kill on pull 2 of 2 (Priestess of the Eclipse encounter) — the wipe stopped at 71.11% boss HP left.",
+        abilityMix: [
+          { name: "Regrowth", share: 46.7 }, { name: "Rejuvenation", share: 23.1 },
+          { name: "Wild Growth", share: 18.9 }, { name: "Bloom", share: 6.8 },
+          { name: "Swiftmend", share: 4.6 }
+        ],
+        damageTakenTop: [
+          { name: "Lunar Mark", share: 38.9 }, { name: "Starfall", share: 34.2 },
+          { name: "Umbral Venting", share: 26.9 }
+        ],
+        benchmark: { name: "Bid Doublezug", hps: 1231.4, cpm: 32.8, overheal: "41.1%",
+          mix: [ { name: "Regrowth", share: 61.8 }, { name: "Rejuvenation", share: 17.9 }, { name: "Bloom", share: 11.8 } ] },
+        fightDeaths: [],
+        watchOut: "Lunar/Umbral Marks and tank bombs, Starfall raid damage (34.2% of damage taken), and Collapsing Star / Singularity pull-in plus Umbral Collapse knockbacks punish a stationary 3s Wild Growth cast — move first, then cast.",
+        tips: "Short fight, high movement, and his Wild Growth count (4 casts) lagged the damage pattern — Starfall plus marks is exactly a Wild Growth fight. Use Nature's Swiftness + Wild Growth when Singularity/Collapsing Star forces movement instead of falling back on single-target Regrowth (46.7% share). Rejuvenation overhealed 51.9% and Bloom 72.9% here."
+      },
+      {
+        name: "Elder Minderel", shortName: "Minderel",
+        result: "kill", durationSec: 202,
+        value: "720", numericValue: 719.8, unit: "HPS",
+        parse: 89, rank: "1/4", active: "97%", overheal: "40.8%", casts: 77,
+        cooldowns: [ "Nature's Swiftness 1", "Innervate 1" ],
+        pullsNote: "Kill on pull 2 of 2 — the first pull wiped almost immediately (99.66% boss HP left).",
+        abilityMix: [
+          { name: "Regrowth", share: 39.5 }, { name: "Rejuvenation", share: 28.7 },
+          { name: "Wild Growth", share: 10.4 }, { name: "Healing Touch", share: 7.8 },
+          { name: "Swiftmend", share: 7.0 }, { name: "Bloom", share: 6.6 }
+        ],
+        damageTakenTop: [
+          { name: "Melee", share: 57.7 }, { name: "Moonfire", share: 36.9 },
+          { name: "Glaive", share: 5.4 }
+        ],
+        benchmark: { name: "Plush Plushington", hps: 1338.2, cpm: 26.3, overheal: "16.8%",
+          mix: [ { name: "Regrowth", share: 29.2 }, { name: "Rejuvenation", share: 27.5 }, { name: "Wild Growth", share: 22.6 } ] },
+        fightDeaths: [],
+        watchOut: "Per the BigWigs module notes for this encounter: Faerie Fire, Moonfire pressure (36.9% of damage taken), Cyclone/Cyclonic Winds movement, Lucent Beam positioning, and Prismatic Affliction dispels — all four dispel types appear in that module. Melee was 57.7% of the damage taken: keep out of the melee zone.",
+        tips: "Strong parse (89), his busiest kill (77 casts), and his best Healing Touch use of the night (7.8% at 0% overheal listed) — the Nature's Swiftness + Healing Touch emergency pattern from the guide showing up. The one leak is Wild Growth: half the benchmark's share (10.4% vs 22.6%) at more than triple the overheal (57.1% vs 17.1%). On a longer fight (3:22) there were repeated raid-damage windows; commit Wild Growth to them on cooldown instead of sporadically."
+      },
+      {
+        name: "Tracker Stillwind", shortName: "Stillwind",
+        result: "kill", durationSec: 197,
+        value: "555", numericValue: 555.1, unit: "HPS",
+        parse: 42, rank: "1/4", active: "98%", overheal: "39.6%", casts: 66,
+        cooldowns: [ "Nature's Swiftness 1", "Innervate 1" ],
+        pullsNote: "Kill on pull 3 of 3 — the best wipe stopped at 1.27% boss HP left, a heartbreaker wipe before the kill.",
+        note: "No deaths in the kill — but Serrated Barb killed him in both wipes: first death of the fight at 13% into wipe 1, and again at 96% into wipe 2.",
+        abilityMix: [
+          { name: "Regrowth", share: 45.7 }, { name: "Rejuvenation", share: 26.3 },
+          { name: "Swiftmend", share: 13.4 }, { name: "Wild Growth", share: 6.4 },
+          { name: "Bloom", share: 5.8 }, { name: "Healing Touch", share: 2.3 }
+        ],
+        damageTakenTop: [
+          { name: "Serrated Barb", share: 64.0 }, { name: "Freezing Trap", share: 19.1 },
+          { name: "Multi-Shot", share: 13.3 }
+        ],
+        benchmark: { name: "Angua Swift", hps: 1322.6, cpm: 30.1, overheal: "29.5%",
+          mix: [ { name: "Regrowth", share: 36.3 }, { name: "Rejuvenation", share: 29.3 }, { name: "Wild Growth", share: 19.3 } ] },
+        fightDeaths: [],
+        watchOut: "Serrated Barb is a bleed on a short cycle from ~5.7s — a druid cannot dispel bleeds, so HoT through it and Swiftmend the spike. It dealt 18,889 damage to him in this kill alone (64.0% of his damage taken in the fight). Multi-Shot is a frontal cone — never stand in front; Freezing Trap leaves ice patches and stuns, Howling Wind forces movement, Pierce Armor is the tank debuff, and there is an Enrage at the end.",
+        tips: "Serrated Barb is his personal nemesis: it killed him in both wipes and dealt 38,568 damage to him across the night (13.4% of all damage taken, the #1 source). Only 2 Wild Growth casts in 3:17 while the benchmark used it for 19.3% of their healing — Barb hits multiple targets and Multi-Shot is raid splash, so this was a Wild Growth fight healed as a single-target fight. His Swiftmend (13.4% share, 0% overheal) was superb; pair it with pre-HoTs on Barb targets and Barkskin when he himself is barbed."
+      },
+      {
+        name: "Council of Thorns — Best Attempt", shortName: "Council",
+        result: "wipe",
+        wipeNote: "Progression — no kill in 11 pulls. Best attempt stopped at 16.87% boss HP left. No per-fight kill stats exist for this boss, so this section is built from his deaths and damage across the Council pulls.",
+        benchmark: null,
+        fightDeaths: [ { at: "204s · 94% in", by: "Hurricane (Elder Sendariel)" } ],
+        watchOut: "Hurricane is on a ~30–36.5s cycle with a cast bar and a debuff-under-you component — move out, and pre-HoT the raid before each cast; it dealt 31,968 damage to him across the night (11.1% of all damage taken, the #2 source) and killed him at 94% into a pull. Mass Insect Swarm is sustained raid damage; the council carries bleed, magic and poison dispel types, the Arcane/Astral/Emerald Weakness phases change who takes damage, Empowering Roar / Tiger's Fury are enrage pressure, and the bosses' own Tranquility must be kicked — healer attention is split by design.",
+        tips: "Council is where the night ended, and it is exactly the fight his two biggest leaks hurt most. (1) Zero Tranquility casts all night — Council's Hurricane + Insect Swarm overlaps are the textbook planned-Tranquility window in Forever; assign it to a specific Hurricane overlap before the pull. (2) Hurricane killed him late in a pull (94% in) — as a healer he must be first out of the Hurricane area, not last: pre-position at the edge when the ~30s timer is due. (3) With 16.87% left on the best wipe, the kill is close: the difference is cooldown planning and personal survival, not raw HPS — he was #1 on every kill all night."
+      }
+    ],
+
+    spells: [
+      { name: "Regrowth", share: "41.5%", overheal: "30.8%", casts: "528" },
+      { name: "Rejuvenation", share: "26.0%", overheal: "43.1%", casts: "859" },
+      { name: "Wild Growth", share: "16.9%", overheal: "38.2%", casts: "175" },
+      { name: "Bloom", share: "7.8%", overheal: "58.8%" },
+      { name: "Swiftmend", share: "6.9%", overheal: "7.1%", casts: "122" },
+      { name: "Healing Touch", share: "0.9%", overheal: "12.1%" }
+    ],
+    spellNotes: [
+      "Regrowth (Rank 9) is the workhorse at 41.5% of all healing — correctly central per the guide — but at 30.8% overheal, while benchmarks land the same spell at 7–27% overheal. Target selection, not spell choice, is the gap.",
+      "Bloom at 58.8% overheal: per the guide, high Bloom overheal means HoTs were placed on near-full targets, not a rotation error by itself — the fix is target selection, and letting HoTs expire so Bloom pays out.",
+      "Swiftmend is his best-judged spell: 6.9% share at only 7.1% overheal overall, and 0–0.4% overheal on Kathris and Stillwind — consistently saved for real spikes, as the guide prescribes.",
+      "Wild Growth share is healthy overall (16.9%) but wildly uneven per fight: 31.4% on Gloomlurker, 6.4% (2 casts) on Stillwind.",
+      "Cooldowns and utility: Innervate 18 casts across 27 pulls (good on-cooldown usage), Nature's Swiftness 11, Remove Curse 66, Abolish Poison 72 — heavy, real utility work. Tranquility: 0 casts in 27 pulls. Barkskin: 0 casts, while benchmarks used it — a personal defensive never pressed on a night he died 9 times."
+    ],
+
+    deaths: {
+      stats: [
+        { label: "Deaths", value: "9", sub: "2 in kills" },
+        { label: "Damage taken", value: "287,313", sub: "Across all 27 pulls" },
+        { label: "Top killer", value: "Malady", sub: "3 killing blows — every Kathris pull" },
+        { label: "Biggest source", value: "Serrated Barb", sub: "13.4% of damage taken" }
+      ],
+      paragraphs: [
+        "Killing blows: Malady 3, Serrated Barb 2, Glaive 1, Shoot 1, Hurricane 1, unknown 1."
+      ],
+      bullets: [
+        "Three named, predictable abilities account for 6 of the 9 deaths: Malady (3 — every Kathris pull), Serrated Barb (2 — both Stillwind wipes) and Hurricane (1 — late in a Council pull). All three are telegraphed in BigWigs with timers. This is a positioning and preparation problem, not a healing problem.",
+        "Only 2 deaths came in kills: Glaive (Huntress) at 77% into Time-Lost Battalion, and Malady at 86% into the Kathris kill. The other seven were in wipes, several at 92–96% into pulls that were close to kills — the Stillwind best wipe stopped at 1.27% boss HP left and Kathris at 7.61%.",
+        "Serrated Barb was the #1 damage-taken source (38,568) and Hurricane #2 (31,968) — the progress boss and his personal nemesis boss dominate the damage profile."
+      ],
+      sources: [
+        { name: "Serrated Barb", share: "13.4%", deaths: 2 },
+        { name: "Hurricane", share: "11.1%", deaths: 1 },
+        { name: "Malady", share: "7.0%", deaths: 3 },
+        { name: "Melee", share: "6.7%", deaths: 0 },
+        { name: "Haunt", share: "4.4%", deaths: 0 },
+        { name: "Fractured Soul", share: "4.4%", deaths: 0 }
+      ]
+    },
+
+    improvementPlan: [
+      {
+        priority: 1, title: "Cut the overheal — HoTs only on targets who will take damage",
+        observation: "37.7% overheal overall, 48–58% on Ancient of Decay, Gloomlurker and Kathris, while every same-spec benchmark sits at 17–31%.",
+        why: "Overheal is wasted mana and wasted GCDs on a 27-pull night where several wipes were sub-17% (Stillwind 1.27%, Kathris 7.61%, Council 16.87%).",
+        action: "Stop maintenance Rejuvenation on near-full targets; let HoTs expire for the Bloom payout; judge every HoT by whether the target will take damage in the next 15 seconds.",
+        effect: "Benchmark-level efficiency (~25% overheal) frees GCDs and mana for the late-fight phases where his raids are wiping."
+      },
+      {
+        priority: 2, title: "Use Tranquility and Barkskin",
+        observation: "Zero Tranquility and zero Barkskin casts in 27 pulls, while dying 9 times.",
+        why: "Tranquility is the Forever resto druid's planned raid cooldown and Barkskin is his only personal defensive; both sat unused through Council of Thorns progression.",
+        action: "Assign Tranquility to a named Hurricane/Insect Swarm overlap on Council before the pull; Barkskin himself whenever Malady, Serrated Barb or Hurricane pressures him.",
+        effect: "A planned raid cooldown on the progress boss and fewer healer deaths — a dead #1 healer is a wipe."
+      },
+      {
+        priority: 3, title: "Survive the three named killers",
+        observation: "Malady, Serrated Barb and Hurricane caused 6 of 9 deaths, all with BigWigs timers.",
+        why: "Healer deaths at 77–96% into fights (Time-Lost Battalion, Stillwind wipe 2, Council) convert kills into wipes.",
+        action: "Pre-HoT himself and pre-position on the timer, not on the damage; keep a Swiftmend reserved for his own debuff — a proven 0% overheal skill.",
+        effect: "Survival through the final phase, where all three of his close wipes died."
+      },
+      {
+        priority: 4, title: "Level out Wild Growth usage",
+        observation: "Wild Growth share swings from 31.4% (Gloomlurker) to 6.4% / 2 casts (Stillwind) on fights with heavy multi-target damage.",
+        why: "The guide prescribes Wild Growth on cooldown when two or more party members are hurt; Stillwind's Barb + Multi-Shot and Council are exactly that, and benchmarks held ~19–27% there.",
+        action: "Default to Wild Growth on Serrated Barb cycles, Boiling Scream, Gruesome Wail and Starfall; use Nature's Swiftness + Wild Growth when movement forces it.",
+        effect: "Higher effective HPS on the exact fights where his parses dip into the 40s (Stillwind 42, Gloomlurker 47, Anara 49)."
+      },
+      {
+        priority: 5, title: "Raise in-fight CPM with Rejuvenation coverage",
+        observation: "In-fight CPM on several kills (~20) trails benchmarks (28–36) despite 94–98% activity.",
+        why: "Activity measures casting time, not cast count — long casts and gaps leave HoT coverage thin, which benchmarks fill with Rejuvenation coverage (e.g. Capt Nx at 48.7% Rejuvenation on Gharalis).",
+        action: "Fill every gap with a Rejuvenation on the next predictable target instead of waiting for damage; downrank Rejuvenation (Rank 8) for maintenance, as the Time-Lost Battalion benchmark did.",
+        effect: "Broader HoT coverage, more Bloom payouts landing on real damage, and parses moving from the 40–50s toward his own 85–97 standard."
+      }
+    ]
   }
 ];
 
