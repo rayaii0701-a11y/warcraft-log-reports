@@ -1,78 +1,80 @@
 Vare,Kategori,Pris nå (kobber),Pris nå,Pris sist scan (kobber),Endring %,Snitt historikk (kobber),Listet,Kjøp når ≤ (kobber),Anbefaling,Når kjøpe/selge
-Black Lotus,Herb,71076,7g 10s 76c,71145,-0.1,79126,877,56861,VENT,Vent — trenden e ned
-Dreamfoil,Herb,4417,44s 17c,4631,-4.6,4722,14275,3534,VENT,Vent — stabil pris
-Gromsblood,Herb,4354,43s 54c,4626,-5.9,4462,10333,3483,VENT,Vent — stabil pris
-Mountain Silversage,Herb,426,4s 26c,520,-18.1,740,13887,341,KJØP,"Kjøp no — under snittet, fyll på"
-Plaguebloom,Herb,1636,16s 36c,1639,-0.2,1414,2139,1309,SELG,Selg no — på topp
-Icecap,Herb,1268,12s 68c,1180,7.5,1045,4299,1014,SELG,Selg no — på topp
-Golden Sansam,Herb,1377,13s 77c,1475,-6.6,1191,1633,1102,SELG,Selg no — på topp
-Arthas' Tears,Herb,1415,14s 15c,1275,11.0,1238,3559,1132,VENT,Selg no — på topp
-Sungrass,Herb,1159,11s 59c,1240,-6.5,1035,4256,927,VENT,Vent — stabil pris
-Blindweed,Herb,2992,29s 92c,3007,-0.5,3005,8764,2394,VENT,Vent — stabil pris
-Ghost Mushroom,Herb,2441,24s 41c,3104,-21.4,2993,1566,1953,KJØP,"Kjøp no — under snittet, fyll på"
-Firebloom,Herb,1121,11s 21c,1560,-28.1,1351,1551,897,KJØP,"Kjøp no — under snittet, fyll på"
-Purple Lotus,Herb,393,3s 93c,486,-19.1,531,4458,314,KJØP,"Kjøp no — under snittet, fyll på"
-Flask of Supreme Power,Flasks,174683,17g 46s 83c,184303,-5.2,196177,314,139746,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
-Flask of the Titans,Flasks,176968,17g 69s 68c,187651,-5.7,198485,409,141574,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
-Flask of Distilled Wisdom,Flasks,180789,18g 7s 89c,188709,-4.2,208789,416,144631,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
+Black Lotus,Herb,60779,6g 7s 79c,71076,-14.5,77976,1096,48623,KJØP,"Kjøp no — under snittet, fyll på"
+Dreamfoil,Herb,3960,39s 60c,4417,-10.3,4678,19578,3168,KJØP,"Kjøp no — under snittet, fyll på"
+Gromsblood,Herb,4100,41s,4354,-5.8,4447,7784,3280,VENT,Vent — trenden e ned
+Mountain Silversage,Herb,429,4s 29c,426,0.7,688,5746,343,KJØP,"Kjøp no — under snittet, fyll på"
+Plaguebloom,Herb,1150,11s 50c,1636,-29.7,1451,11653,920,KJØP,"Kjøp no — under snittet, fyll på"
+Icecap,Herb,1022,10s 22c,1268,-19.4,1082,2227,818,VENT,Kjøp litt no — kan falle meir
+Golden Sansam,Herb,1290,12s 90c,1377,-6.3,1222,2555,1032,VENT,Vent — trenden e ned
+Arthas' Tears,Herb,885,8s 85c,1415,-37.5,1267,4401,708,KJØP,"Kjøp no — under snittet, fyll på"
+Sungrass,Herb,880,8s 80c,1159,-24.1,1056,10790,704,KJØP,"Kjøp no — under snittet, fyll på"
+Blindweed,Herb,2637,26s 37c,2992,-11.9,3003,4638,2110,VENT,Vent — trenden e ned
+Ghost Mushroom,Herb,2060,20s 60c,2441,-15.6,2901,3561,1648,KJØP,"Kjøp no — under snittet, fyll på"
+Firebloom,Herb,1011,10s 11c,1121,-9.8,1313,3909,809,KJØP,"Kjøp no — under snittet, fyll på"
+Purple Lotus,Herb,380,3s 80c,393,-3.3,508,1331,304,KJØP,"Kjøp no — under snittet, fyll på"
+Flask of Supreme Power,Flasks,157538,15g 75s 38c,174683,-9.8,193107,713,126030,KJØP,"Kjøp no — under snittet, fyll på"
+Flask of the Titans,Flasks,163562,16g 35s 62c,176968,-7.6,195411,619,130850,KJØP,"Kjøp no — under snittet, fyll på"
+Flask of Distilled Wisdom,Flasks,161117,16g 11s 17c,180789,-10.9,204789,517,128894,KJØP,"Kjøp no — under snittet, fyll på"
 Demonic Rune,Healer consumes,,—,,,,,,VENT,Ikkje lista — ingen ny pris
 Mageblood Potion,Healer consumes,,—,,,,,,VENT,Ikkje lista — ingen ny pris
-Nightfin Soup,Healer consumes,120,1s 20c,135,-11.1,145,6372,96,KJØP,"Kjøp no — under snittet, fyll på"
+Nightfin Soup,Healer consumes,118,1s 18c,120,-1.7,140,3216,94,KJØP,"Kjøp no — under snittet, fyll på"
 Brilliant Mana Oil,Healer consumes,,—,,,,,,VENT,Ikkje lista — ingen ny pris
-Elixir of the Sages,Healer consumes,8447,84s 47c,5499,53.6,5538,528,6758,SELG,Selg no — på topp
-Greater Arcane Elixir,Healer consumes,11713,1g 17s 13c,11398,2.8,11409,5788,9370,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
-Elixir of Fortitude,Healer consumes,2653,26s 53c,2979,-10.9,2876,1324,2122,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
-Rumsey Rum Black Label,Healer consumes,4540,45s 40c,4018,13.0,3581,1925,3632,SELG,Selg no — på topp
+Elixir of the Sages,Healer consumes,5297,52s 97c,8447,-37.3,6023,610,4238,KJØP,Kjøp litt no — kan falle meir
+Greater Arcane Elixir,Healer consumes,10110,1g 1s 10c,11713,-13.7,11460,7077,8088,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
+Elixir of Fortitude,Healer consumes,1896,18s 96c,2653,-28.5,2832,573,1517,KJØP,"Kjøp no — under snittet, fyll på"
+Rumsey Rum Black Label,Healer consumes,4370,43s 70c,4540,-3.7,3741,1821,3496,SELG,Selg no — på topp
 Living Action Potion,Raid consumes,,—,,,,,,VENT,Ikkje lista — ingen ny pris
-Free Action Potion,Raid consumes,2865,28s 65c,2087,37.3,1961,714,2292,SELG,Selg no — på topp
-Limited Invulnerability Potion,Raid consumes,7740,77s 40c,9798,-21.0,10126,447,6192,KJØP,"Kjøp no — under snittet, fyll på"
-Greater Nature Protection Potion,Raid consumes,13933,1g 39s 33c,14111,-1.3,12658,201,11146,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
-Greater Fire Protection Potion,Raid consumes,8773,87s 73c,8148,7.7,8308,1470,7018,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
-Major Mana Potion,Potions,11237,1g 12s 37c,11689,-3.9,12103,1741,8990,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
-Elixir of the Mongoose,Elixirs,4868,48s 68c,5384,-9.6,5610,3539,3894,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
-Greater Eternal Essence,Enchanting,33127,3g 31s 27c,33537,-1.2,31912,3420,26502,VENT,Vent — stabil pris
-Nexus Crystal,Enchanting,414618,41g 46s 18c,370592,11.9,376972,129,331694,VENT,Selg no — på topp
-Large Brilliant Shard,Enchanting,19816,1g 98s 16c,21899,-9.5,20522,3690,15853,VENT,Vent — stabil pris
-Illusion Dust,Enchanting,2387,23s 87c,2210,8.0,2057,9379,1910,SELG,Selg no — på topp
-Dream Dust,Enchanting,2794,27s 94c,2836,-1.5,2815,8077,2235,VENT,Vent — stabil pris
-Greater Nether Essence,Enchanting,17193,1g 71s 93c,17883,-3.9,17377,1279,13754,VENT,Vent — stabil pris
-Living Essence,Elemental,59020,5g 90s 20c,51172,15.3,50864,779,47216,SELG,Selg no — på topp
-Essence of Water,Elemental,38814,3g 88s 14c,38555,0.7,37164,685,31051,VENT,Vent — stabil pris
-Essence of Earth,Elemental,10395,1g 3s 95c,12124,-14.3,10435,696,8316,VENT,Kjøp litt no — kan falle meir
-Essence of Air,Elemental,4682,46s 82c,4184,11.9,5455,1549,3746,VENT,Selg no — på topp
-Essence of Fire,Elemental,4953,49s 53c,4073,21.6,4117,675,3962,SELG,Selg no — på topp
-Essence of Undeath,Elemental,9163,91s 63c,9163,0.0,8087,511,7330,VENT,Vent — stabil pris
-Mooncloth,Cloth,405004,40g 50s 4c,406120,-0.3,405223,248,324003,VENT,Vent — trenden e ned
-Runecloth,Cloth,509,5s 9c,523,-2.7,528,26219,407,VENT,Vent — trenden e ned
-Arcanite Bar,Metal & Stone,246277,24g 62s 77c,249763,-1.4,250309,645,197022,VENT,Vent — trenden e ned
-Arcane Crystal,Other,82815,8g 28s 15c,66998,23.6,62302,636,66252,SELG,Selg no — på topp
-Dark Rune,Other,24984,2g 49s 84c,21782,14.7,20177,634,19987,SELG,Selg no — på topp
-Guardian Stone,Other,31956,3g 19s 56c,35271,-9.4,35320,423,25565,VENT,Vent — stabil pris
-Elemental Earth,Other,14574,1g 45s 74c,11500,26.7,10149,1801,11659,SELG,Selg no — på topp
-Cured Rugged Hide,Leather,58496,5g 84s 96c,69875,-16.3,85322,614,46797,KJØP,"Kjøp no — under snittet, fyll på"
-Devilsaur Leather,Leather,8057,80s 57c,8182,-1.5,7958,1013,6446,VENT,Vent — stabil pris
-Ace of Beasts,Darkmoon,38533,3g 85s 33c,38533,0.0,47985,21,30826,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
-Two of Beasts,Darkmoon,57403,5g 74s 3c,57403,0.0,93795,61,45922,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
-Three of Beasts,Darkmoon,55666,5g 56s 66c,55666,0.0,58167,42,44533,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
-Four of Beasts,Darkmoon,67505,6g 75s 5c,67505,0.0,68495,63,54004,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
-Five of Beasts,Darkmoon,102342,10g 23s 42c,102342,0.0,62166,109,81874,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
-Six of Beasts,Darkmoon,55390,5g 53s 90c,55390,0.0,56574,76,44312,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
-Seven of Beasts,Darkmoon,64898,6g 48s 98c,64898,0.0,59739,89,51918,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
-Eight of Beasts,Darkmoon,47353,4g 73s 53c,47353,0.0,65584,61,37882,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
+Free Action Potion,Raid consumes,2999,29s 99c,2865,4.7,2112,1399,2399,SELG,Selg no — på topp
+Limited Invulnerability Potion,Raid consumes,7900,79s,7740,2.1,9728,663,6320,KJØP,"Kjøp no — under snittet, fyll på"
+Greater Nature Protection Potion,Raid consumes,18495,1g 84s 95c,13933,32.7,12871,558,14796,SELG,Selg no — på topp
+Greater Fire Protection Potion,Raid consumes,8000,80s,8773,-8.8,8386,271,6400,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
+Major Mana Potion,Potions,10396,1g 3s 96c,11237,-7.5,11980,2654,8317,VENT,Vent — trenden e ned
+Elixir of the Mongoose,Elixirs,4100,41s,4868,-15.8,5504,2138,3280,KJØP,"Kjøp no — under snittet, fyll på"
+Greater Eternal Essence,Enchanting,30800,3g 8s,33127,-7.0,32086,2737,24640,VENT,Vent — trenden e ned
+Nexus Crystal,Enchanting,348900,34g 89s,414618,-15.9,382350,214,279120,VENT,Kjøp litt no — kan falle meir
+Large Brilliant Shard,Enchanting,17740,1g 77s 40c,19816,-10.5,20421,3692,14192,VENT,Vent — trenden e ned
+Illusion Dust,Enchanting,2878,28s 78c,2387,20.6,2112,4175,2302,SELG,Selg no — på topp
+Dream Dust,Enchanting,2643,26s 43c,2794,-5.4,2812,6732,2114,VENT,Vent — trenden e ned
+Greater Nether Essence,Enchanting,17042,1g 70s 42c,17193,-0.9,17347,1669,13634,VENT,Vent — trenden e ned
+Living Essence,Elemental,58799,5g 87s 99c,59020,-0.4,52029,419,47039,VENT,Vent — stabil pris
+Essence of Water,Elemental,30832,3g 8s 32c,38814,-20.6,37400,900,24666,KJØP,"Kjøp no — under snittet, fyll på"
+Essence of Earth,Elemental,8786,87s 86c,10395,-15.5,10429,634,7029,KJØP,"Kjøp no — under snittet, fyll på"
+Essence of Air,Elemental,3472,34s 72c,4682,-25.8,5326,1083,2778,KJØP,"Kjøp no — under snittet, fyll på"
+Essence of Fire,Elemental,3896,38s 96c,4953,-21.3,4256,958,3117,KJØP,Kjøp litt no — kan falle meir
+Essence of Undeath,Elemental,6568,65s 68c,9163,-28.3,8266,1364,5254,KJØP,"Kjøp no — under snittet, fyll på"
+Mooncloth,Cloth,399998,39g 99s 98c,405004,-1.2,405191,233,319998,VENT,Vent — trenden e ned
+Runecloth,Cloth,490,4s 90c,509,-3.7,525,43055,392,VENT,Vent — trenden e ned
+Arcanite Bar,Metal & Stone,235000,23g 50s,246277,-4.6,249733,373,188000,VENT,Vent — trenden e ned
+Arcane Crystal,Other,76765,7g 67s 65c,82815,-7.3,65232,426,61412,SELG,Selg no — på topp
+Dark Rune,Other,21238,2g 12s 38c,24984,-15.0,20864,161,16990,VENT,Kjøp litt no — kan falle meir
+Guardian Stone,Other,42995,4g 29s 95c,31956,34.5,34759,303,34396,SELG,Selg no — på topp
+Elemental Earth,Other,15190,1g 51s 90c,14574,4.2,10886,1389,12152,SELG,Selg no — på topp
+Cured Rugged Hide,Leather,45588,4g 55s 88c,58496,-22.1,81489,599,36470,KJØP,"Kjøp no — under snittet, fyll på"
+Devilsaur Leather,Leather,7572,75s 72c,8057,-6.0,7972,857,6058,VENT,Vent — trenden e ned
+Ace of Beasts,Darkmoon,38533,3g 85s 33c,38533,,47985,21,30826,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
+Two of Beasts,Darkmoon,57403,5g 74s 3c,57403,,93795,61,45922,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
+Three of Beasts,Darkmoon,55666,5g 56s 66c,55666,,58167,42,44533,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
+Four of Beasts,Darkmoon,67505,6g 75s 5c,67505,,68495,63,54004,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
+Five of Beasts,Darkmoon,102342,10g 23s 42c,102342,,62166,109,81874,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
+Six of Beasts,Darkmoon,55390,5g 53s 90c,55390,,56574,76,44312,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
+Seven of Beasts,Darkmoon,64898,6g 48s 98c,64898,,59739,89,51918,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
+Eight of Beasts,Darkmoon,47353,4g 73s 53c,47353,,65584,61,37882,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
 Darkmoon Card: Blue Dragon,Darkmoon,,—,,,,,,VENT,Ikkje lista — ingen ny pris
-Ace of Elementals,Darkmoon,143300,14g 33s,143300,0.0,154698,18,114640,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
-Ace of Portals,Darkmoon,13669,1g 36s 69c,13669,0.0,15893,27,10935,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
-Ace of Warlords,Darkmoon,478329,47g 83s 29c,478329,0.0,556347,61,382663,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
+Ace of Elementals,Darkmoon,143300,14g 33s,143300,,154698,18,114640,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
+Ace of Portals,Darkmoon,13669,1g 36s 69c,13669,,15893,27,10935,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
+Ace of Warlords,Darkmoon,478329,47g 83s 29c,478329,,556347,61,382663,VENT,"Fase-flip: kjøp no, hold til Darkmoon Faire 4. jan"
 Darkmoon Card: Maelstrom,Darkmoon,,—,,,,,,VENT,Ikkje lista — ingen ny pris
 Darkmoon Card: Twisting Nether,Darkmoon,,—,,,,,,VENT,Ikkje lista — ingen ny pris
 Darkmoon Card: Heroism,Darkmoon,,—,,,,,,VENT,Ikkje lista — ingen ny pris
-Edgemaster's Handguards,BoE gear,79545,7g 95s 45c,79545,0.0,79414,37,63636,VENT,Ikkje oppdatert i dag — forrige pris står
-Krol Blade,BoE gear,899097,89g 90s 97c,899097,0.0,925451,17,719278,VENT,Ikkje oppdatert i dag — forrige pris står
-Freezing Band,BoE gear,180000,18g 0s,180000,0.0,225183,23,144000,VENT,Ikkje oppdatert i dag — forrige pris står
-Alcor's Sunrazor,BoE gear,6490000,649g 0s,6490000,0.0,7463333,8,5192000,VENT,Ikkje oppdatert i dag — forrige pris står
-Myrmidon's Signet,BoE gear,794599,79g 45s 99c,794599,0.0,864349,6,635679,VENT,Ikkje oppdatert i dag — forrige pris står
-Stockade Pauldrons,BoE gear,1859895,185g 98s 95c,1859895,0.0,1313552,8,1487916,VENT,Ikkje oppdatert i dag — forrige pris står
-Dark Iron Ore,Metal & Stone,4539,45s 39c,4827,-6.0,4989,1759,3631,VENT,Vent — trenden e ned
-Thorium Ore,Metal & Stone,1520,15s 20c,1679,-9.5,1507,4369,1216,VENT,Vent — stabil pris
-Heavy Thorium Ore,Metal & Stone,4720,47s 20c,3899,21.1,3301,1102,3776,SELG,Selg no — på topp
-Flask of Natural Aggression,Flasks,420881,42g 8s 81c,399924,5.2,381299,145,336705,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
+Edgemaster's Handguards,BoE gear,79545,7g 95s 45c,79545,,79414,37,63636,VENT,Ikkje oppdatert i dag — forrige pris står
+Krol Blade,BoE gear,899097,89g 90s 97c,899097,,925451,17,719278,VENT,Ikkje oppdatert i dag — forrige pris står
+Freezing Band,BoE gear,180000,18g 0s,180000,,225183,23,144000,VENT,Ikkje oppdatert i dag — forrige pris står
+Alcor's Sunrazor,BoE gear,6490000,649g 0s,6490000,,7463333,8,5192000,VENT,Ikkje oppdatert i dag — forrige pris står
+Myrmidon's Signet,BoE gear,794599,79g 45s 99c,794599,,864349,6,635679,VENT,Ikkje oppdatert i dag — forrige pris står
+Stockade Pauldrons,BoE gear,1859895,185g 98s 95c,1859895,,1313552,8,1487916,VENT,Ikkje oppdatert i dag — forrige pris står
+Dark Iron Ore,Metal & Stone,4500,45s,4539,-0.9,4876,811,3600,VENT,Vent — trenden e ned
+Thorium Ore,Metal & Stone,1575,15s 75c,1520,3.6,1510,1616,1260,VENT,Vent — stabil pris
+Heavy Thorium Ore,Metal & Stone,4798,47s 98c,4720,1.7,3656,1569,3838,SELG,Selg no — på topp
+Flask of Natural Aggression,Flasks,408830,40g 88s 30c,420881,-2.9,391194,134,327064,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
+Greater Mageblood Elixir,Elixirs,7300,73s,,,,1663,5840,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
+Greater Cleric's Elixir,Elixirs,2970,29s 70c,,,,1496,2376,VENT,"Selg på raidkveld no, kjøp i helga/måndag"
